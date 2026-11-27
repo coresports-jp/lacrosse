@@ -101,10 +101,10 @@ Claude に同じ作業をさせる場合: `./scripts/run_official_check.sh`（`r
 
 基本フロー: 公式情報の確認 → 差分の下書きPR → 編集者の確認・マージ → ビルド・公開。
 
-前提（いずれも未実施）:
-1. このフォルダを GitHub リポジトリにする（`git init` → GitHub に push）。`dist/` と `.cache/` は `.gitignore` 済み。
-2. GitHub で `main` にブランチ保護を設定: PR必須・承認1件以上・ステータスチェック `validate` 必須・直接 push 禁止。ルーティンが使うアカウント／アプリに管理者権限を与えない。
-3. Claude Code の GitHub 連携（claude.ai/code でリポジトリを接続）。
+前提:
+1. ~~このフォルダを GitHub リポジトリにする~~ — 済み（kikakutodesign-ctrl/lax-field）。
+2. 未実施: GitHub で `main` にブランチ保護を設定: PR必須・承認1件以上・ステータスチェック `validate` 必須・直接 push 禁止。ルーティンが使うアカウント／アプリに管理者権限を与えない。
+3. 未実施: Claude Code の GitHub 連携（claude.ai/code でリポジトリを接続）。
 
 登録（claude.ai/code の Routines、または Claude Code で `/schedule`）:
 - リポジトリ: このリポジトリ
@@ -112,11 +112,13 @@ Claude に同じ作業をさせる場合: `./scripts/run_official_check.sh`（`r
 - プロンプト: `routines/official-check.md` の全文（木曜は観戦メモの下書きも作る）
 - 権限: ブランチ作成・push（`bot/*`）・draft PR 作成のみ。**main への push、PRの承認、マージ、自動マージは許可しない**
 
-## 公開（承認後）— 未設定
+## 公開 — GitHub Pages で公開中
 
+- リポジトリ: https://github.com/kikakutodesign-ctrl/lax-field （Public）
+- 公開URL: https://tokyo-yuzen.site/lax-field/ （アカウントのユーザーサイトに設定された独自ドメイン tokyo-yuzen.site の配下。`kikakutodesign-ctrl.github.io/lax-field/` はここへ転送される）
 - `.github/workflows/validate.yml`: PR ごとにデータ検証・既存ID削除チェック・ビルド・内部リンク検証を実行し、差分をジョブサマリーに出す。
 - `.github/workflows/deploy-pages.yml`: `main` へのマージで GitHub Pages に公開。日付表示のため毎日 0:05 JST にも再ビルド。
-  - 有効化: GitHub の Settings > Pages > Source を「GitHub Actions」に。独自ドメインを使う場合は `site.json` の `base_url` を設定（canonical に使用）。
+  - Settings > Pages > Source は「GitHub Actions」。`site.json` の `base_url` は公開URL（canonical に使用）。公開先やドメインを変えたら `base_url` も直す。
 - 他のホスティング（Cloudflare Pages / Netlify 等）なら、ビルドコマンド `python3 build.py`、公開ディレクトリ `dist`。
 
 ## 注意
