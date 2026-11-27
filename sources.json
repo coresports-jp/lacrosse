@@ -1,0 +1,45 @@
+{
+  "_comment": "公式情報の監視先。追加・修正はこのファイルを編集する。enabled=false で一時停止。掲載中で終了前の大会の sources URL は fetch_sources.py が自動で追加する。",
+  "sources": [
+    {
+      "id": "jla-national-top",
+      "label": "日本ラクロス協会 全国大会一覧",
+      "url": "https://www.lacrosse.gr.jp/national_top/",
+      "kind": "tournament_list",
+      "scope": "全国大会",
+      "enabled": true
+    },
+    {
+      "id": "jla-national-all",
+      "label": "日本ラクロス協会 全国大会すべての大会一覧",
+      "url": "https://www.lacrosse.gr.jp/national/",
+      "kind": "tournament_list",
+      "scope": "全国大会",
+      "enabled": true
+    },
+    {
+      "id": "jla-news",
+      "label": "日本ラクロス協会 新着情報",
+      "url": "https://www.lacrosse.gr.jp/news/",
+      "kind": "news",
+      "scope": "全国大会",
+      "enabled": true
+    },
+    {
+      "id": "jla-jlc2027",
+      "label": "全日本選手権 大会ページ",
+      "url": "https://www.lacrosse.gr.jp/national/63502/",
+      "kind": "event_page",
+      "scope": "全国大会",
+      "enabled": true
+    }
+  ],
+  "regional_candidates": [
+    {
+      "_comment": "地区大会は情報源の信頼性を確認してから sources に移す。未確認のものはここに置く。",
+      "label": "例：関東学生ラクロス連盟（URL未確認）",
+      "url": "",
+      "status": "未確認"
+    }
+  ]
+}

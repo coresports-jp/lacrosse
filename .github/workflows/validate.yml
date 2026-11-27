@@ -1,0 +1,33 @@
+name: validate
+# PR時に大会・記事のデータ検証とビルド、生成ページの内部リンク検証を行う。
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: データ検証
+        run: python3 scripts/validate.py --data-only
+      - name: 既存IDの削除チェック
+        if: github.event_name == 'pull_request'
+        run: |
+          git show "origin/${{ github.base_ref }}:events.json" > /tmp/base-events.json
+          python3 scripts/validate.py --data-only --base-file /tmp/base-events.json
+      - name: ビルド
+        run: python3 build.py
+      - name: 生成ページの検証
+        run: python3 scripts/validate.py
+      - name: 大会データの差分（PR本文の確認用）
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 scripts/diff_events.py --base "origin/${{ github.base_ref }}" >> "$GITHUB_STEP_SUMMARY" || test $? -eq 3

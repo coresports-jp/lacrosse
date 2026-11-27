@@ -1,0 +1,706 @@
+{
+  "schema_version": 1,
+  "series": {
+    "jnclc2026": {
+      "name": "第17回ラクロス全日本大学選手権大会",
+      "official_name": "日清食品 presents 第17回ラクロス全日本大学選手権大会",
+      "category": "大学",
+      "period": "2026-11-14〜2026-12-20",
+      "official_url": "https://www.lacrosse.gr.jp/national/62684/"
+    },
+    "jclc2026": {
+      "name": "第27回ラクロス全日本クラブ選手権大会",
+      "official_name": "日清食品 presents 第27回ラクロス全日本クラブ選手権大会",
+      "category": "クラブ",
+      "period": "2026-11-08〜2026-12-05",
+      "official_url": "https://www.lacrosse.gr.jp/national/62875/"
+    },
+    "jlc2027": {
+      "name": "第36回ラクロス全日本選手権大会",
+      "official_name": "日清食品 presents 第36回ラクロス全日本選手権大会 A1",
+      "category": "全日本",
+      "period": "2027-01-17",
+      "official_url": "https://www.lacrosse.gr.jp/national/63502/"
+    }
+  },
+  "events": [
+    {
+      "id": "jclc2026-r1-fukuoka",
+      "series": "jclc2026",
+      "category": "クラブ",
+      "round": "1回戦",
+      "date": "2026-11-08",
+      "region": "福岡",
+      "venue": "オクゼン不動産フットボールスタジアム",
+      "venue_note": "福岡県春日市",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "男子",
+          "start": "11:00",
+          "matchup": "Ardito vs North AXIS"
+        },
+        {
+          "division": "女子",
+          "start": "14:00",
+          "matchup": "SIRIUS vs FUSION"
+        }
+      ],
+      "results": [
+        {
+          "division": "男子",
+          "text": "North AXIS 7-5 Ardito"
+        },
+        {
+          "division": "女子",
+          "text": "FUSION 22-2 SIRIUS"
+        }
+      ],
+      "tickets": {
+        "url": "https://jpnlacrosse-zenclub2026-1st-fukuoka.peatix.com",
+        "note": "入場無料（Peatixで事前申込、当日申込も可）"
+      },
+      "streaming": [],
+      "summary": "全日本クラブ選手権の1回戦・福岡会場。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62875/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jnclc2026-r1-hiroshima",
+      "series": "jnclc2026",
+      "category": "大学",
+      "round": "1回戦",
+      "date": "2026-11-14",
+      "region": "広島",
+      "venue": "広島広域公園第二球技場",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "女子",
+          "start": "10:00",
+          "matchup": "広島大学 vs 関西学院大学"
+        },
+        {
+          "division": "男子",
+          "start": "13:00",
+          "matchup": "岡山大学 vs 関西学院大学"
+        }
+      ],
+      "results": [
+        {
+          "division": "女子",
+          "text": "関西学院大学 21-9 広島大学"
+        },
+        {
+          "division": "男子",
+          "text": "関西学院大学 7-3 岡山大学"
+        }
+      ],
+      "tickets": {
+        "url": "https://www.lacrosse.gr.jp/national/62684/",
+        "note": "Peatixで販売（当日現金販売あり）。中学生以下無料。会場別の購入ページは大会公式ページから"
+      },
+      "streaming": [],
+      "summary": "全日本大学選手権の1回戦・広島会場。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62684/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jnclc2026-r1-fukuoka",
+      "series": "jnclc2026",
+      "category": "大学",
+      "round": "1回戦",
+      "date": "2026-11-14",
+      "region": "福岡",
+      "venue": "オクゼン不動産フットボールスタジアム",
+      "venue_note": "福岡県春日市",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "女子",
+          "start": "11:00",
+          "matchup": "九州大学 vs 京都産業大学"
+        },
+        {
+          "division": "男子",
+          "start": "14:00",
+          "matchup": "福岡大学 vs 早稲田大学"
+        }
+      ],
+      "results": [
+        {
+          "division": "女子",
+          "text": "京都産業大学 12-7 九州大学"
+        },
+        {
+          "division": "男子",
+          "text": "早稲田大学 9-3 福岡大学"
+        }
+      ],
+      "tickets": {
+        "url": "https://www.lacrosse.gr.jp/national/62684/",
+        "note": "Peatixで販売（当日現金販売あり）。中学生以下無料。会場別の購入ページは大会公式ページから"
+      },
+      "streaming": [],
+      "summary": "全日本大学選手権の1回戦・福岡会場。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62684/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jnclc2026-r1-miyagi",
+      "series": "jnclc2026",
+      "category": "大学",
+      "round": "1回戦",
+      "date": "2026-11-14",
+      "region": "宮城",
+      "venue": "岩沼市陸上競技場",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "女子",
+          "start": "11:00",
+          "matchup": "東北大学 vs 日本体育大学"
+        },
+        {
+          "division": "男子",
+          "start": "14:00",
+          "matchup": "東北大学 vs 慶應義塾大学"
+        }
+      ],
+      "results": [
+        {
+          "division": "女子",
+          "text": "日本体育大学 11-3 東北大学"
+        },
+        {
+          "division": "男子",
+          "text": "慶應義塾大学 9-5 東北大学"
+        }
+      ],
+      "tickets": {
+        "url": "https://www.lacrosse.gr.jp/national/62684/",
+        "note": "Peatixで販売（当日現金販売あり）。中学生以下無料。会場別の購入ページは大会公式ページから"
+      },
+      "streaming": [],
+      "summary": "全日本大学選手権の1回戦・宮城会場。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62684/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jnclc2026-r1-nagoya",
+      "series": "jnclc2026",
+      "category": "大学",
+      "round": "1回戦",
+      "date": "2026-11-15",
+      "region": "愛知",
+      "venue": "CSアセット港サッカー場",
+      "venue_note": "名古屋市",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "女子",
+          "start": "10:00",
+          "matchup": "名古屋大学 vs 酪農学園大学"
+        },
+        {
+          "division": "男子",
+          "start": "14:00",
+          "matchup": "名古屋大学 vs 北海道大学"
+        }
+      ],
+      "results": [
+        {
+          "division": "女子",
+          "text": "酪農学園大学 8-7 名古屋大学（延長）"
+        },
+        {
+          "division": "男子",
+          "text": "名古屋大学 5-2 北海道大学"
+        }
+      ],
+      "tickets": {
+        "url": "https://www.lacrosse.gr.jp/national/62684/",
+        "note": "Peatixで販売（当日現金販売あり）。中学生以下無料。会場別の購入ページは大会公式ページから"
+      },
+      "streaming": [],
+      "summary": "全日本大学選手権の1回戦・名古屋会場。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62684/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jclc2026-r1-kyoto",
+      "series": "jclc2026",
+      "category": "クラブ",
+      "round": "1回戦",
+      "date": "2026-11-15",
+      "region": "京都",
+      "venue": "宝が池球技場",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "男子",
+          "start": "10:00",
+          "matchup": "ACL vs ARM ARTISTA"
+        },
+        {
+          "division": "女子",
+          "start": "14:00",
+          "matchup": "NLC SCHERZO vs SELFISH"
+        }
+      ],
+      "results": [
+        {
+          "division": "男子",
+          "text": "ACL 8-5 ARM ARTISTA"
+        },
+        {
+          "division": "女子",
+          "text": "NLC SCHERZO 13-5 SELFISH"
+        }
+      ],
+      "tickets": {
+        "url": "https://jpnlacrosse-zenclub2026-1st-kyoto.peatix.com",
+        "note": "入場無料（Peatixで事前申込、当日申込も可）"
+      },
+      "streaming": [],
+      "summary": "全日本クラブ選手権の1回戦・京都会場。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62875/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jclc2026-sf-tokyo",
+      "series": "jclc2026",
+      "category": "クラブ",
+      "round": "準決勝",
+      "date": "2026-11-21",
+      "region": "東京",
+      "venue": "大井ホッケー競技場 サブピッチ",
+      "venue_note": "東京都品川区",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "男子",
+          "start": "11:00",
+          "matchup": "GRIZZLIES vs North AXIS"
+        },
+        {
+          "division": "女子",
+          "start": "14:00",
+          "matchup": "NeO vs FUSION"
+        }
+      ],
+      "results": [
+        {
+          "division": "男子",
+          "text": "GRIZZLIES 16-1 North AXIS"
+        },
+        {
+          "division": "女子",
+          "text": "NeO 13-5 FUSION"
+        }
+      ],
+      "tickets": {
+        "url": "https://jpnlacrosse-zenclub2026-semi-tokyo.peatix.com",
+        "note": "Peatixで販売。学生 前売1,300円・当日1,500円／一般 前売1,800円・当日2,000円"
+      },
+      "streaming": [],
+      "summary": "全日本クラブ選手権の準決勝・東京会場。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62875/"
+        },
+        {
+          "label": "試合結果のお知らせ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/63863/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jclc2026-sf-kyoto",
+      "series": "jclc2026",
+      "category": "クラブ",
+      "round": "準決勝",
+      "date": "2026-11-28",
+      "region": "京都",
+      "venue": "たけびしスタジアム京都",
+      "venue_note": "西京極総合運動公園。阪急京都線「西京極駅」から徒歩約5分。駐車場は混雑が予想されると案内されています",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "男子",
+          "start": "11:00",
+          "matchup": "KAWASAKI FALCONS（東日本2位・WC） vs ACL（関西1位）"
+        },
+        {
+          "division": "女子",
+          "start": "14:00",
+          "matchup": "MISTRAL（東日本2位・WC） vs NLC SCHERZO（関西1位）"
+        }
+      ],
+      "results": [],
+      "tickets": {
+        "url": "https://jpnlacrosse-zenclub2026-semi-kyoto.peatix.com",
+        "note": "Peatixで販売。学生 前売1,300円・当日1,500円／一般 前売1,800円・当日2,000円"
+      },
+      "streaming": [
+        {
+          "label": "男子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/ce7caecb-b49c-4c91-82f2-fa6c594acb75"
+        },
+        {
+          "label": "女子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/760ea523-bda2-4aa2-9cb3-753c1d0a602b"
+        }
+      ],
+      "summary": "全日本クラブ選手権の準決勝・京都会場。勝者は決勝（東京・大井）へ進みます。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62875/"
+        },
+        {
+          "label": "準決勝 京都会場のお知らせ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/63881/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jnclc2026-sf-kyoto",
+      "series": "jnclc2026",
+      "category": "大学",
+      "round": "準決勝",
+      "date": "2026-11-29",
+      "region": "京都",
+      "venue": "たけびしスタジアム京都",
+      "venue_note": "西京極総合運動公園。阪急京都線「西京極駅」から徒歩約5分。駐車場は混雑が予想されると案内されています",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "女子",
+          "start": "11:00",
+          "matchup": "関西学院大学（関西学生1位） vs 京都産業大学（関西学生2位・WC）"
+        },
+        {
+          "division": "男子",
+          "start": "14:00",
+          "matchup": "関西学院大学（関西学生1位） vs 早稲田大学（関東学生2位・WC）"
+        }
+      ],
+      "results": [],
+      "tickets": {
+        "url": "https://jpnlacrosse-zengaku2026-semi-kyoto.peatix.com",
+        "note": "Peatixで販売（当日現金販売あり）。学生 前売1,300円・当日1,500円／一般 前売1,800円・当日2,000円／中学生以下無料"
+      },
+      "streaming": [
+        {
+          "label": "女子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/3fb3474f-cc4e-49c3-a5a7-7a58cb3f9b7e"
+        },
+        {
+          "label": "男子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/bc516a4a-5513-4696-9eb8-b447023f8c29"
+        }
+      ],
+      "summary": "全日本大学選手権の準決勝・京都会場。勝者は決勝（東京・スピアーズえどりくフィールド）へ進みます。",
+      "sources": [
+        {
+          "label": "準決勝 京都会場のお知らせ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/news/63883/"
+        },
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62684/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載（旧版から引き継ぎ、開始時刻・対戦・チケット・配信を追加）"
+        }
+      ]
+    },
+    {
+      "id": "jclc2026-final",
+      "series": "jclc2026",
+      "category": "クラブ",
+      "round": "決勝",
+      "date": "2026-12-05",
+      "region": "東京",
+      "venue": "大井ホッケー競技場 メインピッチ",
+      "venue_note": "東京都品川区",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "男子",
+          "start": "11:00",
+          "matchup": "GRIZZLIES vs 11月28日 京都会場の勝者"
+        },
+        {
+          "division": "女子",
+          "start": "14:00",
+          "matchup": "NeO vs 11月28日 京都会場の勝者"
+        }
+      ],
+      "results": [],
+      "tickets": {
+        "url": "https://jpnlacrosse-zenclub2026-final.peatix.com",
+        "note": "Peatixで販売。学生 前売1,600円・当日1,800円／一般 前売2,300円・当日2,500円"
+      },
+      "streaming": [
+        {
+          "label": "男子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/68757e8b-733b-436e-b0b8-e037af2673e9"
+        },
+        {
+          "label": "女子（Japan Lacrosse Live by rtv）",
+          "url": "https://www.lacrosselive.jp/lives/34512da7-34d2-4ca1-a5d3-755e4eec2e71"
+        }
+      ],
+      "summary": "クラブチームの日本一を決める決勝。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62875/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載（旧版から引き継ぎ、開始時刻・対戦・チケット・配信を追加）"
+        }
+      ],
+      "review_notes": "大会概要の会場数（全国5会場）と会場表（福岡・京都・東京）、全国大会一覧の「大阪」表記が一致しない。会場表の記載を採用。"
+    },
+    {
+      "id": "jnclc2026-sf-tokyo",
+      "series": "jnclc2026",
+      "category": "大学",
+      "round": "準決勝",
+      "date": "2026-12-06",
+      "region": "東京",
+      "venue": "大井ホッケー競技場 メインピッチ",
+      "venue_note": "東京都品川区",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "女子",
+          "start": "11:00",
+          "matchup": "日本体育大学 vs 酪農学園大学"
+        },
+        {
+          "division": "男子",
+          "start": "14:00",
+          "matchup": "慶應義塾大学 vs 名古屋大学"
+        }
+      ],
+      "results": [],
+      "tickets": {
+        "url": "https://jpnlacrosse-zengaku2026-semi-tokyo.peatix.com",
+        "note": "Peatixで販売（当日現金販売あり）。学生 前売1,300円・当日1,500円／一般 前売1,800円・当日2,000円／中学生以下無料"
+      },
+      "streaming": [
+        {
+          "label": "Japan Lacrosse Live by rtv（試合ごとの配信ページは未確認）",
+          "url": "https://www.lacrosselive.jp/"
+        }
+      ],
+      "summary": "全日本大学選手権の準決勝・東京会場。勝者は決勝（東京・スピアーズえどりくフィールド）へ進みます。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62684/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載"
+        }
+      ]
+    },
+    {
+      "id": "jnclc2026-final",
+      "series": "jnclc2026",
+      "category": "大学",
+      "round": "決勝",
+      "date": "2026-12-20",
+      "region": "東京",
+      "venue": "スピアーズえどりくフィールド",
+      "venue_note": "東京都江戸川区",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "女子",
+          "start": "11:00",
+          "matchup": "東京会場の勝者 vs 京都会場の勝者"
+        },
+        {
+          "division": "男子",
+          "start": "15:00",
+          "matchup": "東京会場の勝者 vs 京都会場の勝者"
+        }
+      ],
+      "results": [],
+      "tickets": {
+        "url": "https://jpnlacrosse-zengaku2026-final.peatix.com",
+        "note": "Peatixで販売（当日現金販売あり）。学生 前売1,600円・当日1,800円／一般 前売2,300円・当日2,500円／中学生以下無料"
+      },
+      "streaming": [
+        {
+          "label": "Japan Lacrosse Live by rtv（試合ごとの配信ページは未確認）",
+          "url": "https://www.lacrosselive.jp/"
+        }
+      ],
+      "summary": "各地区を勝ち抜いた大学チームが日本一を争う決勝。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/62684/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載（旧版から引き継ぎ、開始時刻・チケットを追加）"
+        }
+      ]
+    },
+    {
+      "id": "jlc2027-a1",
+      "series": "jlc2027",
+      "category": "全日本",
+      "round": "A1",
+      "date": "2027-01-17",
+      "region": "東京",
+      "venue": "大井ホッケー競技場 メインピッチ",
+      "venue_note": "東京都品川区。東京モノレール「大井競馬場前駅」から徒歩約8分。公共交通機関での来場が案内されています",
+      "status": "scheduled",
+      "games": [
+        {
+          "division": "男子",
+          "start": "12:10",
+          "matchup": "全日本クラブ選手権 優勝チーム vs 全日本大学選手権 優勝校"
+        },
+        {
+          "division": "女子",
+          "start": "17:15",
+          "matchup": "全日本クラブ選手権 優勝チーム vs 全日本大学選手権 優勝校"
+        }
+      ],
+      "results": [],
+      "tickets": {
+        "url": "https://w.pia.jp/t/allj-lacrosse/",
+        "note": "チケットぴあで販売（他では販売しないと案内）。メインスタンド 早期販売（12/4〜12/25）一般2,500円・学生2,000円、前売 一般3,000円・学生2,300円、当日 一般3,200円・学生2,500円／バックスタンド芝生席 一般2,000円・学生1,500円／中学生以下無料"
+      },
+      "streaming": [],
+      "summary": "大学日本一と社会人クラブ日本一が男女各1試合で対戦する1日開催の決勝。開始時刻は予定です。",
+      "sources": [
+        {
+          "label": "大会公式ページ（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national/63502/"
+        },
+        {
+          "label": "全国大会一覧（日本ラクロス協会）",
+          "url": "https://www.lacrosse.gr.jp/national_top/"
+        }
+      ],
+      "checked_at": "2026-11-28",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "change": "初回掲載（全国大会一覧の日程・会場のみ）"
+        },
+        {
+          "date": "2026-11-28",
+          "change": "大会ページで開始時刻（予定）・チケット・対戦方式を確認して追加"
+        }
+      ],
+      "review_notes": "配信の個別案内は未確認（ページ内に Japan Lacrosse Live トップへのリンクのみ）。出場チームは12/5・12/20の決勝後に確定。"
+    }
+  ]
+}

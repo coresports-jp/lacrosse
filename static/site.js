@@ -1,0 +1,93 @@
+// LAX FIELD — 日本時間の今日を基準に「本日／終了」表示を更新し、大会日程を絞り込む。
+(function () {
+  "use strict";
+
+  // 日本時間の今日（YYYY-MM-DD）。閲覧者の端末のタイムゾーンに依存しない。
+  function todayJST() {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (p) { o[p.type] = p.value; });
+    return o.year + "-" + o.month + "-" + o.day;
+  }
+
+  var today = todayJST();
+
+  function whenOf(date) {
+    if (date > today) return "upcoming";
+    if (date === today) return "today";
+    return "finished";
+  }
+
+  // ビルド後に日付が進んでも、表示が日本時間の今日に合うよう更新する
+  document.querySelectorAll("[data-date]").forEach(function (el) {
+    var w = whenOf(el.getAttribute("data-date"));
+    el.classList.remove("when-upcoming", "when-today", "when-finished");
+    el.classList.add("when-" + w);
+    el.setAttribute("data-when", w);
+    var badge = el.querySelector("[data-when-badge]");
+    if (badge) badge.textContent = { today: "本日開催", finished: "終了", upcoming: "" }[w];
+  });
+
+  // トップの「直近の大会」：終了したものは隠す
+  document.querySelectorAll("[data-hide-finished]").forEach(function (box) {
+    var visible = 0;
+    box.querySelectorAll(".fixture").forEach(function (f) {
+      var hide = f.getAttribute("data-when") === "finished";
+      f.hidden = hide;
+      if (!hide) visible++;
+    });
+    var empty = document.querySelector("[data-empty-upcoming]");
+    if (empty) empty.hidden = visible > 0;
+  });
+
+  // 大会日程の絞り込み
+  var list = document.getElementById("events");
+  if (!list) return;
+  var region = document.getElementById("region");
+  var when = document.getElementById("when");
+  var empty = document.getElementById("empty");
+  var count = document.getElementById("result-count");
+  var catButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter="cat"]'));
+  var state = { cat: "", region: "", when: "upcoming" };
+
+  var params = new URLSearchParams(location.search);
+  ["cat", "region", "when"].forEach(function (k) { if (params.has(k)) state[k] = params.get(k); });
+
+  function apply(push) {
+    var shown = 0;
+    list.querySelectorAll(".fixture").forEach(function (f) {
+      var ok = (!state.cat || f.dataset.category === state.cat) &&
+        (!state.region || f.dataset.region === state.region) &&
+        (!state.when ||
+          (state.when === "upcoming" && f.dataset.when !== "finished") ||
+          (state.when === "finished" && f.dataset.when === "finished"));
+      f.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown !== 0;
+    count.textContent = shown + "件の大会";
+    catButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.value === state.cat)); });
+    region.value = state.region;
+    when.value = state.when;
+    if (push) {
+      var q = new URLSearchParams();
+      if (state.cat) q.set("cat", state.cat);
+      if (state.region) q.set("region", state.region);
+      if (state.when !== "upcoming") q.set("when", state.when);
+      var s = q.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+    }
+  }
+
+  catButtons.forEach(function (b) {
+    b.addEventListener("click", function () { state.cat = b.dataset.value; apply(true); });
+  });
+  region.addEventListener("change", function () { state.region = region.value; apply(true); });
+  when.addEventListener("change", function () { state.when = when.value; apply(true); });
+  document.getElementById("reset").addEventListener("click", function () {
+    state = { cat: "", region: "", when: "upcoming" }; apply(true);
+  });
+  apply(false);
+})();
