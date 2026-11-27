@@ -18,9 +18,13 @@ ROOT = Path(__file__).resolve().parent
 EVENTS_FILE = ROOT / "events.json"
 ARTICLES_DIR = ROOT / "articles"
 SITE_FILE = ROOT / "site.json"
+SPORT_FILE = ROOT / "sport.json"   # 競技ごとに変える設定（区分・男女・順位表の項目）
 
 WEEKDAYS = "月火水木金土日"
-CATEGORIES = ["大学", "クラブ", "全日本"]
+SPORT = json.loads(SPORT_FILE.read_text(encoding="utf-8"))
+CATEGORIES = SPORT["categories"]
+TEAM_KINDS = SPORT["team_kinds"]
+DIVISIONS = SPORT["divisions"]
 STATUSES = {"scheduled": "開催予定", "postponed": "延期", "cancelled": "中止"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHORTCODE_RE = re.compile(r"\{\{(event|date|venue):([a-z0-9-]+)\}\}")
@@ -92,6 +96,21 @@ def event_when(event, today=None):
     if d == today:
         return "today"
     return "finished"
+
+
+def venue_name(event, venues_by_id):
+    """大会の会場表示名（会場名 + ピッチ等の詳細）。"""
+    v = venues_by_id.get(event.get("venue_id"))
+    name = v["name"] if v else event.get("venue_id", "")
+    return name + (" " + event["venue_detail"] if event.get("venue_detail") else "")
+
+
+def game_result(game):
+    """スコアがあれば (勝者ID, 敗者ID, 勝者得点, 敗者得点)。同点は勝者・敗者を teams の順に返す。"""
+    if not game.get("score") or not game.get("teams"):
+        return None
+    (a, b), (sa, sb) = game["teams"], game["score"]
+    return (a, b, sa, sb) if sa >= sb else (b, a, sb, sa)
 
 
 def fmt_date(value, with_year=True):

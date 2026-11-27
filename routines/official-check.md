@@ -35,10 +35,14 @@ python3 scripts/fetch_sources.py --report-file .cache/fetch-report.md
 |---|---|
 | 新規大会 | `events` に追加。ID は `<series>-<round略称>-<地域>`（例 `jnclc2026-sf-tokyo`）。新シリーズは `series` にも追加。`history` に「初回掲載」 |
 | 日程変更 | 同じ大会・ラウンド・会場なら **既存IDのまま** `date` を更新し、`history` に変更内容を追記 |
-| 会場変更 | 同じ大会・ラウンドで会場だけ変わる場合も既存IDのまま `venue` を更新。別会場の試合が増えた場合は新規ID |
+| 会場変更 | 同じ大会・ラウンドで会場だけ変わる場合も既存IDのまま `venue_id`（ピッチなどは `venue_detail`）を更新。新しい会場は `venues` に追加。別会場の試合が増えた場合は新規ID |
 | 延期 | `status: "postponed"`。新日程が公式に出ていれば `original_date` に旧日付、`date` に新日付。未定なら `date` は旧日付のまま、`status_note` に「新しい日程は未発表」 |
 | 中止 | `status: "cancelled"`、`status_note` に公式の表現を要約。データは削除しない |
-| 時刻・対戦・チケット・配信・結果の追加 | 該当項目を更新。結果は公式の試合結果で確認できたものだけ |
+| 時刻・対戦・チケット・配信の追加 | `games` / `tickets` / `streaming` を更新。対戦が確定したら `games[].teams` にチームIDを入れる（`matchup` の表記は公式どおり） |
+| 結果 | 公式の試合結果で確認できたものだけ、`games[].score` に `teams` と同じ並びで得点を入れる。延長などは `result_note` |
+| 新しいチーム | `teams` に `{id, name, kind}` を追加。`name` は公式の表記。ID は英小文字・ハイフン（大学は `-u` で終える。例 `waseda-u`）。所属リーグ・公式サイトは公式に確認できた場合だけ |
+
+会場・チーム・リーグのIDも、一度公開したら変えない・削除しない。
 
 更新した大会は `checked_at` を今日（日本時間）にし、`sources` に根拠のURLを入れる。対象は大学・クラブの全国大会と全日本選手権。地区大会は `sources.json` の `regional_candidates` にメモするだけにし、データには入れない。
 

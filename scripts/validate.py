@@ -7,7 +7,10 @@
 
 チェック内容:
   - 大会: 必須項目、ID形式・重複、日付形式（date / checked_at / original_date / history）、
-          区分・状態の値、series の存在、URL形式、確認日が未来でないこと
+          区分・状態の値、series・会場IDの存在、URL形式、確認日が未来でないこと
+  - 試合: チームIDの存在、スコアの形式（teams と同じ並びの整数2つ）
+  - 会場・チーム・リーグ: 必須項目、ID形式・重複、参照先の存在、使われていない項目（警告）
+  - --base-file 指定時: 大会・会場・チーム・リーグのIDの削除
   - 記事: 必須項目、slug 重複、日付、状態、存在しない大会IDへの参照（前付け・本文の両方）
   - 生成ページ: href/src の内部リンク先とページ内アンカーの存在、<title> の重複
   - 警告: 記事本文に日付・時刻を直接書いている箇所（大会データの参照を推奨）
@@ -22,7 +25,11 @@ from urllib.parse import urlsplit, unquote
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import laxlib as L  # noqa: E402
 
-REQUIRED_EVENT = ["id", "series", "category", "round", "date", "region", "venue", "status", "sources", "checked_at"]
+REQUIRED_EVENT = ["id", "series", "category", "round", "date", "region", "venue_id", "status", "sources", "checked_at"]
+REQUIRED_VENUE = ["id", "name", "region"]
+REQUIRED_TEAM = ["id", "name", "kind"]
+REQUIRED_LEAGUE = ["id", "name", "category", "division", "region", "standings", "sources", "checked_at"]
+COLLECTIONS = ("venues", "teams", "leagues")
 REQUIRED_ARTICLE = ["title", "slug", "date", "status", "events", "summary"]
 ARTICLE_STATUSES = {"draft", "published"}
 
@@ -50,9 +57,60 @@ def check_date(where, value):
         return None
 
 
+def validate_collection(name, items, required):
+    """会場・チーム・リーグの共通チェック。{id: item} を返す。"""
+    out = {}
+    if not isinstance(items, list):
+        err("events.json: %s が配列ではありません" % name)
+        return out
+    for i, it in enumerate(items):
+        where = "%s[%d](%s)" % (name, i, it.get("id", "?"))
+        for k in required:
+            if it.get(k) in (None, "", []):
+                err("%s: 必須項目 %s がありません" % (where, k))
+        iid = it.get("id", "")
+        if iid and not L.ID_RE.match(iid):
+            err("%s: IDは英小文字・数字・ハイフンのみ: %r" % (where, iid))
+        if iid in out:
+            err("%s: IDが重複しています" % where)
+        out[iid] = it
+        if it.get("url"):
+            check_url(where + ".url", it["url"])
+        for j, x in enumerate(it.get("links") or []):
+            check_url("%s.links[%d]" % (where, j), x.get("url"))
+            if not x.get("label"):
+                err("%s.links[%d]: label がありません" % (where, j))
+    return out
+
+
 def validate_events(data, base=None):
     today = L.today_jst()
     series = data.get("series", {})
+    venues = validate_collection("venues", data.get("venues", []), REQUIRED_VENUE)
+    teams = validate_collection("teams", data.get("teams", []), REQUIRED_TEAM)
+    leagues = validate_collection("leagues", data.get("leagues", []), REQUIRED_LEAGUE)
+    for tid, t in teams.items():
+        if t.get("kind") and t["kind"] not in L.TEAM_KINDS:
+            err("teams(%s): kind は %s のいずれか: %r" % (tid, L.TEAM_KINDS, t["kind"]))
+        if t.get("league") and t["league"] not in leagues:
+            err("teams(%s): league %r が定義されていません" % (tid, t["league"]))
+    for lid, lg in leagues.items():
+        if lg.get("category") and lg["category"] not in L.CATEGORIES:
+            err("leagues(%s): category は %s のいずれか" % (lid, L.CATEGORIES))
+        if lg.get("division") and lg["division"] not in L.DIVISIONS:
+            err("leagues(%s): division は %s のいずれか" % (lid, L.DIVISIONS))
+        if lg.get("checked_at"):
+            c = check_date("leagues(%s).checked_at" % lid, lg["checked_at"])
+            if c and c > today:
+                err("leagues(%s): checked_at %s が未来の日付です" % (lid, c))
+        for j, s in enumerate(lg.get("sources") or []):
+            check_url("leagues(%s).sources[%d]" % (lid, j), s.get("url"))
+        for j, r in enumerate(lg.get("standings") or []):
+            if r.get("team") not in teams:
+                err("leagues(%s).standings[%d]: 存在しないチームID %r" % (lid, j, r.get("team")))
+            if not isinstance(r.get("rank"), int):
+                err("leagues(%s).standings[%d]: rank は整数" % (lid, j))
+    used_venues, used_teams = set(), set()
     for sid, s in series.items():
         for k in ("name", "official_name", "category", "official_url"):
             if not s.get(k):
@@ -99,19 +157,56 @@ def validate_events(data, base=None):
             check_url("%s.streaming[%d]" % (where, j), s.get("url"))
             if not s.get("label"):
                 err("%s.streaming[%d]: label がありません" % (where, j))
+        if ev.get("venue_id"):
+            used_venues.add(ev["venue_id"])
+            if ev["venue_id"] not in venues:
+                err("%s: venue_id %r が venues に定義されていません" % (where, ev["venue_id"]))
+            elif ev.get("region") and venues[ev["venue_id"]].get("region") != ev["region"]:
+                err("%s: region %r が会場の region %r と一致しません" % (where, ev["region"], venues[ev["venue_id"]].get("region")))
+        if "venue" in ev or "results" in ev:
+            err("%s: venue / results は廃止しました。venue_id と games[].score を使ってください" % where)
         for j, g in enumerate(ev.get("games") or []):
             if not g.get("division") or not g.get("matchup"):
                 err("%s.games[%d]: division と matchup が必要です" % (where, j))
+            if g.get("division") and g["division"] not in L.DIVISIONS:
+                err("%s.games[%d]: division は %s のいずれか: %r" % (where, j, L.DIVISIONS, g["division"]))
+            gt = g.get("teams")
+            if gt is not None:
+                if not (isinstance(gt, list) and len(gt) == 2 and gt[0] != gt[1]):
+                    err("%s.games[%d]: teams は異なるチームID 2つの配列" % (where, j))
+                else:
+                    for tid in gt:
+                        used_teams.add(tid)
+                        if tid not in teams:
+                            err("%s.games[%d]: チームID %r が teams に定義されていません" % (where, j, tid))
+            if "score" in g:
+                sc = g["score"]
+                if gt is None:
+                    err("%s.games[%d]: score には teams が必要です" % (where, j))
+                if not (isinstance(sc, list) and len(sc) == 2 and all(isinstance(x, int) and x >= 0 for x in sc)):
+                    err("%s.games[%d]: score は teams と同じ並びの0以上の整数2つ: %r" % (where, j, sc))
+                if ev.get("date") and ev["date"] > today.isoformat():
+                    err("%s.games[%d]: 開催前の試合に score があります" % (where, j))
             if g.get("start") and not re.fullmatch(r"\d{1,2}:\d{2}", g["start"]):
                 err("%s.games[%d]: start は HH:MM 形式: %r" % (where, j, g["start"]))
         for j, h in enumerate(ev.get("history") or []):
             check_date("%s.history[%d]" % (where, j), h.get("date"))
         if ev.get("status") == "postponed" and not ev.get("status_note") and not ev.get("original_date"):
             warn("%s: 延期の大会は status_note か original_date の記載を推奨" % where)
+    for tid in sorted(set(teams) - used_teams):
+        if not any(r.get("team") == tid for lg in leagues.values() for r in lg.get("standings", [])):
+            warn("teams(%s): どの試合・順位表にも使われていません" % tid)
+    for vid in sorted(set(venues) - used_venues):
+        warn("venues(%s): どの大会にも使われていません" % vid)
     if base is not None:
         old_ids = {ev["id"] for ev in base.get("events", [])}
         for gone in sorted(old_ids - set(seen)):
             err("既存の大会ID %s が削除されています。終了・中止の大会も履歴として残してください" % gone)
+        current = {"venues": venues, "teams": teams, "leagues": leagues}
+        for name in COLLECTIONS:
+            for gone in sorted({x["id"] for x in base.get(name, [])} - set(current[name])):
+                err("既存の%sID %s が削除されています。公開済みのIDは残してください" % (
+                    {"venues": "会場", "teams": "チーム", "leagues": "リーグ"}[name], gone))
     return {ev.get("id"): ev for ev in events}
 
 

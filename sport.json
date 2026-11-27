@@ -1,0 +1,13 @@
+{
+  "sport": "ラクロス",
+  "categories": ["大学", "クラブ", "全日本"],
+  "team_kinds": ["大学", "クラブ"],
+  "divisions": ["男子", "女子"],
+  "standings_columns": [
+    {"key": "played", "label": "試合"},
+    {"key": "won", "label": "勝"},
+    {"key": "lost", "label": "敗"},
+    {"key": "drawn", "label": "分"},
+    {"key": "points", "label": "勝点"}
+  ]
+}

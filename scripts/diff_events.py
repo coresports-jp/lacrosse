@@ -5,7 +5,8 @@
   python3 scripts/diff_events.py --base-file old-events.json # ファイル同士
   python3 scripts/diff_events.py --base origin/main --json   # 機械可読
 
-分類: 新規 / 延期 / 中止 / 日程変更 / 会場変更 / その他の変更 / 削除（エラー扱い）
+分類: 新規 / 延期 / 中止 / 日程変更 / 会場変更 / 結果 / その他の変更 / 削除（エラー扱い）
+会場・チーム・リーグ（venues / teams / leagues）も新規・変更・削除を出す。
 変更がなければ「変更なし」と出力し、終了コード 3 を返す（ルーティンはPRを作らない）。
 """
 import argparse
@@ -18,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import laxlib as L  # noqa: E402
 
 IGNORE = {"checked_at", "history"}
+COLLECTIONS = {"venues": "会場", "teams": "チーム", "leagues": "リーグ"}
 
 
 def load_base(args):
@@ -45,8 +47,11 @@ def classify(old, new):
         kinds.append({"postponed": "延期", "cancelled": "中止", "scheduled": "開催予定に戻る"}[new["status"]])
     if new["date"] != old["date"]:
         kinds.append("日程変更")
-    if new["venue"] != old["venue"] or new.get("region") != old.get("region"):
+    if (new.get("venue_id"), new.get("venue_detail"), new.get("region")) != \
+            (old.get("venue_id"), old.get("venue_detail"), old.get("region")):
         kinds.append("会場変更")
+    if [g.get("score") for g in new.get("games", [])] != [g.get("score") for g in old.get("games", [])]:
+        kinds.append("結果")
     return kinds or ["その他の変更"]
 
 
@@ -66,7 +71,31 @@ def diff(base, head):
         elif o.get("checked_at") != ev.get("checked_at"):
             result["rechecked"].append(eid)
     result["removed"] = [old[eid] for eid in old if eid not in new]
+    result["venue_names"] = {v["id"]: v["name"] for v in base.get("venues", []) + head.get("venues", [])}
+    for name in COLLECTIONS:
+        o = {x["id"]: x for x in base.get(name, [])}
+        n = {x["id"]: x for x in head.get(name, [])}
+        result[name] = {
+            "added": [n[i] for i in n if i not in o],
+            "changed": [(i, [(k, o[i].get(k), n[i].get(k)) for k in sorted(set(o[i]) | set(n[i]))
+                             if k not in IGNORE and o[i].get(k) != n[i].get(k)]) for i in n if i in o and o[i] != n[i]],
+            "removed": [o[i] for i in o if i not in n],
+        }
+        result[name]["changed"] = [c for c in result[name]["changed"] if c[1]]
     return result
+
+
+def venue_label(ev, names):
+    return names.get(ev.get("venue_id"), ev.get("venue_id", "")) + (" " + ev["venue_detail"] if ev.get("venue_detail") else "")
+
+
+def has_changes(r):
+    return bool(r["added"] or r["changed"] or r["removed"] or
+                any(r[n]["added"] or r[n]["changed"] or r[n]["removed"] for n in COLLECTIONS))
+
+
+def has_removals(r):
+    return bool(r["removed"] or any(r[n]["removed"] for n in COLLECTIONS))
 
 
 def to_markdown(r):
@@ -74,7 +103,7 @@ def to_markdown(r):
     if r["removed"]:
         lines.append("### ⚠ 削除された大会（要確認・原則禁止）")
         for ev in r["removed"]:
-            lines.append("- `%s` %s %s" % (ev["id"], ev["date"], ev["venue"]))
+            lines.append("- `%s` %s %s" % (ev["id"], ev["date"], venue_label(ev, r["venue_names"])))
         lines.append("")
     if r["added"]:
         lines.append("### 新規大会")
@@ -82,7 +111,7 @@ def to_markdown(r):
         lines.append("|---|---|---|---|---|---|")
         for ev in r["added"]:
             lines.append("| `%s` | %s | %s | %s | %s | %s |" % (
-                ev["id"], ev["date"], ev["category"], ev["round"], ev["venue"],
+                ev["id"], ev["date"], ev["category"], ev["round"], venue_label(ev, r["venue_names"]),
                 " ".join("[%s](%s)" % (s["label"], s["url"]) for s in ev["sources"])))
         lines.append("")
     if r["changed"]:
@@ -94,6 +123,24 @@ def to_markdown(r):
             for k, a, b in c["fields"]:
                 lines.append("| %s | %s | %s |" % (k, fmt(a).replace("|", "\\|"), fmt(b).replace("|", "\\|")))
             lines.append("出典: " + " ".join("[%s](%s)" % (s["label"], s["url"]) for s in c["event"]["sources"]))
+            lines.append("")
+    for name, label in COLLECTIONS.items():
+        c = r[name]
+        if c["removed"]:
+            lines.append("### ⚠ 削除された%s（要確認・原則禁止）" % label)
+            lines += ["- `%s` %s" % (x["id"], x.get("name", "")) for x in c["removed"]]
+            lines.append("")
+        if c["added"]:
+            lines.append("### 新規%s" % label)
+            lines += ["- `%s` %s" % (x["id"], x.get("name", "")) for x in c["added"]]
+            lines.append("")
+        if c["changed"]:
+            lines.append("### %sの変更" % label)
+            lines.append("| ID | 項目 | 変更前 | 変更後 |")
+            lines.append("|---|---|---|---|")
+            for i, fields in c["changed"]:
+                for k, a, b in fields:
+                    lines.append("| `%s` | %s | %s | %s |" % (i, k, fmt(a).replace("|", "\\|"), fmt(b).replace("|", "\\|")))
             lines.append("")
     if r["rechecked"]:
         lines.append("### 内容変更なし・確認日のみ更新")
@@ -111,13 +158,15 @@ def main(argv=None):
     args = ap.parse_args(argv)
     r = diff(load_base(args), L.load_events(args.head_file))
     if args.json:
-        print(json.dumps({k: (v if k == "rechecked" else [x.get("id") if "id" in x else x for x in v])
-                          for k, v in r.items()}, ensure_ascii=False, indent=1))
+        ids = lambda xs: [x[0] if isinstance(x, tuple) else x.get("id") for x in xs]
+        out = {k: (r[k] if k == "rechecked" else ids(r[k])) for k in ("added", "changed", "removed", "rechecked")}
+        out.update({n: {k: ids(v) for k, v in r[n].items()} for n in COLLECTIONS})
+        print(json.dumps(out, ensure_ascii=False, indent=1))
     else:
         print(to_markdown(r))
-    if not (r["added"] or r["changed"] or r["removed"]):
+    if not has_changes(r):
         return 3
-    return 1 if r["removed"] else 0
+    return 1 if has_removals(r) else 0
 
 
 if __name__ == "__main__":

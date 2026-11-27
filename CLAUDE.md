@@ -6,7 +6,8 @@
 
 | 種別 | パス | 内容 |
 |---|---|---|
-| **原本（編集する）** | `events.json` | 大会データ（`series` と `events`）。サイトの日程・会場・時刻・チケット・配信はすべてここから表示 |
+| **原本（編集する）** | `events.json` | 大会データ（`series`・`venues`・`teams`・`leagues`・`events`）。サイトの日程・会場・時刻・チケット・配信・結果はすべてここから表示 |
+| | `sport.json` | 競技ごとに変える設定（区分・チームの種別・男女・順位表の項目）。他競技に転用するときに差し替える |
 | | `articles/*.md` | 「今週末の観戦メモ」記事。前付け + 簡易Markdown |
 | | `site.json` | サイト名・説明・公開URL（`base_url`） |
 | | `sources.json` | 公式情報の監視先 |
@@ -21,7 +22,7 @@
 | | `.cache/` | 取得した公式ページのテキストと状態。git 管理外 |
 | 参考 | `legacy/published-snapshot-2026-11-28.html` | 旧版（ChatGPTで公開した初版）のスナップショット |
 
-ページ構成: `/`（トップ）、`/calendar/`（大会日程・絞り込み）、`/events/<大会ID>/`（大会詳細）、`/notes/`・`/notes/<slug>/`（観戦メモ）、`/guide/`（はじめての観戦）。リンクはすべて相対パスで、サブディレクトリに公開しても動く。
+ページ構成: `/`（トップ）、`/calendar/`（大会日程・絞り込み）、`/events/<大会ID>/`（大会詳細）、`/teams/`・`/teams/<チームID>/`、`/venues/`・`/venues/<会場ID>/`、`/leagues/<リーグID>/`（順位表。データがあるときだけ）、`/notes/`・`/notes/<slug>/`（観戦メモ）、`/guide/`（はじめての観戦）。リンクはすべて相対パスで、サブディレクトリに公開しても動く。
 
 ## ローカル起動
 
@@ -36,26 +37,39 @@ python3 scripts/validate.py     # 検証（ビルド後に実行）
 
 ## 大会データ（events.json）
 
-1件 = 1つの大会・ラウンド・会場・開催日。
+`series`（大会全体）、`venues`（会場）、`teams`（チーム）、`leagues`（リーグ順位表）、`events`（大会）の5つ。会場・チーム・リーグのIDも大会IDと同じく、一度公開したら変えない・削除しない（検証で削除を検出する）。
+
+### events（1件 = 1つの大会・ラウンド・会場・開催日）
 
 | 項目 | 必須 | 説明 |
 |---|---|---|
 | `id` | ○ | `<series>-<ラウンド略称>-<地域>`（例 `jnclc2026-sf-kyoto`）。英小文字・数字・ハイフン。**一度公開したら変えない** |
 | `series` | ○ | `series` のキー（大会全体の名前・公式URL） |
 | `category` | ○ | `大学` / `クラブ` / `全日本` |
-| `round`, `region`, `venue` | ○ | ラウンド、開催地（都道府県・市の短い名前。絞り込みに使う）、会場名 |
+| `round`, `region` | ○ | ラウンド、開催地（都道府県・市の短い名前。絞り込みに使う。会場の `region` と一致させる） |
+| `venue_id` | ○ | `venues` のID。`venue_detail` にピッチ名など（例 `メインピッチ`） |
 | `date` | ○ | `YYYY-MM-DD`（日本時間） |
 | `status` | ○ | `scheduled` / `postponed`（延期）/ `cancelled`（中止）。「終了」は日付から自動判定するので入れない |
 | `sources` | ○ | 根拠となる公式ページ `[{label, url}]`。先頭が一覧の「公式案内」リンクになる |
 | `checked_at` | ○ | 公式情報を確認した日 |
-| `games` | | `[{division, start, matchup}]`。公式に書かれた時刻・対戦だけ |
+| `games` | | `[{division, start, matchup, teams, score, result_note}]`。公式に書かれた時刻・対戦だけ。`matchup` は公式の表記、対戦が確定したら `teams` にチームID2つ、結果が出たら `score` に `teams` と同じ並びで得点 |
 | `tickets` | | `{url, note}`。公式に案内された購入先だけ |
 | `streaming` | | `[{label, url}]`。公式に案内された配信だけ |
-| `results` | | 公式の試合結果 `[{division, text}]` |
 | `original_date`, `status_note` | | 延期時の当初日程と補足 |
-| `venue_note`, `summary` | | 会場の補足、1文の紹介（日付は書かない） |
+| `venue_note`, `summary` | | その大会の公式案内にある会場・来場の補足（会場ページにも出典つきで表示）、1文の紹介（日付は書かない） |
 | `history` | | 掲載内容の変更履歴 `[{date, change}]` |
 | `review_notes` | | 編集部メモ（サイトには表示しない）。公式情報の食い違い・未確認事項 |
+
+### venues / teams / leagues
+
+| 種類 | 必須 | 任意 |
+|---|---|---|
+| `venues` | `id`, `name`, `region` | `area`（所在地。公式に書かれた範囲）、`url`（施設の公式ページ） |
+| `teams` | `id`, `name`（公式の表記）, `kind`（`sport.json` の `team_kinds`） | `league`（リーグID）、`links`（`[{label, url}]` 公式サイト・公式SNS） |
+| `leagues` | `id`, `name`, `category`, `division`, `region`, `standings`, `sources`, `checked_at` | `season` |
+
+- チームページの成績は、掲載している試合の `score` から数える。選手個人の情報（氏名・写真・プロフィール）は載せない。
+- `leagues.standings` は `[{rank, team, played, won, lost, drawn, points}]`（項目は `sport.json` の `standings_columns`）。主催者が公表した順位表の数字をそのまま入れ、計算しない。
 
 ### 更新ルール
 
@@ -63,6 +77,7 @@ python3 scripts/validate.py     # 検証（ビルド後に実行）
 - 延期: `status: "postponed"`。新日程が出たら `original_date` に旧日付、`date` に新日付。未定なら `date` は旧日付のままで `status_note` に「新しい日程は未発表」。
 - 中止: `status: "cancelled"`。**削除しない**。終了した大会も履歴として残す（検証で削除を検出する）。
 - 開始時刻・対戦・チケット・配信・結果は公式で確認できたものだけ。推測で埋めない。
+- 新しい会場・チームは、大会データに登場したときに追加する。所在地・公式サイト・所属リーグは公式に確認できたものだけ。
 - 地区大会は、情報源の信頼性を確認できたものから `sources.json` に監視先を追加し、`category` の追加を検討する。
 
 ## 記事（articles/*.md）

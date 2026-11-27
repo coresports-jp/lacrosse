@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "series": {
     "jnclc2026": {
       "name": "第17回ラクロス全日本大学選手権大会",
@@ -23,6 +23,180 @@
       "official_url": "https://www.lacrosse.gr.jp/national/63502/"
     }
   },
+  "venues": [
+    {
+      "id": "cs-asset-minato",
+      "name": "CSアセット港サッカー場",
+      "area": "名古屋市",
+      "region": "愛知"
+    },
+    {
+      "id": "edoriku",
+      "name": "スピアーズえどりくフィールド",
+      "area": "東京都江戸川区",
+      "region": "東京"
+    },
+    {
+      "id": "hiroshima-koiki-2",
+      "name": "広島広域公園第二球技場",
+      "region": "広島"
+    },
+    {
+      "id": "iwanuma-athletic",
+      "name": "岩沼市陸上競技場",
+      "region": "宮城"
+    },
+    {
+      "id": "oi-hockey",
+      "name": "大井ホッケー競技場",
+      "area": "東京都品川区",
+      "region": "東京"
+    },
+    {
+      "id": "okuzen-fs",
+      "name": "オクゼン不動産フットボールスタジアム",
+      "area": "福岡県春日市",
+      "region": "福岡"
+    },
+    {
+      "id": "takaragaike",
+      "name": "宝が池球技場",
+      "region": "京都"
+    },
+    {
+      "id": "takebishi-kyoto",
+      "name": "たけびしスタジアム京都",
+      "region": "京都"
+    }
+  ],
+  "teams": [
+    {
+      "id": "ardito",
+      "name": "Ardito",
+      "kind": "クラブ"
+    },
+    {
+      "id": "north-axis",
+      "name": "North AXIS",
+      "kind": "クラブ"
+    },
+    {
+      "id": "sirius",
+      "name": "SIRIUS",
+      "kind": "クラブ"
+    },
+    {
+      "id": "fusion",
+      "name": "FUSION",
+      "kind": "クラブ"
+    },
+    {
+      "id": "acl",
+      "name": "ACL",
+      "kind": "クラブ"
+    },
+    {
+      "id": "arm-artista",
+      "name": "ARM ARTISTA",
+      "kind": "クラブ"
+    },
+    {
+      "id": "nlc-scherzo",
+      "name": "NLC SCHERZO",
+      "kind": "クラブ"
+    },
+    {
+      "id": "selfish",
+      "name": "SELFISH",
+      "kind": "クラブ"
+    },
+    {
+      "id": "grizzlies",
+      "name": "GRIZZLIES",
+      "kind": "クラブ"
+    },
+    {
+      "id": "neo",
+      "name": "NeO",
+      "kind": "クラブ"
+    },
+    {
+      "id": "kawasaki-falcons",
+      "name": "KAWASAKI FALCONS",
+      "kind": "クラブ"
+    },
+    {
+      "id": "mistral",
+      "name": "MISTRAL",
+      "kind": "クラブ"
+    },
+    {
+      "id": "hiroshima-u",
+      "name": "広島大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kwansei-gakuin-u",
+      "name": "関西学院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "okayama-u",
+      "name": "岡山大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kyushu-u",
+      "name": "九州大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kyoto-sangyo-u",
+      "name": "京都産業大学",
+      "kind": "大学"
+    },
+    {
+      "id": "fukuoka-u",
+      "name": "福岡大学",
+      "kind": "大学"
+    },
+    {
+      "id": "waseda-u",
+      "name": "早稲田大学",
+      "kind": "大学"
+    },
+    {
+      "id": "tohoku-u",
+      "name": "東北大学",
+      "kind": "大学"
+    },
+    {
+      "id": "nittai-u",
+      "name": "日本体育大学",
+      "kind": "大学"
+    },
+    {
+      "id": "keio-u",
+      "name": "慶應義塾大学",
+      "kind": "大学"
+    },
+    {
+      "id": "nagoya-u",
+      "name": "名古屋大学",
+      "kind": "大学"
+    },
+    {
+      "id": "rakuno-gakuen-u",
+      "name": "酪農学園大学",
+      "kind": "大学"
+    },
+    {
+      "id": "hokkaido-u",
+      "name": "北海道大学",
+      "kind": "大学"
+    }
+  ],
+  "leagues": [],
   "events": [
     {
       "id": "jclc2026-r1-fukuoka",
@@ -31,29 +205,34 @@
       "round": "1回戦",
       "date": "2026-11-08",
       "region": "福岡",
-      "venue": "オクゼン不動産フットボールスタジアム",
-      "venue_note": "福岡県春日市",
+      "venue_id": "okuzen-fs",
       "status": "scheduled",
       "games": [
         {
           "division": "男子",
           "start": "11:00",
-          "matchup": "Ardito vs North AXIS"
+          "matchup": "Ardito vs North AXIS",
+          "teams": [
+            "ardito",
+            "north-axis"
+          ],
+          "score": [
+            5,
+            7
+          ]
         },
         {
           "division": "女子",
           "start": "14:00",
-          "matchup": "SIRIUS vs FUSION"
-        }
-      ],
-      "results": [
-        {
-          "division": "男子",
-          "text": "North AXIS 7-5 Ardito"
-        },
-        {
-          "division": "女子",
-          "text": "FUSION 22-2 SIRIUS"
+          "matchup": "SIRIUS vs FUSION",
+          "teams": [
+            "sirius",
+            "fusion"
+          ],
+          "score": [
+            2,
+            22
+          ]
         }
       ],
       "tickets": {
@@ -83,28 +262,34 @@
       "round": "1回戦",
       "date": "2026-11-14",
       "region": "広島",
-      "venue": "広島広域公園第二球技場",
+      "venue_id": "hiroshima-koiki-2",
       "status": "scheduled",
       "games": [
         {
           "division": "女子",
           "start": "10:00",
-          "matchup": "広島大学 vs 関西学院大学"
+          "matchup": "広島大学 vs 関西学院大学",
+          "teams": [
+            "hiroshima-u",
+            "kwansei-gakuin-u"
+          ],
+          "score": [
+            9,
+            21
+          ]
         },
         {
           "division": "男子",
           "start": "13:00",
-          "matchup": "岡山大学 vs 関西学院大学"
-        }
-      ],
-      "results": [
-        {
-          "division": "女子",
-          "text": "関西学院大学 21-9 広島大学"
-        },
-        {
-          "division": "男子",
-          "text": "関西学院大学 7-3 岡山大学"
+          "matchup": "岡山大学 vs 関西学院大学",
+          "teams": [
+            "okayama-u",
+            "kwansei-gakuin-u"
+          ],
+          "score": [
+            3,
+            7
+          ]
         }
       ],
       "tickets": {
@@ -134,29 +319,34 @@
       "round": "1回戦",
       "date": "2026-11-14",
       "region": "福岡",
-      "venue": "オクゼン不動産フットボールスタジアム",
-      "venue_note": "福岡県春日市",
+      "venue_id": "okuzen-fs",
       "status": "scheduled",
       "games": [
         {
           "division": "女子",
           "start": "11:00",
-          "matchup": "九州大学 vs 京都産業大学"
+          "matchup": "九州大学 vs 京都産業大学",
+          "teams": [
+            "kyushu-u",
+            "kyoto-sangyo-u"
+          ],
+          "score": [
+            7,
+            12
+          ]
         },
         {
           "division": "男子",
           "start": "14:00",
-          "matchup": "福岡大学 vs 早稲田大学"
-        }
-      ],
-      "results": [
-        {
-          "division": "女子",
-          "text": "京都産業大学 12-7 九州大学"
-        },
-        {
-          "division": "男子",
-          "text": "早稲田大学 9-3 福岡大学"
+          "matchup": "福岡大学 vs 早稲田大学",
+          "teams": [
+            "fukuoka-u",
+            "waseda-u"
+          ],
+          "score": [
+            3,
+            9
+          ]
         }
       ],
       "tickets": {
@@ -186,28 +376,34 @@
       "round": "1回戦",
       "date": "2026-11-14",
       "region": "宮城",
-      "venue": "岩沼市陸上競技場",
+      "venue_id": "iwanuma-athletic",
       "status": "scheduled",
       "games": [
         {
           "division": "女子",
           "start": "11:00",
-          "matchup": "東北大学 vs 日本体育大学"
+          "matchup": "東北大学 vs 日本体育大学",
+          "teams": [
+            "tohoku-u",
+            "nittai-u"
+          ],
+          "score": [
+            3,
+            11
+          ]
         },
         {
           "division": "男子",
           "start": "14:00",
-          "matchup": "東北大学 vs 慶應義塾大学"
-        }
-      ],
-      "results": [
-        {
-          "division": "女子",
-          "text": "日本体育大学 11-3 東北大学"
-        },
-        {
-          "division": "男子",
-          "text": "慶應義塾大学 9-5 東北大学"
+          "matchup": "東北大学 vs 慶應義塾大学",
+          "teams": [
+            "tohoku-u",
+            "keio-u"
+          ],
+          "score": [
+            5,
+            9
+          ]
         }
       ],
       "tickets": {
@@ -237,29 +433,35 @@
       "round": "1回戦",
       "date": "2026-11-15",
       "region": "愛知",
-      "venue": "CSアセット港サッカー場",
-      "venue_note": "名古屋市",
+      "venue_id": "cs-asset-minato",
       "status": "scheduled",
       "games": [
         {
           "division": "女子",
           "start": "10:00",
-          "matchup": "名古屋大学 vs 酪農学園大学"
+          "matchup": "名古屋大学 vs 酪農学園大学",
+          "teams": [
+            "nagoya-u",
+            "rakuno-gakuen-u"
+          ],
+          "score": [
+            7,
+            8
+          ],
+          "result_note": "延長"
         },
         {
           "division": "男子",
           "start": "14:00",
-          "matchup": "名古屋大学 vs 北海道大学"
-        }
-      ],
-      "results": [
-        {
-          "division": "女子",
-          "text": "酪農学園大学 8-7 名古屋大学（延長）"
-        },
-        {
-          "division": "男子",
-          "text": "名古屋大学 5-2 北海道大学"
+          "matchup": "名古屋大学 vs 北海道大学",
+          "teams": [
+            "nagoya-u",
+            "hokkaido-u"
+          ],
+          "score": [
+            5,
+            2
+          ]
         }
       ],
       "tickets": {
@@ -289,28 +491,34 @@
       "round": "1回戦",
       "date": "2026-11-15",
       "region": "京都",
-      "venue": "宝が池球技場",
+      "venue_id": "takaragaike",
       "status": "scheduled",
       "games": [
         {
           "division": "男子",
           "start": "10:00",
-          "matchup": "ACL vs ARM ARTISTA"
+          "matchup": "ACL vs ARM ARTISTA",
+          "teams": [
+            "acl",
+            "arm-artista"
+          ],
+          "score": [
+            8,
+            5
+          ]
         },
         {
           "division": "女子",
           "start": "14:00",
-          "matchup": "NLC SCHERZO vs SELFISH"
-        }
-      ],
-      "results": [
-        {
-          "division": "男子",
-          "text": "ACL 8-5 ARM ARTISTA"
-        },
-        {
-          "division": "女子",
-          "text": "NLC SCHERZO 13-5 SELFISH"
+          "matchup": "NLC SCHERZO vs SELFISH",
+          "teams": [
+            "nlc-scherzo",
+            "selfish"
+          ],
+          "score": [
+            13,
+            5
+          ]
         }
       ],
       "tickets": {
@@ -340,29 +548,35 @@
       "round": "準決勝",
       "date": "2026-11-21",
       "region": "東京",
-      "venue": "大井ホッケー競技場 サブピッチ",
-      "venue_note": "東京都品川区",
+      "venue_id": "oi-hockey",
+      "venue_detail": "サブピッチ",
       "status": "scheduled",
       "games": [
         {
           "division": "男子",
           "start": "11:00",
-          "matchup": "GRIZZLIES vs North AXIS"
+          "matchup": "GRIZZLIES vs North AXIS",
+          "teams": [
+            "grizzlies",
+            "north-axis"
+          ],
+          "score": [
+            16,
+            1
+          ]
         },
         {
           "division": "女子",
           "start": "14:00",
-          "matchup": "NeO vs FUSION"
-        }
-      ],
-      "results": [
-        {
-          "division": "男子",
-          "text": "GRIZZLIES 16-1 North AXIS"
-        },
-        {
-          "division": "女子",
-          "text": "NeO 13-5 FUSION"
+          "matchup": "NeO vs FUSION",
+          "teams": [
+            "neo",
+            "fusion"
+          ],
+          "score": [
+            13,
+            5
+          ]
         }
       ],
       "tickets": {
@@ -396,22 +610,29 @@
       "round": "準決勝",
       "date": "2026-11-28",
       "region": "京都",
-      "venue": "たけびしスタジアム京都",
+      "venue_id": "takebishi-kyoto",
       "venue_note": "西京極総合運動公園。阪急京都線「西京極駅」から徒歩約5分。駐車場は混雑が予想されると案内されています",
       "status": "scheduled",
       "games": [
         {
           "division": "男子",
           "start": "11:00",
-          "matchup": "KAWASAKI FALCONS（東日本2位・WC） vs ACL（関西1位）"
+          "matchup": "KAWASAKI FALCONS（東日本2位・WC） vs ACL（関西1位）",
+          "teams": [
+            "kawasaki-falcons",
+            "acl"
+          ]
         },
         {
           "division": "女子",
           "start": "14:00",
-          "matchup": "MISTRAL（東日本2位・WC） vs NLC SCHERZO（関西1位）"
+          "matchup": "MISTRAL（東日本2位・WC） vs NLC SCHERZO（関西1位）",
+          "teams": [
+            "mistral",
+            "nlc-scherzo"
+          ]
         }
       ],
-      "results": [],
       "tickets": {
         "url": "https://jpnlacrosse-zenclub2026-semi-kyoto.peatix.com",
         "note": "Peatixで販売。学生 前売1,300円・当日1,500円／一般 前売1,800円・当日2,000円"
@@ -452,22 +673,29 @@
       "round": "準決勝",
       "date": "2026-11-29",
       "region": "京都",
-      "venue": "たけびしスタジアム京都",
+      "venue_id": "takebishi-kyoto",
       "venue_note": "西京極総合運動公園。阪急京都線「西京極駅」から徒歩約5分。駐車場は混雑が予想されると案内されています",
       "status": "scheduled",
       "games": [
         {
           "division": "女子",
           "start": "11:00",
-          "matchup": "関西学院大学（関西学生1位） vs 京都産業大学（関西学生2位・WC）"
+          "matchup": "関西学院大学（関西学生1位） vs 京都産業大学（関西学生2位・WC）",
+          "teams": [
+            "kwansei-gakuin-u",
+            "kyoto-sangyo-u"
+          ]
         },
         {
           "division": "男子",
           "start": "14:00",
-          "matchup": "関西学院大学（関西学生1位） vs 早稲田大学（関東学生2位・WC）"
+          "matchup": "関西学院大学（関西学生1位） vs 早稲田大学（関東学生2位・WC）",
+          "teams": [
+            "kwansei-gakuin-u",
+            "waseda-u"
+          ]
         }
       ],
-      "results": [],
       "tickets": {
         "url": "https://jpnlacrosse-zengaku2026-semi-kyoto.peatix.com",
         "note": "Peatixで販売（当日現金販売あり）。学生 前売1,300円・当日1,500円／一般 前売1,800円・当日2,000円／中学生以下無料"
@@ -508,8 +736,8 @@
       "round": "決勝",
       "date": "2026-12-05",
       "region": "東京",
-      "venue": "大井ホッケー競技場 メインピッチ",
-      "venue_note": "東京都品川区",
+      "venue_id": "oi-hockey",
+      "venue_detail": "メインピッチ",
       "status": "scheduled",
       "games": [
         {
@@ -523,7 +751,6 @@
           "matchup": "NeO vs 11月28日 京都会場の勝者"
         }
       ],
-      "results": [],
       "tickets": {
         "url": "https://jpnlacrosse-zenclub2026-final.peatix.com",
         "note": "Peatixで販売。学生 前売1,600円・当日1,800円／一般 前売2,300円・当日2,500円"
@@ -561,22 +788,29 @@
       "round": "準決勝",
       "date": "2026-12-06",
       "region": "東京",
-      "venue": "大井ホッケー競技場 メインピッチ",
-      "venue_note": "東京都品川区",
+      "venue_id": "oi-hockey",
+      "venue_detail": "メインピッチ",
       "status": "scheduled",
       "games": [
         {
           "division": "女子",
           "start": "11:00",
-          "matchup": "日本体育大学 vs 酪農学園大学"
+          "matchup": "日本体育大学 vs 酪農学園大学",
+          "teams": [
+            "nittai-u",
+            "rakuno-gakuen-u"
+          ]
         },
         {
           "division": "男子",
           "start": "14:00",
-          "matchup": "慶應義塾大学 vs 名古屋大学"
+          "matchup": "慶應義塾大学 vs 名古屋大学",
+          "teams": [
+            "keio-u",
+            "nagoya-u"
+          ]
         }
       ],
-      "results": [],
       "tickets": {
         "url": "https://jpnlacrosse-zengaku2026-semi-tokyo.peatix.com",
         "note": "Peatixで販売（当日現金販売あり）。学生 前売1,300円・当日1,500円／一般 前売1,800円・当日2,000円／中学生以下無料"
@@ -609,8 +843,7 @@
       "round": "決勝",
       "date": "2026-12-20",
       "region": "東京",
-      "venue": "スピアーズえどりくフィールド",
-      "venue_note": "東京都江戸川区",
+      "venue_id": "edoriku",
       "status": "scheduled",
       "games": [
         {
@@ -624,7 +857,6 @@
           "matchup": "東京会場の勝者 vs 京都会場の勝者"
         }
       ],
-      "results": [],
       "tickets": {
         "url": "https://jpnlacrosse-zengaku2026-final.peatix.com",
         "note": "Peatixで販売（当日現金販売あり）。学生 前売1,600円・当日1,800円／一般 前売2,300円・当日2,500円／中学生以下無料"
@@ -657,8 +889,9 @@
       "round": "A1",
       "date": "2027-01-17",
       "region": "東京",
-      "venue": "大井ホッケー競技場 メインピッチ",
-      "venue_note": "東京都品川区。東京モノレール「大井競馬場前駅」から徒歩約8分。公共交通機関での来場が案内されています",
+      "venue_id": "oi-hockey",
+      "venue_detail": "メインピッチ",
+      "venue_note": "東京モノレール「大井競馬場前駅」から徒歩約8分。公共交通機関での来場が案内されています",
       "status": "scheduled",
       "games": [
         {
@@ -672,7 +905,6 @@
           "matchup": "全日本クラブ選手権 優勝チーム vs 全日本大学選手権 優勝校"
         }
       ],
-      "results": [],
       "tickets": {
         "url": "https://w.pia.jp/t/allj-lacrosse/",
         "note": "チケットぴあで販売（他では販売しないと案内）。メインスタンド 早期販売（12/4〜12/25）一般2,500円・学生2,000円、前売 一般3,000円・学生2,300円、当日 一般3,200円・学生2,500円／バックスタンド芝生席 一般2,000円・学生1,500円／中学生以下無料"
