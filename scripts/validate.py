@@ -30,7 +30,8 @@ REQUIRED_VENUE = ["id", "name", "region"]
 REQUIRED_TEAM = ["id", "name", "kind"]
 REQUIRED_LEAGUE = ["id", "name", "category", "division", "region", "standings", "sources", "checked_at"]
 COLLECTIONS = ("venues", "teams", "leagues")
-REQUIRED_ARTICLE = ["title", "slug", "date", "status", "events", "summary"]
+REQUIRED_ARTICLE = ["title", "slug", "date", "status", "summary"]
+ARTICLE_AUTHORS = {"editorial", "ai"}
 ARTICLE_STATUSES = {"draft", "published"}
 
 errors, warnings = [], []
@@ -215,7 +216,33 @@ def validate_events(data, base=None):
 DATE_IN_TEXT = re.compile(r"\d{1,2}月\d{1,2}日|\d{1,2}/\d{1,2}|\d{1,2}:\d{2}")
 
 
-def validate_articles(articles, events_by_id):
+def check_ai_facts(where, a, data):
+    """AIが書いた記事（author: ai）の事実検証。本文の数字とスコアが大会データ・順位表にあるかを確かめる。
+
+    - 「a-b」「a対b」の形はスコアとみなし、対象の試合に同じスコアがなければエラー
+    - 10以上の数字は、対象の大会・試合・順位表に出てくる数字でなければエラー（1桁は件数などに使うので対象外）
+    """
+    facts = L.article_facts(a, data)
+    body = re.sub(r"<!--.*?-->", "", a["_body"], flags=re.S)
+    body = L.SHORTCODE_RE.sub("", L.REF_RE.sub("", body))
+    body = re.sub(r"\]\(https?://[^)]+\)", "]", body)
+    for m in L.SCORE_RE.finditer(body):
+        pair = (int(m.group(1)), int(m.group(2)))
+        if pair not in facts["scores"]:
+            err("%s: スコア %r が対象の試合データにありません（AI記事の事実検証）" % (where, m.group(0)))
+    rest = L.SCORE_RE.sub("", body)
+    for m in L.NUM_RE.finditer(rest):
+        n = int(m.group(0))
+        if n >= 10 and n not in facts["numbers"]:
+            err("%s: 数字 %s が対象の大会・試合・順位表のデータにありません（AI記事の事実検証）" % (where, m.group(0)))
+    if not a.get("events") and not a.get("leagues"):
+        err("%s: AI記事は前付け events か leagues で根拠のデータを指定してください" % where)
+
+
+def validate_articles(articles, events_by_id, data=None):
+    data = data or {"events": list(events_by_id.values()), "series": {}}
+    team_ids = {t["id"] for t in data.get("teams", [])}
+    league_ids = {lg["id"] for lg in data.get("leagues", [])}
     slugs = {}
     for a in articles:
         where = "articles/%s" % a["_path"].name
@@ -232,16 +259,36 @@ def validate_articles(articles, events_by_id):
             check_date(where + ".date", a["date"])
         if a.get("status") and a["status"] not in ARTICLE_STATUSES:
             err("%s: status は draft / published: %r" % (where, a["status"]))
+        if not a.get("events") and not a.get("leagues"):
+            err("%s: 前付け events（大会ID）か leagues（リーグID）のどちらかが必要です" % where)
+        if a.get("type") not in L.ARTICLE_TYPES:
+            err("%s: type は %s のいずれか: %r" % (where, " / ".join(L.ARTICLE_TYPES), a.get("type")))
+        if a.get("author") not in ARTICLE_AUTHORS:
+            err("%s: author は editorial / ai: %r" % (where, a.get("author")))
+        if a.get("image") and not (L.ROOT / a["image"]).exists():
+            err("%s: 画像 %s がありません" % (where, a["image"]))
         for eid in a.get("events", []):
             if eid not in events_by_id:
                 err("%s: 前付け events に存在しない大会ID %s" % (where, eid))
+        for lid in a.get("leagues", []):
+            if lid not in league_ids:
+                err("%s: 前付け leagues に存在しないリーグID %s" % (where, lid))
+        for tid in a.get("teams", []):
+            if tid not in team_ids:
+                err("%s: 前付け teams に存在しないチームID %s" % (where, tid))
         body = a["_body"]
         for m in L.SHORTCODE_RE.finditer(body):
             if m.group(2) not in events_by_id:
                 err("%s: 本文に存在しない大会ID %s" % (where, m.group(2)))
             elif m.group(1) == "event" and m.group(2) not in a.get("events", []):
                 warn("%s: 本文の大会ID %s が前付け events にありません" % (where, m.group(2)))
-        plain = re.sub(r"<!--.*?-->", "", L.SHORTCODE_RE.sub("", body), flags=re.S)
+        for m in L.REF_RE.finditer(body):
+            ok = m.group(2) in (team_ids if m.group(1) == "team" else league_ids)
+            if not ok:
+                err("%s: 本文に存在しない%sID %s" % (where, "チーム" if m.group(1) == "team" else "リーグ", m.group(2)))
+        if a.get("author") == "ai" and "events" in data and "series" in data and data["series"]:
+            check_ai_facts(where, a, data)
+        plain = re.sub(r"<!--.*?-->", "", L.REF_RE.sub("", L.SHORTCODE_RE.sub("", body)), flags=re.S)
         for m in DATE_IN_TEXT.finditer(plain):
             warn("%s: 本文に日付・時刻 %r を直接記載しています。{{date:ID}} や {{event:ID}} で大会データを参照してください"
                  % (where, m.group(0)))
@@ -354,7 +401,7 @@ def main(argv=None):
     except Exception as ex:
         err("記事を読めません: %s" % ex)
         articles = []
-    validate_articles(articles, by_id)
+    validate_articles(articles, by_id, data)
     validate_ads(L.ROOT / "ads.json")
     if not args.data_only:
         validate_dist(Path(args.dist))

@@ -3,46 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f3d2e">
+<meta name="theme-color" content="#0c0f0e">
 <meta name="color-scheme" content="light dark">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:type" content="{{og_type}}">
-{{canonical}}<link rel="stylesheet" href="{{root}}static/style.css">
+{{canonical}}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap">
+<link rel="stylesheet" href="{{root}}static/style.css">
 <script src="{{root}}static/site.js" defer></script>
 </head>
 <body data-page="{{page_kind}}" data-build-date="{{build_date}}">
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site-header">
-  <div class="wrap nav">
-    <a class="logo" href="{{root}}">LAX<span>FIELD</span><i>.</i></a>
+  <div class="nav">
+    <a class="logo" href="{{root}}">LAX FIELD<i>.</i></a>
     <nav aria-label="メインメニュー">
       <a href="{{root}}calendar/"{{nav_calendar}}>大会日程</a>
+      <a href="{{root}}notes/"{{nav_notes}}>記事</a>
+      <a href="{{root}}leagues/"{{nav_leagues}}>順位</a>
       <a href="{{root}}teams/"{{nav_teams}}>チーム</a>
       <a href="{{root}}venues/"{{nav_venues}}>会場</a>
-      <a href="{{root}}leagues/"{{nav_leagues}}>順位</a>
-      <a href="{{root}}notes/"{{nav_notes}}>観戦メモ</a>
       <a href="{{root}}guide/"{{nav_guide}}>はじめての観戦</a>
     </nav>
+    <a class="nav-cta" href="{{root}}calendar/">日程を探す</a>
   </div>
 </header>
 <nav class="tabbar" aria-label="メニュー（スマートフォン）">
   <a href="{{root}}"{{nav_home}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</a>
   <a href="{{root}}calendar/"{{nav_calendar}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>日程</a>
+  <a href="{{root}}notes/"{{nav_notes}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h4"/></svg>記事</a>
+  <a href="{{root}}leagues/"{{nav_leagues}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>順位</a>
   <a href="{{root}}teams/"{{nav_teams}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>チーム</a>
-  <a href="{{root}}venues/"{{nav_venues}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>会場</a>
-  <a href="{{root}}notes/"{{nav_notes}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h4"/></svg>メモ</a>
 </nav>
 <main id="main">
 {{content}}
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <a class="logo" href="{{root}}">LAX<span>FIELD</span><i>.</i></a>
-    <p>ラクロス観戦のための独立系メディアです。日本ラクロス協会などの主催者とは関係ありません。掲載内容は編集部が公式発表を確認したもので、試合時間・チケット・日程変更は主催者の公式案内を優先してください。</p>
+    <div class="ft-grid">
+      <p>ラクロス観戦のための独立系メディアです。日本ラクロス協会などの主催者とは関係ありません。掲載内容は編集部が公式発表を確認したもので、試合時間・チケット・日程変更は主催者の公式案内を優先してください。</p>
+      <nav aria-label="フッターメニュー"><a href="{{root}}calendar/">大会日程</a><a href="{{root}}notes/">記事</a><a href="{{root}}leagues/">順位</a><a href="{{root}}teams/">チーム</a><a href="{{root}}venues/">会場</a><a href="{{root}}guide/">はじめての観戦</a></nav>
+    </div>
     <p class="fine">日付・時刻は日本時間です。最終ビルド {{build_date}}</p>
+    <p class="ft-wordmark" aria-hidden="true">LAX FIELD<i>.</i></p>
   </div>
 </footer>
 </body>

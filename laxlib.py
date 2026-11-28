@@ -27,7 +27,18 @@ TEAM_KINDS = SPORT["team_kinds"]
 DIVISIONS = SPORT["divisions"]
 STATUSES = {"scheduled": "開催予定", "postponed": "延期", "cancelled": "中止"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-SHORTCODE_RE = re.compile(r"\{\{(event|date|venue):([a-z0-9-]+)\}\}")
+SHORTCODE_RE = re.compile(r"\{\{(event|date|venue|results):([a-z0-9-]+)\}\}")   # 大会IDを参照
+REF_RE = re.compile(r"\{\{(team|league|standings):([a-z0-9-]+)\}\}")            # チーム・リーグIDを参照
+
+# 記事の種類（前付け type）。label は一覧の表示名、en はカバーの英字
+ARTICLE_TYPES = {
+    "memo": {"label": "観戦メモ", "en": "MATCH NOTE"},
+    "preview": {"label": "プレビュー", "en": "PREVIEW"},
+    "recap": {"label": "試合レポート", "en": "RECAP"},
+    "standings": {"label": "リーグ戦まとめ", "en": "STANDINGS"},
+    "feature": {"label": "特集", "en": "FEATURE"},
+}
+LIST_FIELDS = ("events", "leagues", "teams")
 
 
 def today_jst():
@@ -71,8 +82,9 @@ def parse_front_matter(text):
             raise ValueError("前付けの行を解釈できません: %r" % line)
         key, value = line.split(":", 1)
         meta[key.strip()] = value.strip()
-    if "events" in meta:
-        meta["events"] = [x.strip() for x in meta["events"].strip("[]").split(",") if x.strip()]
+    for k in LIST_FIELDS:
+        if k in meta:
+            meta[k] = [x.strip() for x in meta[k].strip("[]").split(",") if x.strip()]
     return meta, body
 
 
@@ -82,7 +94,10 @@ def load_articles(directory=ARTICLES_DIR):
         meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
         meta["_path"] = path
         meta["_body"] = body
-        meta.setdefault("events", [])
+        for k in LIST_FIELDS:
+            meta.setdefault(k, [])
+        meta.setdefault("type", "memo")
+        meta.setdefault("author", "editorial")
         articles.append(meta)
     return articles
 
@@ -117,3 +132,46 @@ def fmt_date(value, with_year=True):
     d = parse_date(value) if isinstance(value, str) else value
     s = "%d月%d日（%s）" % (d.month, d.day, WEEKDAYS[d.weekday()])
     return ("%d年" % d.year + s) if with_year else s
+
+
+NUM_RE = re.compile(r"\d+")
+SCORE_RE = re.compile(r"(\d+)\s*(?:-|－|–|対)\s*(\d+)")
+
+
+def article_facts(article, data):
+    """記事が使ってよい事実（数字・スコア）を大会データから集める。AI記事の事実検証と scripts/factsheet.py で使う。
+
+    対象: 前付けの events / leagues / teams、その大会に出るチームの掲載試合すべて、そのチームが載っている順位表。
+    """
+    events = {ev["id"]: ev for ev in data["events"]}
+    leagues = {lg["id"]: lg for lg in data.get("leagues", [])}
+    teams = set(article.get("teams", []))
+    evs = [events[i] for i in article.get("events", []) if i in events]
+    for ev in evs:
+        for g in ev.get("games", []):
+            teams.update(g.get("teams") or [])
+    for i in article.get("leagues", []):
+        if i in leagues:
+            teams.update(r["team"] for r in leagues[i]["standings"])
+    games = [(ev, g) for ev in data["events"] for g in ev.get("games", [])
+             if ev in evs or set(g.get("teams") or []) & teams]
+    lgs = [lg for lg in leagues.values() if lg["id"] in article.get("leagues", [])
+           or any(r["team"] in teams for r in lg["standings"])]
+    numbers, scores = set(), set()
+
+    def add_text(t):
+        numbers.update(int(x) for x in NUM_RE.findall(str(t)))
+
+    for ev, g in games:
+        add_text(ev["date"]); add_text(ev["round"]); add_text(data["series"][ev["series"]]["name"])
+        add_text(g.get("start", "")); add_text(g["matchup"])
+        if g.get("score"):
+            a, b = g["score"]
+            numbers.update((a, b))
+            scores.update(((a, b), (b, a)))
+    for lg in lgs:
+        add_text(lg["name"]); add_text(lg.get("season", "")); add_text(lg.get("as_of", ""))
+        for r in lg["standings"]:
+            for v in r.values():
+                add_text(v)
+    return {"numbers": numbers, "scores": scores, "teams": teams, "games": games, "leagues": lgs}

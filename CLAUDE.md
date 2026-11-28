@@ -8,23 +8,27 @@
 |---|---|---|
 | **原本（編集する）** | `events.json` | 大会データ（`series`・`venues`・`teams`・`leagues`・`events`）。サイトの日程・会場・時刻・チケット・配信・結果はすべてここから表示 |
 | | `sport.json` | 競技ごとに変える設定（区分・チームの種別・男女・順位表の項目）。他競技に転用するときに差し替える |
-| | `articles/*.md` | 「今週末の観戦メモ」記事。前付け + 簡易Markdown |
-| | `site.json` | サイト名・説明・公開URL（`base_url`） |
+| | `articles/*.md` | 記事（観戦メモ・プレビュー・試合レポート・リーグ戦まとめ・特集）。前付け + 簡易Markdown |
+| | `site.json` | サイト名・説明・公開URL（`base_url`）・トップの背景画像（`hero_image`） |
 | | `sources.json` | 公式情報の監視先 |
 | | `ads.json` | 広告・アフィリエイト枠（下記「広告枠」） |
 | | `static/illust/*.svg` | イラスト（自作のSVG。トップ・ガイド・会場ページに埋め込み、CSSで動かす） |
+| | `static/img/*.jpg` | キービジュアル・記事カバー・帯の背景。`scripts/make_visuals.py` で生成。写真に差し替える手順は `docs/image-prompts.md` |
 | | `templates/base.html`, `static/` | 共通レイアウト、CSS、JS |
 | **スクリプト** | `build.py` | サイト生成 |
 | | `scripts/validate.py` | データ・記事・生成ページの検証 |
 | | `scripts/diff_events.py` | 大会データの変更前後（PR本文用） |
+| | `scripts/factsheet.py` | AI記事の根拠になるファクトシート（`--suggest` で記事の候補） |
+| | `scripts/make_visuals.py` | `static/img/` の画像を生成（Pillow が必要。ビルドには不要） |
 | | `scripts/fetch_sources.py` | 監視先の公式ページを取得 |
 | | `scripts/run_official_check.sh` | 公式情報チェックの手動実行 |
 | | `routines/official-check.md` | 定期実行（ルーティン）用プロンプト |
+| | `routines/article-writer.md` | AIでデータ記事を下書きする手順（official-check から呼ぶ） |
 | **生成物（編集しない）** | `dist/` | `build.py` が毎回削除して作り直す。git 管理外 |
 | | `.cache/` | 取得した公式ページのテキストと状態。git 管理外 |
 | 参考 | `legacy/published-snapshot-2026-11-28.html` | 旧版（ChatGPTで公開した初版）のスナップショット |
 
-ページ構成: `/`（トップ）、`/calendar/`（大会日程・絞り込み）、`/events/<大会ID>/`（大会詳細）、`/teams/`・`/teams/<チームID>/`、`/venues/`・`/venues/<会場ID>/`、`/leagues/<リーグID>/`（順位表。データがあるときだけ）、`/notes/`・`/notes/<slug>/`（観戦メモ）、`/guide/`（はじめての観戦）。リンクはすべて相対パスで、サブディレクトリに公開しても動く。
+ページ構成: `/`（トップ）、`/calendar/`（大会日程・絞り込み）、`/events/<大会ID>/`（大会詳細）、`/teams/`・`/teams/<チームID>/`、`/venues/`・`/venues/<会場ID>/`、`/leagues/<リーグID>/`（順位表。データがあるときだけ）、`/notes/`・`/notes/<slug>/`（記事。URLは旧「観戦メモ」のまま）、`/guide/`（はじめての観戦）。リンクはすべて相対パスで、サブディレクトリに公開しても動く。
 
 ## ローカル起動
 
@@ -87,23 +91,39 @@ python3 scripts/validate.py     # 検証（ビルド後に実行）
 
 ```markdown
 ---
-title: 今週末の観戦メモ：〇〇
-slug: 2026-12-03-tokyo-weekend      # URL /notes/<slug>/ になる。公開後は変えない
-date: 2026-12-03                    # 公開日
+title: 全日本大学選手権1回戦の結果まとめ
+slug: 2026-11-29-univ-first-round   # URL /notes/<slug>/ になる。公開後は変えない
+date: 2026-11-29                    # 公開日
 status: draft                       # draft（非公開）/ published
-events: jclc2026-final, jnclc2026-sf-tokyo   # 対象大会ID
+type: recap                         # memo（観戦メモ）/ preview / recap（試合レポート）/ standings（リーグ戦まとめ）/ feature（特集）
+author: ai                          # editorial（編集部が執筆）/ ai（AIが下書き。事実検証が走る）
+events: jnclc2026-r1-hiroshima, jnclc2026-r1-fukuoka   # 根拠の大会ID
+leagues: kanto-u-m-2026-a           # 根拠のリーグID（events か leagues のどちらかは必須）
+teams: keio-u, waseda-u             # 主役のチームID（関連記事に使う。任意）
+image: static/photos/xxx.jpg        # 任意。なければ種類ごとのカバー（static/img/cover-<type>.jpg）
+image_alt: 画像の説明
+image_credit: AI生成イメージ        # 画像生成AIの画像には必ず入れる
 summary: 一覧とmeta descriptionに使う1〜2文
 ---
 本文。## 見出し、- 箇条書き、**強調**、[リンク](https://...) が使える。
 
-{{event:jclc2026-final}}      ← 大会カード（日程・会場・時刻・チケット・配信・出典を大会データから表示）
-勝者は {{date:jnclc2026-final}} の決勝（{{venue:jnclc2026-final}}）へ。   ← 日付・会場を大会データから差し込む
+{{event:jclc2026-final}}        ← 大会カード（日程・会場・時刻・チケット・配信・出典）
+{{results:jclc2026-sf-tokyo}}   ← その大会の結果（スコア）
+{{standings:kanto-u-m-2026-a}}  ← 順位表
+勝者は {{date:jnclc2026-final}} の決勝（{{venue:jnclc2026-final}}）へ。{{team:waseda-u}} と {{league:kanto-u-m-2026-a}} はリンクになる。
 ```
 
 - 本文に日付や時刻を直接書かない（検証で警告される）。大会データを直せば記事の表示も揃う。
-- 観戦できる試合や案内を公式に確認できない週は記事を作らない。
+- 観戦できる試合や案内を公式に確認できない週は観戦メモを作らない。
 - 記事本文・写真を転載しない。確認できた事実を自分の言葉でまとめる。
 - 公開: 編集者が内容を確認して `status: published` に変える。
+
+### AIで書く記事（author: ai）
+
+- 根拠は `python3 scripts/factsheet.py --event <ID> --league <ID>` の出力だけ。手順とルールは `routines/article-writer.md`。
+- `scripts/validate.py` が本文の数字とスコアを大会データと照合する（事実検証）。「a-b」の形のスコアが対象の試合にない、10以上の数字が対象の大会・試合・順位表にない、のどちらかでエラー。計算した数字（点差・合計など）も弾かれる。
+- 記事ページには「AI×編集部」のラベルと、作り方の説明（大会データからAIが下書きし編集部が確認）が自動で付く。
+- 書かないもの: 選手・監督の名前、試合内容の描写、観客数・天候、勝敗予想。編集者は公開前にこれらが混ざっていないかを確認する。
 
 ## 広告枠（ads.json）
 
@@ -115,7 +135,10 @@ summary: 一覧とmeta descriptionに使う1〜2文
 
 ## 表示と動き
 
-- ダークモード（端末設定に追従）、ページ遷移アニメーション（View Transitions）、スクロール表示（scroll-driven animations）、ヒーローのイラストのアニメーションは、端末の「視差効果を減らす」設定（prefers-reduced-motion）がオンなら止まる。
+- デザインの方向: 特大の英字ワードマーク（Anton）、白黒交互の帯、横に流れるティッカー、ピル型ボタン、ティールグリーンと白い角丸カード、濃淡2色の見出し。フォントは Google Fonts（Anton・Noto Sans JP）を読み込む。読み込めない環境では端末のフォントで表示される。
+- トップ: ワードマーク＋背景画像、次の試合カード（カウントダウン）、ティッカー（開催予定と最新結果）、数字のカウントアップ、記事、最新の結果、地区リーグの1位。
+- 記事一覧は種類で絞り込める（`?type=recap` など）。記事ページには読了バーが出る。
+- ダークモード（端末設定に追従）、ページ遷移アニメーション（View Transitions）、スクロール表示（scroll-driven animations）、ティッカーとヒーロー画像のゆっくりしたズームは、端末の「視差効果を減らす」設定（prefers-reduced-motion）がオンなら止まる。
 - トップの「次の試合」は大会データの開始時刻（日本時間）から閲覧時にカウントダウンする。大会ページから `.ics`（カレンダー登録）をダウンロードできる。終了時刻は公式にないので入れていない。
 - スマホでは画面下のタブバーで主要ページに移動する。
 

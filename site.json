@@ -5,5 +5,6 @@
   "base_url": "https://tokyo-yuzen.site/lax-field/",
   "timezone": "Asia/Tokyo",
   "jla_national_top": "https://www.lacrosse.gr.jp/national_top/",
-  "jla_top": "https://www.lacrosse.gr.jp/"
+  "jla_top": "https://www.lacrosse.gr.jp/",
+  "hero_image": "static/img/hero.jpg"
 }

@@ -129,3 +129,60 @@
     });
   });
 })();
+
+// 数字のカウントアップ（画面に入ったとき。動きを減らす設定ではそのまま表示）
+(function () {
+  "use strict";
+  var els = document.querySelectorAll("[data-count]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      var el = en.target, to = parseInt(el.getAttribute("data-count"), 10), t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 900);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.4 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+// 記事一覧：種類で絞り込み（?type= でURLに残す）
+(function () {
+  "use strict";
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-type-filter]"));
+  var list = document.getElementById("posts");
+  if (!buttons.length || !list) return;
+  function apply(type, push) {
+    list.querySelectorAll(".post-card").forEach(function (c) { c.hidden = !!type && c.getAttribute("data-type") !== type; });
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-type-filter") === type)); });
+    if (push) history.replaceState(null, "", location.pathname + (type ? "?type=" + type : ""));
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-type-filter"), true); });
+  });
+  apply(new URLSearchParams(location.search).get("type") || "", false);
+})();
+
+// 記事の読了バー
+(function () {
+  "use strict";
+  var bar = document.querySelector(".read-progress");
+  var body = document.querySelector(".article");
+  if (!bar || !body) return;
+  function update() {
+    var r = body.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    bar.style.setProperty("--p", p.toFixed(3));
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
