@@ -91,3 +91,41 @@
   });
   apply(false);
 })();
+
+// 次の試合までのカウントダウン（日本時間の開始時刻から計算。JSがなくても日時は表示される）
+(function () {
+  "use strict";
+  var card = document.querySelector("[data-start]");
+  var out = card && card.querySelector("[data-countdown]");
+  if (!out) return;
+  var start = new Date(card.getAttribute("data-start")).getTime();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var diff = start - Date.now();
+    if (diff <= 0) {
+      out.textContent = diff > -4 * 3600 * 1000 ? "本日開催中（試合状況は公式でご確認ください）" : "";
+      return false;
+    }
+    var d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60;
+    out.innerHTML = "開始まで " + (d ? "<b>" + d + "</b>日 " : "") + "<b>" + pad(h) + "</b>時間 <b>" + pad(m) + "</b>分";
+    return true;
+  }
+  if (tick()) setInterval(tick, 30000);
+})();
+
+// 共有ボタン（端末の共有機能。なければURLをコピー）
+(function () {
+  "use strict";
+  document.querySelectorAll("[data-share]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var data = { title: document.title, url: location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(location.href).then(function () {
+          btn.textContent = "URLをコピーしました";
+          setTimeout(function () { btn.textContent = "共有"; }, 2000);
+        });
+      }
+    });
+  });
+})();

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" class="hero-art" role="img" aria-label="ラクロスのスティックから放たれたボールがゴールへ向かうイラスト">
+  <defs>
+    <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0H16M0 0V16" stroke="#cfe3d7" stroke-width="1.6" fill="none" opacity=".55"/>
+    </pattern>
+    <clipPath id="pocket">
+      <path d="M-12 0C-20-40-70-110-78-160C-80-185-40-195 0-186C40-195 80-185 78-160C70-110 20-40 12 0Z"/>
+    </clipPath>
+    <radialGradient id="ballShade" cx=".35" cy=".35" r=".7">
+      <stop offset="0" stop-color="#fbffd0"/>
+      <stop offset=".6" stop-color="#e8ff5a"/>
+      <stop offset="1" stop-color="#b9cc2e"/>
+    </radialGradient>
+  </defs>
+
+  <!-- field lines -->
+  <g fill="none" stroke="#e8ff5a" stroke-opacity=".22" stroke-width="2">
+    <circle cx="96" cy="300" r="92"/>
+    <path d="M0 420H600"/>
+    <path d="M300 420V480"/>
+  </g>
+
+  <!-- goal (front view) -->
+  <g class="goal" transform="translate(48 238)">
+    <path d="M0 0H96V96H0Z" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linejoin="round"/>
+    <g stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4">
+      <path d="M0 24H96M0 48H96M0 72H96M24 0V96M48 0V96M72 0V96"/>
+    </g>
+  </g>
+
+  <!-- ball trail -->
+  <path class="trail" d="M430 118C360 70 250 92 168 210" fill="none" stroke="#e8ff5a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <g class="speed" stroke="#ffffff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round">
+    <path d="M200 170L232 150"/>
+    <path d="M214 196L250 174"/>
+    <path d="M186 146L212 130"/>
+  </g>
+
+  <!-- ball -->
+  <g class="ball">
+    <circle cx="160" cy="222" r="17" fill="url(#ballShade)"/>
+    <path d="M148 212C156 220 168 222 176 218" fill="none" stroke="#9fb222" stroke-width="1.5" opacity=".6"/>
+  </g>
+
+  <!-- stick -->
+  <g class="stick" transform="translate(392 318) rotate(30)">
+    <rect x="-7" y="0" width="14" height="300" rx="7" fill="#0a1f17"/>
+    <rect x="-8" y="196" width="16" height="70" rx="5" fill="#e8ff5a" opacity=".9"/>
+    <g stroke="#0a1f17" stroke-width="2" opacity=".35"><path d="M-8 210L8 202M-8 226L8 218M-8 242L8 234M-8 258L8 250"/></g>
+    <g clip-path="url(#pocket)"><rect x="-90" y="-200" width="180" height="210" fill="url(#mesh)"/></g>
+    <path d="M-12 0C-20-40-70-110-78-160C-80-185-40-195 0-186C40-195 80-185 78-160C70-110 20-40 12 0Z" fill="none" stroke="#f4f7f2" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M-60-150C-30-110 30-110 60-150" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-14" y="-6" width="28" height="18" rx="5" fill="#f4f7f2"/>
+  </g>
+
+  <!-- sparkles -->
+  <g class="spark" fill="#e8ff5a">
+    <path d="M520 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>
+    <path d="M110 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"/>
+  </g>
+</svg>

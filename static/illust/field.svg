@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="field-art" role="img" aria-label="ラクロスのフィールドを上から見た図">
+  <rect x="0" y="0" width="440" height="240" rx="16" fill="#165a43"/>
+  <g fill="none" stroke="#f4f7f2" stroke-width="2.5" stroke-opacity=".85">
+    <rect x="20" y="20" width="400" height="200" rx="2"/>
+    <path d="M220 20V220"/>
+    <path d="M147 20V220M293 20V220" stroke-dasharray="6 6" stroke-opacity=".55"/>
+    <path d="M200 60V40M240 60V40M200 180V200M240 180V200"/>
+    <circle cx="75" cy="120" r="16"/>
+    <circle cx="365" cy="120" r="16"/>
+  </g>
+  <g stroke="#ff8a3d" stroke-width="4" stroke-linecap="round">
+    <path d="M75 113V127"/>
+    <path d="M365 113V127"/>
+  </g>
+  <path d="M214 120h12M220 114v12" stroke="#e8ff5a" stroke-width="3" stroke-linecap="round"/>
+  <circle class="field-ball" cx="220" cy="120" r="5" fill="#e8ff5a"/>
+</svg>

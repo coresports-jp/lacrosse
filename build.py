@@ -57,7 +57,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
         "canonical": canonical,
         "og_type": og_type,
     }
-    for key in ("calendar", "teams", "venues", "notes", "guide"):
+    for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "guide"):
         values["nav_" + key] = ' aria-current="page"' if nav == key else ""
     out = TEMPLATE
     for k, v in values.items():
@@ -110,6 +110,84 @@ def result_html(g, ctx):
     w, l, ws, ls = r
     note = "（%s）" % e(g["result_note"]) if g.get("result_note") else ""
     return "%s %d-%d %s%s" % (team_link(w, ctx), ws, ls, team_link(l, ctx), note)
+
+
+ILLUST = ROOT / "static" / "illust"
+
+
+def illust(name):
+    """static/illust の SVG をページに埋め込む（アニメーションを CSS で制御するため）。"""
+    return (ILLUST / name).read_text(encoding="utf-8")
+
+
+def ad_slot(name, ctx):
+    """広告・アフィリエイト枠。ads.json の items が空なら何も出さない（--ads-preview では枠の位置を表示）。"""
+    slot = ctx["ads"].get("slots", {}).get(name)
+    if slot is None:
+        raise SystemExit("ads.json に枠 %s がありません" % name)
+    items = slot.get("items", [])
+    size = e(slot.get("size", "banner"))
+    if not items:
+        if not ctx["ads_preview"]:
+            return ""
+        return '<aside class="ad-slot ad-%s ad-empty" aria-label="広告枠"><p class="ad-label">広告</p><p class="ad-ph">広告枠 %s<br><small>%s</small></p></aside>' % (
+            size, e(name), e(slot.get("note", "")))
+    out = []
+    for it in items:
+        if it.get("html"):
+            out.append('<div class="ad-item ad-raw">%s</div>' % it["html"])
+            continue
+        img = ('<img src="{{root}}%s" alt="" loading="lazy" width="%d" height="%d">' % (
+            e(it["image"]), it.get("width", 120), it.get("height", 120))) if it.get("image") else ""
+        out.append('<a class="ad-item" href="%s" rel="sponsored noopener" target="_blank">%s<span class="ad-text"><b>%s</b>%s%s</span></a>' % (
+            e(it["url"]), img, e(it["title"]), ("<span>%s</span>" % e(it["text"])) if it.get("text") else "",
+            ("<small>提供：%s</small>" % e(it["advertiser"])) if it.get("advertiser") else ""))
+    return '<aside class="ad-slot ad-%s" aria-label="広告"><p class="ad-label">広告</p>%s</aside>' % (size, "".join(out))
+
+
+def first_start(ev):
+    starts = sorted(g["start"].zfill(5) for g in ev.get("games", []) if g.get("start"))
+    return starts[0] if starts else None
+
+
+def next_match(ctx):
+    """日本時間で今日以降、開催予定の最初の大会。"""
+    for ev in ctx["events"]:
+        if ev["status"] == "scheduled" and L.event_when(ev, ctx["today"]) != "finished":
+            return ev
+    return None
+
+
+def ics_text(ev, ctx):
+    """大会1件のカレンダー登録用 .ics。開始時刻が公式にない場合は終日予定。終了時刻は公式にないので入れない。"""
+    import datetime as dt
+    st = first_start(ev)
+    if st:
+        h, m = map(int, st.split(":"))
+        d = L.parse_date(ev["date"])
+        utc = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=L.JST).astimezone(dt.timezone.utc)
+        dtstart = "DTSTART:%s" % utc.strftime("%Y%m%dT%H%M%SZ")
+    else:
+        dtstart = "DTSTART;VALUE=DATE:%s" % ev["date"].replace("-", "")
+    desc = "\\n".join(["%s %s %s" % (g["division"], g.get("start", ""), g["matchup"]) for g in ev.get("games", [])]
+                       + ["公式案内: %s" % ev["sources"][0]["url"], "最新情報は公式案内を確認してください（LAX FIELD）"])
+    esc = lambda x: x.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LAX FIELD//JA", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+             "UID:%s@laxfield" % ev["id"], "DTSTAMP:%sT000000Z" % ctx["today"].strftime("%Y%m%d"), dtstart,
+             "SUMMARY:%s" % esc(event_title(ev, ctx["series"])), "LOCATION:%s" % esc(vname(ev, ctx)),
+             "DESCRIPTION:%s" % esc(desc).replace("\\\\n", "\\n"), "URL:%s" % ev["sources"][0]["url"]]
+    if ev["status"] == "cancelled":
+        lines.append("STATUS:CANCELLED")
+    lines += ["END:VEVENT", "END:VCALENDAR"]
+    return "\r\n".join(lines) + "\r\n"
+
+
+def monogram(name):
+    """チームの頭文字アイコン（ロゴは使わない）。色は名前から決める。"""
+    import hashlib
+    hue = int(hashlib.md5(name.encode()).hexdigest()[:4], 16) % 360
+    ch = name.strip()[0]
+    return '<span class="monogram" style="--hue:%d" aria-hidden="true">%s</span>' % (hue, e(ch))
 
 
 def times_text(ev):
@@ -285,21 +363,46 @@ def build_index(ctx):
     notes = ctx["articles"][:3]
     notes_html = "\n".join(article_card(a, ctx) for a in notes) or \
         '<p class="empty">観戦メモはまだありません。</p>'
-    res = latest_results(ctx)
+    res = latest_results(ctx, limit=6)
     results_html = ""
     if res:
-        results_html = """<section class="wrap section" id="results">
+        results_html = """<section class="wrap section reveal" id="results">
   <div class="section-heading"><div><p class="eyebrow">LATEST RESULTS</p><h2>最新の結果</h2></div><a class="muted-link" href="{{root}}teams/">チーム別に見る</a></div>
-  <ul class="result-list">%s</ul>
+  <ul class="result-list scroller">%s</ul>
 </section>""" % "".join('<li><a class="rl-event" href="{{root}}events/%s/">%s %s</a><span class="rl-score"><b>%s</b> %s</span></li>' % (
             ev["id"], e(L.fmt_date(ev["date"], with_year=False)), e(event_title(ev, ctx["series"])), e(g["division"]), result_html(g, ctx))
             for ev, g in res)
+    nm = next_match(ctx)
+    next_html = ""
+    if nm:
+        st = first_start(nm)
+        iso = "%sT%s:00+09:00" % (nm["date"], st) if st else ""
+        next_html = """<a class="next-card" href="{{root}}events/%s/" data-date="%s"%s>
+      <span class="nc-label">次の試合</span>
+      <span class="nc-title">%s</span>
+      <span class="nc-meta"><time datetime="%s">%s%s</time> ・ %s</span>
+      <span class="nc-count" data-countdown aria-live="off">%s</span>
+    </a>""" % (nm["id"], nm["date"], (' data-start="%s"' % iso) if iso else "", e(event_title(nm, ctx["series"])),
+               iso or nm["date"], e(L.fmt_date(nm["date"], with_year=False)), (" " + st) if st else "",
+               e(vname(nm, ctx)), "開始時刻は公式発表を確認中" if not st else "")
+    steps = [("guide-find.svg", "試合を探す", "区分と開催地で絞り込み", "calendar/"),
+             ("guide-check.svg", "チケットを確認", "公式の購入先と配信", "guide/#step-2"),
+             ("guide-go.svg", "会場へ行く", "アクセスと来場の注意", "venues/"),
+             ("guide-watch.svg", "ボールを追う", "はじめての見どころ", "guide/#step-3")]
+    steps_html = "".join('<a class="step-tile" href="{{root}}%s">%s<b>%s</b><span>%s</span></a>' % (href, illust(img), t, d)
+                         for img, t, d, href in steps)
     content = """<section class="hero">
-  <div class="wrap hero-inner">
-    <p class="eyebrow">JAPAN LACROSSE GUIDE</p>
-    <h1>ラクロスを、<br>観に行こう<span>。</span></h1>
-    <p class="intro">大学・クラブの全国大会の日程と観戦情報。<br>いつ、どこで観られるかをまとめています。</p>
-    <div class="hero-actions"><a class="primary" href="{{root}}calendar/">大会日程を見る</a><a class="secondary" href="{{root}}guide/">はじめての観戦</a></div>
+  <div class="wrap hero-inner hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">JAPAN LACROSSE GUIDE</p>
+      <h1>ラクロスを、<br>観に行こう<span>。</span></h1>
+      <p class="intro">大学・クラブの全国大会の日程と観戦情報。<br>いつ、どこで観られるかをまとめています。</p>
+      <div class="hero-actions"><a class="primary" href="{{root}}calendar/">大会日程を見る</a><a class="secondary" href="{{root}}guide/">はじめての観戦</a></div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-illust">%s</div>
+      %s
+    </div>
   </div>
 </section>
 <section class="wrap section" id="upcoming">
@@ -308,18 +411,18 @@ def build_index(ctx):
   <p class="empty" data-empty-upcoming hidden>現在、掲載している開催予定の大会はありません。<a href="{{root}}calendar/?when=finished">終了した大会</a></p>
 </section>
 %s
-<section class="wrap section" id="notes">
+<div class="wrap">%s</div>
+<section class="wrap section reveal" id="notes">
   <div class="section-heading"><div><p class="eyebrow">WEEKEND NOTES</p><h2>今週末の観戦メモ</h2></div><a class="muted-link" href="{{root}}notes/">記事一覧</a></div>
   <div class="note-grid">%s</div>
 </section>
-<section class="guide-band">
-  <div class="wrap section guide-teaser">
-    <div><p class="eyebrow">FIRST GAME</p><h2>はじめてのラクロス観戦</h2>
-    <p>大会の選び方、チケットと会場の確認、試合の見どころを3つのステップで紹介します。</p></div>
-    <a class="primary" href="{{root}}guide/">観戦ガイドを読む</a>
+<section class="guide-band reveal">
+  <div class="wrap section">
+    <div class="section-heading"><div><p class="eyebrow">FIRST GAME</p><h2>はじめてのラクロス観戦</h2></div><a class="muted-link" href="{{root}}guide/">観戦ガイドを読む</a></div>
+    <div class="step-grid">%s</div>
   </div>
-</section>""" % (up_html, results_html, notes_html)
-    page("index.html", "%s｜%s" % (ctx["site"]["title"], ctx["site"]["tagline"]), content, ctx, kind="home")
+</section>""" % (illust("hero.svg"), next_html, up_html, results_html, ad_slot("home-mid", ctx), notes_html, steps_html)
+    page("index.html", "%s｜%s" % (ctx["site"]["title"], ctx["site"]["tagline"]), content, ctx, kind="home", nav="home")
 
 
 def build_calendar(ctx):
@@ -349,7 +452,8 @@ def build_calendar(ctx):
   <div class="fixtures" id="events">%s</div>
   <p class="empty" id="empty" hidden>条件に合う大会はありません。絞り込み条件を変更してください。<button type="button" id="reset" class="linkish">条件をリセット</button></p>
   <p class="fine">掲載対象は編集部が公式発表を確認した大会です。地区大会は情報源を確認でき次第追加します。<a href="%s" rel="noopener" target="_blank">日本ラクロス協会 全国大会一覧</a></p>
-</section>""" % (cat_buttons, region_opts, items, e(ctx["site"]["jla_national_top"]))
+  %s
+</section>""" % (cat_buttons, region_opts, items, e(ctx["site"]["jla_national_top"]), ad_slot("calendar-bottom", ctx))
     page("calendar/index.html", "大会日程｜%s" % ctx["site"]["title"], content, ctx, kind="calendar", nav="calendar",
          description="大学・クラブのラクロス全国大会の日程、会場、チケット・配信の公式案内。")
 
@@ -392,7 +496,8 @@ def build_event_pages(ctx):
 </section>
 <section class="wrap section narrow">
   <dl class="detail">{rows}</dl>
-  <div class="actions">{ticket}{official}</div>
+  <div class="actions">{ticket}{official}<a class="btn btn-ghost" href="event.ics" download>カレンダーに追加</a><button type="button" class="btn btn-ghost" data-share>共有</button></div>
+  {ad}
   {related}
   <details class="history"><summary>掲載内容の更新履歴</summary><ul>{history}</ul></details>
   <p class="fine">開始時刻・チケット・配信は公式に確認できた項目だけを掲載しています。最新情報は主催者の公式案内を確認してください。</p>
@@ -403,8 +508,10 @@ def build_event_pages(ctx):
             rows="".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), v) for k, v in rows),
             ticket=ext_link(ev["tickets"]["url"], "チケットの公式案内", "btn") if ev.get("tickets") else "",
             official=ext_link(series["official_url"], "大会の公式ページ", "btn btn-ghost"),
-            related=rel_html, history=history)
+            related=rel_html, history=history, ad=ad_slot("event-detail", ctx))
         desc = "%s %s・%s。日程、会場、チケット・配信の公式案内。" % (L.fmt_date(ev["date"]), vname(ev, ctx), title)
+        (DIST / "events" / ev["id"]).mkdir(parents=True, exist_ok=True)
+        (DIST / "events" / ev["id"] / "event.ics").write_bytes(ics_text(ev, ctx).encode("utf-8"))
         page("events/%s/index.html" % ev["id"], "%s %s会場（%s）｜%s" % (title, ev["region"], L.fmt_date(ev["date"], with_year=False), ctx["site"]["title"]),
              content, ctx, description=desc, kind="event", nav="calendar")
 
@@ -441,18 +548,21 @@ def build_teams(ctx):
         cards = []
         for t in members:
             games = team_games(t["id"], ctx)
-            divs = [d for d in L.DIVISIONS if any(g["division"] == d for _, g, _ in games)]
-            cards.append('<article class="note-card team-card"><h3><a href="{{root}}teams/%s/">%s</a></h3><p>%s ・ 掲載試合 %d</p></article>'
-                         % (t["id"], e(t["name"]), e("・".join(divs) or "—"), len(games)))
+            divs = [d for d in L.DIVISIONS if any(g["division"] == d for _, g, _ in games)
+                    or any(lg["division"] == d and any(r["team"] == t["id"] for r in lg["standings"]) for lg in ctx["leagues"])]
+            nlg = sum(1 for lg in ctx["leagues"] if any(r["team"] == t["id"] for r in lg["standings"]))
+            cards.append('<article class="note-card team-card">%s<div><h3><a href="{{root}}teams/%s/">%s</a></h3><p>%s ・ %s</p></div></article>'
+                         % (monogram(t["name"]), t["id"], e(t["name"]), e("・".join(divs) or "—"),
+                            ("全国大会 %d試合" % len(games)) if games else ("リーグ順位 %d" % nlg)))
         groups.append('<h2 class="group-h">%s</h2><div class="note-grid">%s</div>' % (e(kind), "".join(cards)))
     content = """<section class="wrap section page-head">
   <p class="eyebrow">TEAMS</p>
   <h1>チーム</h1>
   <p class="lead">掲載している大会に出場したチームです。試合予定と結果は各大会の公式発表から表示しています。</p>
 </section>
-<section class="wrap section">%s
+<section class="wrap section">%s%s
   <p class="fine">選手個人の情報は掲載していません。チームの詳しい情報は各チームの公式サイト・SNSをご確認ください。</p>
-</section>""" % "".join(groups)
+</section>""" % (('<p class="actions"><a class="btn btn-ghost" href="{{root}}leagues/">リーグ順位表を見る</a></p>' if ctx["leagues"] else ""), "".join(groups))
     page("teams/index.html", "チーム｜%s" % ctx["site"]["title"], content, ctx, kind="teams", nav="teams",
          description="ラクロスの大学・クラブチームごとの試合予定と結果。")
 
@@ -492,19 +602,21 @@ def build_teams(ctx):
             info.append(("掲載試合の成績", e(summary)))
         content = """<section class="wrap section page-head">
   <p class="crumbs"><a href="{{root}}teams/">チーム</a> / %s</p>
-  <h1>%s</h1>
+  <div class="team-title">%s<h1>%s</h1></div>
 </section>
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
-  <h2 class="group-h">試合</h2>
+  %s
+  <p class="fine">成績は LAX FIELD に掲載している試合だけで数えています。結果は公式の試合結果を確認できたものだけを表示します。選手個人の情報は掲載していません。</p>
+  %s
+  %s
+</section>""" % (e(t["kind"]), monogram(t["name"]), e(t["name"]), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), v) for k, v in info),
+                 ("""<h2 class="group-h">全国大会の試合</h2>
   <div class="table-wrap"><table class="data stack">
     <thead><tr><th>日付</th><th>大会</th><th>区分</th><th>相手</th><th>会場</th><th>結果</th></tr></thead>
     <tbody>%s</tbody>
-  </table></div>
-  <p class="fine">成績は LAX FIELD に掲載している試合だけで数えています。結果は公式の試合結果を確認できたものだけを表示します。選手個人の情報は掲載していません。</p>
-  %s
-</section>""" % (e(t["kind"]), e(t["name"]), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), v) for k, v in info),
-                 "".join(rows), rel_html)
+  </table></div>""" % "".join(rows)) if rows else '<p class="empty">LAX FIELD に掲載している全国大会の試合はまだありません。</p>',
+                 standings_block(t, ctx) + rel_html, ad_slot("team-bottom", ctx))
         page("teams/%s/index.html" % t["id"], "%s｜チーム｜%s" % (t["name"], ctx["site"]["title"]), content, ctx,
              description="%s（%s）のラクロスの試合予定と結果。" % (t["name"], t["kind"]), kind="team", nav="teams")
 
@@ -549,7 +661,7 @@ def build_venues(ctx):
             info.append(("施設の公式案内", ext_link(v["url"], v["name"])))
         content = """<section class="wrap section page-head">
   <p class="crumbs"><a href="{{root}}venues/">会場</a> / %s</p>
-  <h1>%s</h1>
+  <div class="venue-head"><h1>%s</h1><div class="venue-art">%s</div></div>
 </section>
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
@@ -557,12 +669,33 @@ def build_venues(ctx):
   <h2 class="group-h">この会場の大会</h2>
   <div class="fixtures">%s</div>
   <p class="fine">会場の設備・交通・駐車場の最新情報は、施設と各大会の公式案内を確認してください。</p>
-</section>""" % (e(v["region"]), e(v["name"]), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), x) for k, x in info),
+  %s
+</section>""" % (e(v["region"]), e(v["name"]), illust("field.svg"), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), x) for k, x in info),
                  ('<h2 class="group-h">アクセス・来場の注意</h2><ul class="plain">%s</ul>' % "".join(notes)) if notes else "",
-                 "\n".join(fixture(ev, ctx) for ev in evs))
+                 "\n".join(fixture(ev, ctx) for ev in evs), ad_slot("venue-bottom", ctx))
         page("venues/%s/index.html" % v["id"], "%s｜会場｜%s" % (v["name"], ctx["site"]["title"]), content, ctx,
              description="%s（%s）で開催されるラクロスの大会とアクセス情報。" % (v["name"], v.get("area") or v["region"]),
              kind="venue", nav="venues")
+
+
+def standings_table(lg, ctx, highlight=None):
+    cols = L.SPORT["standings_columns"]
+    head = "".join("<th>%s</th>" % e(c["label"]) for c in cols)
+    body = "".join('<tr%s><td>%s</td><td>%s</td>%s</tr>' % (
+        ' class="is-team"' if r["team"] == highlight else "", e(str(r["rank"])), team_link(r["team"], ctx),
+        "".join("<td>%s</td>" % e(str(r.get(c["key"], "–"))) for c in cols)) for r in lg.get("standings", []))
+    return '<div class="table-wrap"><table class="data standings"><thead><tr><th>順位</th><th>チーム</th>%s</tr></thead><tbody>%s</tbody></table></div>' % (head, body)
+
+
+def standings_block(team, ctx):
+    """チームページに所属リーグの順位表を出す（公式発表の数字のみ）。"""
+    lgs = [lg for lg in ctx["leagues"] if any(r["team"] == team["id"] for r in lg.get("standings", []))]
+    out = []
+    for lg in lgs:
+        out.append('<h2 class="group-h">%s</h2>%s<p class="fine">出典: %s ・ 確認日 %s ・ <a href="{{root}}leagues/%s/">順位表のページ</a></p>' % (
+            e(lg["name"]), standings_table(lg, ctx, team["id"]),
+            " ".join(ext_link(x["url"], x["label"]) for x in lg["sources"]), e(lg["checked_at"]), lg["id"]))
+    return "".join(out)
 
 
 def build_leagues(ctx):
@@ -570,28 +703,32 @@ def build_leagues(ctx):
     leagues = ctx["leagues"]
     if not leagues:
         return
-    cols = L.SPORT["standings_columns"]
-    cards = "".join('<article class="note-card"><h3><a href="{{root}}leagues/%s/">%s</a></h3><p>%s ・ %s ・ 確認日 %s</p></article>' % (
-        lg["id"], e(lg["name"]), e(lg["category"]), e(lg["division"]), e(lg["checked_at"])) for lg in leagues)
+    groups = []
+    for cat in L.CATEGORIES:
+        lgs = [lg for lg in leagues if lg["category"] == cat]
+        if not lgs:
+            continue
+        cards = "".join('<article class="note-card league-card"><p class="meta">%s ・ %s</p><h3><a href="{{root}}leagues/%s/">%s</a></h3><p>1位 %s ・ %s 更新</p></article>' % (
+            e(lg["region"]), e(lg["division"]), lg["id"], e(lg["name"]),
+            e(ctx["teams_by_id"][lg["standings"][0]["team"]]["name"]) if lg["standings"] else "—", e(lg.get("as_of", lg["checked_at"]))) for lg in lgs)
+        groups.append('<h2 class="group-h">%s</h2><div class="note-grid">%s</div>' % (e(cat), cards))
     content = """<section class="wrap section page-head"><p class="eyebrow">STANDINGS</p><h1>リーグ順位</h1>
-  <p class="lead">各リーグの主催者が公表した順位表を掲載しています。</p></section>
-<section class="wrap section"><div class="note-grid">%s</div></section>""" % cards
-    page("leagues/index.html", "リーグ順位｜%s" % ctx["site"]["title"], content, ctx, kind="leagues", nav="teams",
-         description="ラクロスのリーグ戦の順位表（公式発表）。")
+  <p class="lead">日本ラクロス協会が公開している各地区リーグの星取表から、最上位の部の順位を掲載しています。</p></section>
+<section class="wrap section">%s
+  <p class="fine">順位・勝ち点などの数字は公式の星取表のとおりで、LAX FIELD では計算していません。リーグ戦の後に行われるプレーオフや入れ替え戦の結果は含みません。</p>
+</section>""" % "".join(groups)
+    page("leagues/index.html", "リーグ順位｜%s" % ctx["site"]["title"], content, ctx, kind="leagues",
+         description="ラクロスの地区学生リーグ・クラブリーグの順位表（日本ラクロス協会の星取表より）。", nav="leagues")
     for lg in leagues:
-        head = "".join("<th>%s</th>" % e(c["label"]) for c in cols)
-        body = "".join("<tr><td>%s</td><td>%s</td>%s</tr>" % (
-            e(str(r["rank"])), team_link(r["team"], ctx),
-            "".join("<td>%s</td>" % e(str(r.get(c["key"], "–"))) for c in cols)) for r in lg.get("standings", []))
         content = """<section class="wrap section page-head"><p class="crumbs"><a href="{{root}}leagues/">リーグ順位</a> / %s</p>
   <h1>%s</h1><p class="lead">%s ・ %s ・ %s</p></section>
 <section class="wrap section">
-  <div class="table-wrap"><table class="data"><thead><tr><th>順位</th><th>チーム</th>%s</tr></thead><tbody>%s</tbody></table></div>
-  <p class="fine">出典: %s ・ 確認日 %s。順位と数字は公式発表のとおりで、LAX FIELD では計算していません。</p>
-</section>""" % (e(lg["region"]), e(lg["name"]), e(lg["category"]), e(lg["division"]), e(lg.get("season", "")), head, body,
+  %s
+  <p class="fine">公式の星取表（%s 更新）時点の順位です。出典: %s ・ 確認日 %s。数字は公式発表のとおりで、LAX FIELD では計算していません。プレーオフ・入れ替え戦の結果は含みません。</p>
+</section>""" % (e(lg["region"]), e(lg["name"]), e(lg["category"]), e(lg["division"]), e(lg.get("season", "")), standings_table(lg, ctx), e(lg.get("as_of", "")),
                  " ".join(ext_link(s["url"], s["label"]) for s in lg["sources"]), e(lg["checked_at"]))
         page("leagues/%s/index.html" % lg["id"], "%s｜リーグ順位｜%s" % (lg["name"], ctx["site"]["title"]), content, ctx,
-             description="%sの順位表（公式発表）。" % lg["name"], kind="league", nav="teams")
+             description="%sの順位表（公式発表）。" % lg["name"], kind="league", nav="leagues")
 
 
 def latest_results(ctx, limit=4):
@@ -624,9 +761,10 @@ def build_notes(ctx):
   <p class="byline"><time datetime="%s">%s</time> 公開 · LAX FIELD編集部</p>
   <p class="lead">%s</p>
   <div class="prose">%s</div>
+  %s
   <section class="related"><h2>この記事の対象大会</h2><ul class="plain">%s</ul>
   <p class="fine">記事内の日程・会場・時刻・チケット・配信は大会データ（各大会ページ）から表示しています。</p></section>
-</article>""" % (draft, e(a["title"]), a["date"], e(L.fmt_date(a["date"])), e(a.get("summary", "")), body, evlist)
+</article>""" % (draft, e(a["title"]), a["date"], e(L.fmt_date(a["date"])), e(a.get("summary", "")), body, ad_slot("article-bottom", ctx), evlist)
         page("notes/%s/index.html" % a["slug"], "%s｜%s" % (a["title"], ctx["site"]["title"]), content, ctx,
              description=a.get("summary"), kind="article", nav="notes", og_type="article")
 
@@ -638,12 +776,15 @@ def build_guide(ctx):
   <p class="lead">観たい試合を決めてから会場に着くまでの流れを、3つのステップで紹介します。</p>
 </section>
 <section class="wrap section narrow prose guide-steps">
-  <h2><span>01</span>大会を選ぶ</h2>
+  <h2 id="step-1"><span>01</span>大会を選ぶ</h2>
+  <div class="guide-illust">%s</div>
   <p>母校や地元のチームを応援したいなら、大学やクラブの大会から探すのが近道です。<a href="{{root}}calendar/">大会日程</a>では区分と開催地で絞り込めます。秋から冬にかけては、各地区を勝ち抜いたチームによる全国大会が行われます。</p>
-  <h2><span>02</span>チケットと会場を確認する</h2>
+  <h2 id="step-2"><span>02</span>チケットと会場を確認する</h2>
+  <div class="guide-illust">%s</div>
   <p>出かける前に、開催日、試合の開始時刻、会場の最寄り駅、チケットの販売方法を確認しておきましょう。全国大会はオンラインで前売りを販売し、当日券を前売りより高く設定している場合があります。各大会ページに、公式に確認できたチケットと配信の案内を載せています。</p>
   <p>現地に行けない日は、公式のライブ配信が用意されている大会もあります。</p>
-  <h2><span>03</span>ボールの行方を追う</h2>
+  <h2 id="step-3"><span>03</span>ボールの行方を追う</h2>
+  <div class="guide-illust">%s</div>
   <p>最初はスティックの先のボールに注目してください。パスで守備を動かす場面や、こぼれ球を拾って攻守が入れ替わる瞬間が見どころです。試合は男子がフェイスオフ、女子がドローで始まります。</p>
   <h2>観戦前のチェックリスト</h2>
   <ul>
@@ -653,7 +794,7 @@ def build_guide(ctx):
     <li>屋外会場では防寒・日差し対策</li>
   </ul>
   <div class="actions"><a class="btn" href="{{root}}calendar/">大会日程を見る</a><a class="btn btn-ghost" href="%s" rel="noopener" target="_blank">日本ラクロス協会</a></div>
-</section>""" % e(ctx["site"]["jla_top"])
+</section>""" % (illust("guide-find.svg"), illust("guide-check.svg"), illust("guide-watch.svg"), e(ctx["site"]["jla_top"]))
     page("guide/index.html", "はじめてのラクロス観戦｜%s" % ctx["site"]["title"], content, ctx, kind="guide", nav="guide",
          description="ラクロスをはじめて観に行く人向けに、大会の選び方、チケットと会場の確認、試合の見どころを紹介します。")
 
@@ -672,7 +813,7 @@ def build_data_json(ctx):
     (DIST / "events.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def build(today=None, drafts=False, events_path=None):
+def build(today=None, drafts=False, events_path=None, ads_preview=False):
     site = L.load_site()
     data = L.load_events(events_path or L.EVENTS_FILE)
     events = sorted(data["events"], key=lambda ev: (ev["date"], ev["id"]))
@@ -683,6 +824,7 @@ def build(today=None, drafts=False, events_path=None):
            "venues": data.get("venues", []), "venues_by_id": {v["id"]: v for v in data.get("venues", [])},
            "teams": data.get("teams", []), "teams_by_id": {t["id"]: t for t in data.get("teams", [])},
            "leagues": data.get("leagues", []), "leagues_by_id": {g["id"]: g for g in data.get("leagues", [])},
+           "ads": L.load_json(ROOT / "ads.json"), "ads_preview": ads_preview,
            "today": today or L.today_jst(), "pages": []}
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -710,12 +852,13 @@ def main(argv=None):
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--events", help="大会データのパス（確認用。既定は events.json）")
     p.add_argument("--out", help="出力先（確認用。既定は dist/）")
+    p.add_argument("--ads-preview", action="store_true", help="空の広告枠も位置がわかるように表示する（確認用）")
     args = p.parse_args(argv)
     global DIST
     if args.out:
         DIST = Path(args.out).resolve()
     today = L.parse_date(args.today) if args.today else None
-    ctx = build(today=today, drafts=args.drafts, events_path=args.events)
+    ctx = build(today=today, drafts=args.drafts, events_path=args.events, ads_preview=args.ads_preview)
     print("%s に %d ページを生成しました（基準日 %s JST, 記事 %d 本%s）" % (
         DIST.name + "/", len(ctx["pages"]), ctx["today"], len(ctx["articles"]), "、下書き含む" if args.drafts else ""))
     if args.serve:

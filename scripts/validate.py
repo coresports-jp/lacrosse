@@ -103,6 +103,8 @@ def validate_events(data, base=None):
             c = check_date("leagues(%s).checked_at" % lid, lg["checked_at"])
             if c and c > today:
                 err("leagues(%s): checked_at %s が未来の日付です" % (lid, c))
+        if lg.get("as_of"):
+            check_date("leagues(%s).as_of" % lid, lg["as_of"])
         for j, s in enumerate(lg.get("sources") or []):
             check_url("leagues(%s).sources[%d]" % (lid, j), s.get("url"))
         for j, r in enumerate(lg.get("standings") or []):
@@ -309,6 +311,29 @@ def validate_dist(dist):
                 err("dist/%s: アンカー #%s が %s にありません" % (rel, u.fragment, target.relative_to(dist.resolve())))
 
 
+def validate_ads(path):
+    """ads.json: 枠の定義、リンクの形式、画像の存在、危険なHTMLの禁止。"""
+    try:
+        ads = L.load_json(path)
+    except Exception as ex:
+        err("ads.json を読めません: %s" % ex)
+        return
+    for name, slot in ads.get("slots", {}).items():
+        if slot.get("size") not in ("banner", "rect"):
+            err("ads.json[%s]: size は banner / rect" % name)
+        for j, it in enumerate(slot.get("items", [])):
+            where = "ads.json[%s].items[%d]" % (name, j)
+            if it.get("html"):
+                if re.search(r"<script|\son\w+\s*=|javascript:", it["html"], re.I):
+                    err("%s: html に script・on〜属性・javascript: は使えません" % where)
+                continue
+            if not it.get("title"):
+                err("%s: title がありません" % where)
+            check_url(where + ".url", it.get("url"))
+            if it.get("image") and not (L.ROOT / it["image"]).exists():
+                err("%s: 画像 %s がありません" % (where, it["image"]))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-only", action="store_true")
@@ -330,6 +355,7 @@ def main(argv=None):
         err("記事を読めません: %s" % ex)
         articles = []
     validate_articles(articles, by_id)
+    validate_ads(L.ROOT / "ads.json")
     if not args.data_only:
         validate_dist(Path(args.dist))
     for w in warnings:

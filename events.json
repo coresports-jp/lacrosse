@@ -194,9 +194,2003 @@
       "id": "hokkaido-u",
       "name": "北海道大学",
       "kind": "大学"
+    },
+    {
+      "id": "hokkai-gakuen-u",
+      "name": "北海学園大学",
+      "kind": "大学"
+    },
+    {
+      "id": "otaru-shoka-u",
+      "name": "小樽商科大学",
+      "kind": "大学"
+    },
+    {
+      "id": "hokusei-gakuen-u",
+      "name": "北星学園大学",
+      "kind": "大学"
+    },
+    {
+      "id": "hokkaido-kagaku-u",
+      "name": "北海道科学大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kurume-u",
+      "name": "久留米大学",
+      "kind": "大学"
+    },
+    {
+      "id": "seinan-gakuin-u",
+      "name": "西南学院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kitakyushu-shiritsu-u",
+      "name": "北九州市立大学",
+      "kind": "大学"
+    },
+    {
+      "id": "ritsumeikan-apu",
+      "name": "立命館アジア太平洋大学",
+      "kind": "大学"
+    },
+    {
+      "id": "nakamura-gakuen-u",
+      "name": "中村学園大学",
+      "kind": "大学"
+    },
+    {
+      "id": "iwate-u",
+      "name": "岩手大学",
+      "kind": "大学"
+    },
+    {
+      "id": "fukushima-u",
+      "name": "福島大学",
+      "kind": "大学"
+    },
+    {
+      "id": "niigata-u",
+      "name": "新潟大学",
+      "kind": "大学"
+    },
+    {
+      "id": "tokushima-u",
+      "name": "徳島大学",
+      "kind": "大学"
+    },
+    {
+      "id": "yamaguchi-u",
+      "name": "山口大学",
+      "kind": "大学"
+    },
+    {
+      "id": "shimane-u",
+      "name": "島根大学",
+      "kind": "大学"
+    },
+    {
+      "id": "chez",
+      "name": "Chez",
+      "kind": "クラブ"
+    },
+    {
+      "id": "toy",
+      "name": "Toy",
+      "kind": "クラブ"
+    },
+    {
+      "id": "stealers",
+      "name": "Stealers",
+      "kind": "クラブ"
+    },
+    {
+      "id": "vikings",
+      "name": "VIKINGS",
+      "kind": "クラブ"
+    },
+    {
+      "id": "valentia",
+      "name": "VALENTIA",
+      "kind": "クラブ"
+    },
+    {
+      "id": "advance",
+      "name": "ADVANCE",
+      "kind": "クラブ"
+    },
+    {
+      "id": "hiroshima-shudo-u",
+      "name": "広島修道大学",
+      "kind": "大学"
+    },
+    {
+      "id": "jaguars",
+      "name": "Jaguars",
+      "kind": "クラブ"
+    },
+    {
+      "id": "chel",
+      "name": "CHEL",
+      "kind": "クラブ"
+    },
+    {
+      "id": "sibylla",
+      "name": "Sibylla",
+      "kind": "クラブ"
+    },
+    {
+      "id": "orcadea",
+      "name": "ORCADEA",
+      "kind": "クラブ"
+    },
+    {
+      "id": "fukuoka-kyoiku-u",
+      "name": "福岡教育大学",
+      "kind": "大学"
+    },
+    {
+      "id": "fuji-joshi-u",
+      "name": "藤女子大学",
+      "kind": "大学"
+    },
+    {
+      "id": "hokkaido-gakusei-godo",
+      "name": "合同",
+      "kind": "大学",
+      "note": "北海道学生リーグ女子の星取表で「合同」と表記されているチーム"
+    },
+    {
+      "id": "rikkyo-u",
+      "name": "立教大学",
+      "kind": "大学"
+    },
+    {
+      "id": "tokai-u",
+      "name": "東海大学",
+      "kind": "大学"
+    },
+    {
+      "id": "aoyama-gakuin-u",
+      "name": "青山学院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "tokyo-u",
+      "name": "東京大学",
+      "kind": "大学"
+    },
+    {
+      "id": "meiji-u",
+      "name": "明治大学",
+      "kind": "大学"
+    },
+    {
+      "id": "chuo-u",
+      "name": "中央大学",
+      "kind": "大学"
+    },
+    {
+      "id": "gakushuin-u",
+      "name": "学習院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "hosei-u",
+      "name": "法政大学",
+      "kind": "大学"
+    },
+    {
+      "id": "tokyo-nogyo-u",
+      "name": "東京農業大学",
+      "kind": "大学"
+    },
+    {
+      "id": "aichi-shukutoku-u",
+      "name": "愛知淑徳大学",
+      "kind": "大学"
+    },
+    {
+      "id": "nanzan-u",
+      "name": "南山大学",
+      "kind": "大学"
+    },
+    {
+      "id": "aichi-gakuin-u",
+      "name": "愛知学院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "aichi-kyoiku-u",
+      "name": "愛知教育大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kinjo-gakuin-u",
+      "name": "金城学院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "gifu-u",
+      "name": "岐阜大学",
+      "kind": "大学"
+    },
+    {
+      "id": "dokkyo-u",
+      "name": "獨協大学",
+      "kind": "大学"
+    },
+    {
+      "id": "seikei-u",
+      "name": "成蹊大学",
+      "kind": "大学"
+    },
+    {
+      "id": "meiji-gakuin-u",
+      "name": "明治学院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "hitotsubashi-u",
+      "name": "一橋大学",
+      "kind": "大学"
+    },
+    {
+      "id": "chukyo-u",
+      "name": "中京大学",
+      "kind": "大学"
+    },
+    {
+      "id": "meijo-u",
+      "name": "名城大学",
+      "kind": "大学"
+    },
+    {
+      "id": "gold-zealer",
+      "name": "GOLD ZEALER",
+      "kind": "クラブ"
+    },
+    {
+      "id": "cyl",
+      "name": "CYL",
+      "kind": "クラブ"
+    },
+    {
+      "id": "help",
+      "name": "HELP",
+      "kind": "クラブ"
+    },
+    {
+      "id": "raptors",
+      "name": "Raptors",
+      "kind": "クラブ"
+    },
+    {
+      "id": "tohoku-gakuin-u",
+      "name": "東北学院大学",
+      "kind": "大学"
+    },
+    {
+      "id": "ritsumeikan-u",
+      "name": "立命館大学",
+      "kind": "大学"
+    },
+    {
+      "id": "doshisha-u",
+      "name": "同志社大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kansai-u",
+      "name": "関西大学",
+      "kind": "大学"
+    },
+    {
+      "id": "mukogawa-joshi-u",
+      "name": "武庫川女子大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kindai-u",
+      "name": "近畿大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kobe-u",
+      "name": "神戸大学",
+      "kind": "大学"
+    },
+    {
+      "id": "kyoto-u",
+      "name": "京都大学",
+      "kind": "大学"
+    },
+    {
+      "id": "osaka-u",
+      "name": "大阪大学",
+      "kind": "大学"
+    },
+    {
+      "id": "osaka-keizai-u",
+      "name": "大阪経済大学",
+      "kind": "大学"
     }
   ],
-  "leagues": [],
+  "leagues": [
+    {
+      "id": "hokkaido-u-m-2026",
+      "name": "第31回北海道学生ラクロスリーグ戦 男子",
+      "category": "大学",
+      "division": "男子",
+      "region": "北海道",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "hokkaido-u",
+          "points": 12,
+          "played": 4,
+          "won": 4,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+66",
+          "goals_for": 68
+        },
+        {
+          "rank": 2,
+          "team": "hokkai-gakuen-u",
+          "points": 6,
+          "played": 4,
+          "won": 2,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "0",
+          "goals_for": 24
+        },
+        {
+          "rank": 3,
+          "team": "otaru-shoka-u",
+          "points": 6,
+          "played": 4,
+          "won": 2,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "-4",
+          "goals_for": 17
+        },
+        {
+          "rank": 4,
+          "team": "hokusei-gakuen-u",
+          "points": 6,
+          "played": 4,
+          "won": 2,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "-11",
+          "goals_for": 10
+        },
+        {
+          "rank": 5,
+          "team": "hokkaido-kagaku-u",
+          "points": 0,
+          "played": 4,
+          "won": 0,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-51",
+          "goals_for": 4
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-10-19 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1068980782&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-10-19",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "hokkaido-u-w-2026",
+      "name": "第31回北海道学生ラクロスリーグ戦 女子",
+      "category": "大学",
+      "division": "女子",
+      "region": "北海道",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "rakuno-gakuen-u",
+          "points": 15,
+          "played": 5,
+          "won": 5,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+77",
+          "goals_for": 94
+        },
+        {
+          "rank": 2,
+          "team": "hokkaido-u",
+          "points": 10,
+          "played": 5,
+          "won": 3,
+          "drawn": 1,
+          "lost": 1,
+          "goal_diff": "+33",
+          "goals_for": 65
+        },
+        {
+          "rank": 3,
+          "team": "hokusei-gakuen-u",
+          "points": 10,
+          "played": 5,
+          "won": 3,
+          "drawn": 1,
+          "lost": 1,
+          "goal_diff": "+12",
+          "goals_for": 49
+        },
+        {
+          "rank": 4,
+          "team": "hokkai-gakuen-u",
+          "points": 6,
+          "played": 5,
+          "won": 2,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-28",
+          "goals_for": 32
+        },
+        {
+          "rank": 5,
+          "team": "fuji-joshi-u",
+          "points": 3,
+          "played": 5,
+          "won": 1,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-40",
+          "goals_for": 30
+        },
+        {
+          "rank": 6,
+          "team": "hokkaido-gakusei-godo",
+          "points": 0,
+          "played": 5,
+          "won": 0,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-54",
+          "goals_for": 24
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-10-20 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1957611159&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-10-20",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "tohoku-u-m-2026",
+      "name": "第32回東北学生ラクロスリーグ戦 男子",
+      "category": "大学",
+      "division": "男子",
+      "region": "東北",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "tohoku-u",
+          "points": 9,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+28",
+          "goals_for": 34
+        },
+        {
+          "rank": 2,
+          "team": "iwate-u",
+          "points": 6,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+7",
+          "goals_for": 23
+        },
+        {
+          "rank": 3,
+          "team": "fukushima-u",
+          "points": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+12",
+          "goals_for": 22
+        },
+        {
+          "rank": 4,
+          "team": "niigata-u",
+          "points": 0,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-47",
+          "goals_for": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-10-22 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1182323360&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-10-22",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "tohoku-u-w-2026",
+      "name": "第32回東北学生ラクロスリーグ戦 女子",
+      "category": "大学",
+      "division": "女子",
+      "region": "東北",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "tohoku-u",
+          "points": 9,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+72",
+          "goals_for": 77
+        },
+        {
+          "rank": 2,
+          "team": "fukushima-u",
+          "points": 6,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+31",
+          "goals_for": 56
+        },
+        {
+          "rank": 3,
+          "team": "iwate-u",
+          "points": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "-42",
+          "goals_for": 11
+        },
+        {
+          "rank": 4,
+          "team": "tohoku-gakuin-u",
+          "points": 0,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-61",
+          "goals_for": 8
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-10-26 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=757335787&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-10-26",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kanto-u-m-2026-a",
+      "name": "第38回関東学生ラクロスリーグ戦 男子 1部 Aブロック",
+      "category": "大学",
+      "division": "男子",
+      "region": "関東",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "keio-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+9",
+          "goals_for": 29
+        },
+        {
+          "rank": 2,
+          "team": "waseda-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+14",
+          "goals_for": 35
+        },
+        {
+          "rank": 3,
+          "team": "meiji-u",
+          "points": 9,
+          "played": 5,
+          "won": 3,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+13",
+          "goals_for": 35
+        },
+        {
+          "rank": 4,
+          "team": "chuo-u",
+          "points": 9,
+          "played": 5,
+          "won": 3,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+14",
+          "goals_for": 38
+        },
+        {
+          "rank": 5,
+          "team": "dokkyo-u",
+          "points": 3,
+          "played": 5,
+          "won": 1,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-22",
+          "goals_for": 18
+        },
+        {
+          "rank": 6,
+          "team": "seikei-u",
+          "points": 0,
+          "played": 5,
+          "won": 0,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-28",
+          "goals_for": 18
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-26 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=508843350&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-26",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kanto-u-m-2026-b",
+      "name": "第38回関東学生ラクロスリーグ戦 男子 1部 Bブロック",
+      "category": "大学",
+      "division": "男子",
+      "region": "関東",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "nittai-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+25",
+          "goals_for": 41
+        },
+        {
+          "rank": 2,
+          "team": "hosei-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+15",
+          "goals_for": 38
+        },
+        {
+          "rank": 3,
+          "team": "meiji-gakuin-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+3",
+          "goals_for": 24
+        },
+        {
+          "rank": 4,
+          "team": "aoyama-gakuin-u",
+          "points": 6,
+          "played": 5,
+          "won": 2,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-16",
+          "goals_for": 13
+        },
+        {
+          "rank": 5,
+          "team": "hitotsubashi-u",
+          "points": 3,
+          "played": 5,
+          "won": 1,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-11",
+          "goals_for": 21
+        },
+        {
+          "rank": 6,
+          "team": "gakushuin-u",
+          "points": 0,
+          "played": 5,
+          "won": 0,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-16",
+          "goals_for": 14
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-26 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=508843350&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-26",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kanto-u-w-2026-a",
+      "name": "第38回関東学生ラクロスリーグ戦 女子 1部 Aブロック",
+      "category": "大学",
+      "division": "女子",
+      "region": "関東",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "rikkyo-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+17",
+          "goals_for": 35
+        },
+        {
+          "rank": 2,
+          "team": "waseda-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+18",
+          "goals_for": 39
+        },
+        {
+          "rank": 3,
+          "team": "keio-u",
+          "points": 9,
+          "played": 5,
+          "won": 3,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+1",
+          "goals_for": 33
+        },
+        {
+          "rank": 4,
+          "team": "tokai-u",
+          "points": 4,
+          "played": 5,
+          "won": 1,
+          "drawn": 1,
+          "lost": 3,
+          "goal_diff": "-17",
+          "goals_for": 27
+        },
+        {
+          "rank": 5,
+          "team": "aoyama-gakuin-u",
+          "points": 4,
+          "played": 5,
+          "won": 1,
+          "drawn": 1,
+          "lost": 3,
+          "goal_diff": "-7",
+          "goals_for": 23
+        },
+        {
+          "rank": 6,
+          "team": "tokyo-u",
+          "points": 2,
+          "played": 5,
+          "won": 0,
+          "drawn": 2,
+          "lost": 3,
+          "goal_diff": "-12",
+          "goals_for": 21
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-26 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=2027919646&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-26",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kanto-u-w-2026-b",
+      "name": "第38回関東学生ラクロスリーグ戦 女子 1部 Bブロック",
+      "category": "大学",
+      "division": "女子",
+      "region": "関東",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "nittai-u",
+          "points": 15,
+          "played": 5,
+          "won": 5,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+30",
+          "goals_for": 45
+        },
+        {
+          "rank": 2,
+          "team": "meiji-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+22",
+          "goals_for": 46
+        },
+        {
+          "rank": 3,
+          "team": "chuo-u",
+          "points": 6,
+          "played": 5,
+          "won": 2,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-1",
+          "goals_for": 33
+        },
+        {
+          "rank": 4,
+          "team": "gakushuin-u",
+          "points": 6,
+          "played": 5,
+          "won": 2,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-8",
+          "goals_for": 28
+        },
+        {
+          "rank": 5,
+          "team": "hosei-u",
+          "points": 6,
+          "played": 5,
+          "won": 2,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-6",
+          "goals_for": 31
+        },
+        {
+          "rank": 6,
+          "team": "tokyo-nogyo-u",
+          "points": 0,
+          "played": 5,
+          "won": 0,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-37",
+          "goals_for": 26
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-26 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=2027919646&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-26",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "tokai-u-m-2026",
+      "name": "第34回東海学生ラクロスリーグ戦 男子 1部",
+      "category": "大学",
+      "division": "男子",
+      "region": "東海",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "nagoya-u",
+          "points": 15,
+          "played": 5,
+          "won": 5,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+17",
+          "goals_for": 33
+        },
+        {
+          "rank": 2,
+          "team": "chukyo-u",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+5",
+          "goals_for": 24
+        },
+        {
+          "rank": 3,
+          "team": "nanzan-u",
+          "points": 9,
+          "played": 5,
+          "won": 3,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+10",
+          "goals_for": 33
+        },
+        {
+          "rank": 4,
+          "team": "meijo-u",
+          "points": 6,
+          "played": 5,
+          "won": 2,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "+9",
+          "goals_for": 30
+        },
+        {
+          "rank": 5,
+          "team": "gifu-u",
+          "points": 3,
+          "played": 5,
+          "won": 1,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-13",
+          "goals_for": 16
+        },
+        {
+          "rank": 6,
+          "team": "aichi-kyoiku-u",
+          "points": 0,
+          "played": 5,
+          "won": 0,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-28",
+          "goals_for": 6
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-10-23 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=579101705&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-10-23",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "tokai-u-w-2026",
+      "name": "第34回東海学生ラクロスリーグ戦 女子 1部",
+      "category": "大学",
+      "division": "女子",
+      "region": "東海",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "nagoya-u",
+          "points": 16,
+          "played": 6,
+          "won": 5,
+          "drawn": 1,
+          "lost": 0,
+          "goal_diff": "+26",
+          "goals_for": 65
+        },
+        {
+          "rank": 2,
+          "team": "aichi-shukutoku-u",
+          "points": 12,
+          "played": 6,
+          "won": 4,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+15",
+          "goals_for": 57
+        },
+        {
+          "rank": 3,
+          "team": "nanzan-u",
+          "points": 10,
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "goal_diff": "+18",
+          "goals_for": 46
+        },
+        {
+          "rank": 4,
+          "team": "aichi-gakuin-u",
+          "points": 9,
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "+15",
+          "goals_for": 50
+        },
+        {
+          "rank": 5,
+          "team": "aichi-kyoiku-u",
+          "points": 9,
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "+29",
+          "goals_for": 65
+        },
+        {
+          "rank": 6,
+          "team": "kinjo-gakuin-u",
+          "points": 3,
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-49",
+          "goals_for": 34
+        },
+        {
+          "rank": 7,
+          "team": "gifu-u",
+          "points": 3,
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-54",
+          "goals_for": 25
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-13 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=326153407&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-13",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kansai-u-m-2026",
+      "name": "第36回関西学生ラクロスリーグ戦 男子 1部",
+      "category": "大学",
+      "division": "男子",
+      "region": "関西",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "kwansei-gakuin-u",
+          "points": 16,
+          "played": 6,
+          "won": 5,
+          "drawn": 1,
+          "lost": 0,
+          "goal_diff": "+31",
+          "goals_for": 49
+        },
+        {
+          "rank": 2,
+          "team": "kobe-u",
+          "points": 13,
+          "played": 6,
+          "won": 4,
+          "drawn": 1,
+          "lost": 1,
+          "goal_diff": "+7",
+          "goals_for": 28
+        },
+        {
+          "rank": 3,
+          "team": "doshisha-u",
+          "points": 10,
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "goal_diff": "+6",
+          "goals_for": 28
+        },
+        {
+          "rank": 4,
+          "team": "kyoto-u",
+          "points": 10,
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "goal_diff": "+19",
+          "goals_for": 37
+        },
+        {
+          "rank": 5,
+          "team": "osaka-u",
+          "points": 8,
+          "played": 6,
+          "won": 2,
+          "drawn": 2,
+          "lost": 2,
+          "goal_diff": "+1",
+          "goals_for": 32
+        },
+        {
+          "rank": 6,
+          "team": "ritsumeikan-u",
+          "points": 3,
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-27",
+          "goals_for": 23
+        },
+        {
+          "rank": 7,
+          "team": "osaka-keizai-u",
+          "points": 0,
+          "played": 6,
+          "won": 0,
+          "drawn": 0,
+          "lost": 6,
+          "goal_diff": "-37",
+          "goals_for": 16
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-23 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=973568417&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-23",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kansai-u-w-2026",
+      "name": "第36回関西学生ラクロスリーグ戦 女子 1部",
+      "category": "大学",
+      "division": "女子",
+      "region": "関西",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "kwansei-gakuin-u",
+          "points": 18,
+          "played": 6,
+          "won": 6,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+54",
+          "goals_for": 81
+        },
+        {
+          "rank": 2,
+          "team": "ritsumeikan-u",
+          "points": 12,
+          "played": 6,
+          "won": 4,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+23",
+          "goals_for": 61
+        },
+        {
+          "rank": 3,
+          "team": "kyoto-sangyo-u",
+          "points": 9,
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-1",
+          "goals_for": 45
+        },
+        {
+          "rank": 4,
+          "team": "doshisha-u",
+          "points": 9,
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "+25",
+          "goals_for": 55
+        },
+        {
+          "rank": 5,
+          "team": "kansai-u",
+          "points": 9,
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "0",
+          "goals_for": 45
+        },
+        {
+          "rank": 6,
+          "team": "mukogawa-joshi-u",
+          "points": 6,
+          "played": 6,
+          "won": 2,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-48",
+          "goals_for": 24
+        },
+        {
+          "rank": 7,
+          "team": "kindai-u",
+          "points": 0,
+          "played": 6,
+          "won": 0,
+          "drawn": 0,
+          "lost": 6,
+          "goal_diff": "-53",
+          "goals_for": 32
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-23 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=942836325&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-23",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "chushikoku-u-m-2026",
+      "name": "第33回中四国学生ラクロスリーグ戦 男子 1部",
+      "category": "大学",
+      "division": "男子",
+      "region": "中四国",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "tokushima-u",
+          "points": 12,
+          "played": 4,
+          "won": 4,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+20",
+          "goals_for": 33
+        },
+        {
+          "rank": 2,
+          "team": "okayama-u",
+          "points": 7,
+          "played": 4,
+          "won": 2,
+          "drawn": 1,
+          "lost": 1,
+          "goal_diff": "+25",
+          "goals_for": 41
+        },
+        {
+          "rank": 3,
+          "team": "hiroshima-u",
+          "points": 7,
+          "played": 4,
+          "won": 2,
+          "drawn": 1,
+          "lost": 1,
+          "goal_diff": "+13",
+          "goals_for": 30
+        },
+        {
+          "rank": 4,
+          "team": "yamaguchi-u",
+          "points": 3,
+          "played": 4,
+          "won": 1,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-14",
+          "goals_for": 21
+        },
+        {
+          "rank": 5,
+          "team": "shimane-u",
+          "points": 0,
+          "played": 4,
+          "won": 0,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-44",
+          "goals_for": 6
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-08 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1557888545&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-08",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "chushikoku-u-w-2026",
+      "name": "第33回中四国学生ラクロスリーグ戦 女子 1部",
+      "category": "大学",
+      "division": "女子",
+      "region": "中四国",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "hiroshima-u",
+          "points": 12,
+          "played": 4,
+          "won": 4,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+60",
+          "goals_for": 73
+        },
+        {
+          "rank": 2,
+          "team": "tokushima-u",
+          "points": 9,
+          "played": 4,
+          "won": 3,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+43",
+          "goals_for": 64
+        },
+        {
+          "rank": 3,
+          "team": "okayama-u",
+          "points": 6,
+          "played": 4,
+          "won": 2,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+23",
+          "goals_for": 46
+        },
+        {
+          "rank": 4,
+          "team": "yamaguchi-u",
+          "points": 3,
+          "played": 4,
+          "won": 1,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-78",
+          "goals_for": 10
+        },
+        {
+          "rank": 5,
+          "team": "hiroshima-shudo-u",
+          "points": 0,
+          "played": 4,
+          "won": 0,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-48",
+          "goals_for": 17
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-19 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1707948303&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-19",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kyushu-u-m-2026",
+      "name": "第34回九州学生ラクロスリーグ戦 男子",
+      "category": "大学",
+      "division": "男子",
+      "region": "九州",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "kyushu-u",
+          "points": 18,
+          "played": 6,
+          "won": 6,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+44",
+          "goals_for": 55
+        },
+        {
+          "rank": 2,
+          "team": "fukuoka-u",
+          "points": 15,
+          "played": 6,
+          "won": 5,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+68",
+          "goals_for": 77
+        },
+        {
+          "rank": 3,
+          "team": "kurume-u",
+          "points": 10,
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "goal_diff": "-3",
+          "goals_for": 28
+        },
+        {
+          "rank": 4,
+          "team": "seinan-gakuin-u",
+          "points": 7,
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "goal_diff": "-13",
+          "goals_for": 21
+        },
+        {
+          "rank": 5,
+          "team": "kitakyushu-shiritsu-u",
+          "points": 6,
+          "played": 6,
+          "won": 2,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-45",
+          "goals_for": 14
+        },
+        {
+          "rank": 6,
+          "team": "ritsumeikan-apu",
+          "points": 5,
+          "played": 6,
+          "won": 1,
+          "drawn": 2,
+          "lost": 3,
+          "goal_diff": "-42",
+          "goals_for": 9
+        },
+        {
+          "rank": 7,
+          "team": "nakamura-gakuen-u",
+          "points": 0,
+          "played": 6,
+          "won": 0,
+          "drawn": 0,
+          "lost": 6,
+          "goal_diff": "-9",
+          "goals_for": 1
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-11 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1095091266&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-11",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kyushu-u-w-2026",
+      "name": "第34回九州学生ラクロスリーグ戦 女子 1部",
+      "category": "大学",
+      "division": "女子",
+      "region": "九州",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "kyushu-u",
+          "points": 9,
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+12",
+          "goals_for": 34
+        },
+        {
+          "rank": 2,
+          "team": "fukuoka-u",
+          "points": 6,
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+9",
+          "goals_for": 32
+        },
+        {
+          "rank": 3,
+          "team": "fukuoka-kyoiku-u",
+          "points": 3,
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "-6",
+          "goals_for": 20
+        },
+        {
+          "rank": 4,
+          "team": "kitakyushu-shiritsu-u",
+          "points": 0,
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-15",
+          "goals_for": 17
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-03 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1749658880&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年学生リーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/"
+        }
+      ],
+      "as_of": "2026-11-03",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "east-club-m-2026",
+      "name": "第35回東日本クラブチームラクロスリーグ戦・男子チャンピオンリーグ 1部",
+      "category": "クラブ",
+      "division": "男子",
+      "region": "東日本",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "kawasaki-falcons",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+42",
+          "goals_for": 62
+        },
+        {
+          "rank": 2,
+          "team": "grizzlies",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+28",
+          "goals_for": 52
+        },
+        {
+          "rank": 3,
+          "team": "stealers",
+          "points": 12,
+          "played": 5,
+          "won": 4,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+10",
+          "goals_for": 45
+        },
+        {
+          "rank": 4,
+          "team": "vikings",
+          "points": 6,
+          "played": 5,
+          "won": 2,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-19",
+          "goals_for": 27
+        },
+        {
+          "rank": 5,
+          "team": "valentia",
+          "points": 3,
+          "played": 5,
+          "won": 1,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-31",
+          "goals_for": 23
+        },
+        {
+          "rank": 6,
+          "team": "advance",
+          "points": 0,
+          "played": 5,
+          "won": 0,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-30",
+          "goals_for": 24
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-16 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1671346536&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年クラブチームリーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-club-leagues/"
+        }
+      ],
+      "as_of": "2026-11-16",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "east-club-w-2026",
+      "name": "第35回東日本クラブチームラクロスリーグ戦・女子チャンピオンリーグ",
+      "category": "クラブ",
+      "division": "女子",
+      "region": "東日本",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "mistral",
+          "points": 16,
+          "played": 6,
+          "won": 5,
+          "drawn": 1,
+          "lost": 0,
+          "goal_diff": "+46",
+          "goals_for": 71
+        },
+        {
+          "rank": 2,
+          "team": "neo",
+          "points": 15,
+          "played": 6,
+          "won": 5,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+52",
+          "goals_for": 79
+        },
+        {
+          "rank": 3,
+          "team": "fusion",
+          "points": 12,
+          "played": 6,
+          "won": 4,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "+15",
+          "goals_for": 59
+        },
+        {
+          "rank": 4,
+          "team": "jaguars",
+          "points": 10,
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "goal_diff": "+6",
+          "goals_for": 51
+        },
+        {
+          "rank": 5,
+          "team": "chel",
+          "points": 3,
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-31",
+          "goals_for": 28
+        },
+        {
+          "rank": 6,
+          "team": "sibylla",
+          "points": 3,
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-37",
+          "goals_for": 26
+        },
+        {
+          "rank": 7,
+          "team": "orcadea",
+          "points": 3,
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "goal_diff": "-51",
+          "goals_for": 23
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-05 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1727453742&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年クラブチームリーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-club-leagues/"
+        }
+      ],
+      "as_of": "2026-11-05",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kansai-club-m-2026",
+      "name": "第32回関西クラブチームラクロスリーグ戦 男子",
+      "category": "クラブ",
+      "division": "男子",
+      "region": "関西",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "gold-zealer",
+          "points": 12,
+          "played": 4,
+          "won": 4,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+19",
+          "goals_for": 35
+        },
+        {
+          "rank": 2,
+          "team": "acl",
+          "points": 9,
+          "played": 4,
+          "won": 3,
+          "drawn": 0,
+          "lost": 1,
+          "goal_diff": "+26",
+          "goals_for": 41
+        },
+        {
+          "rank": 3,
+          "team": "cyl",
+          "points": 6,
+          "played": 4,
+          "won": 2,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "-8",
+          "goals_for": 22
+        },
+        {
+          "rank": 4,
+          "team": "help",
+          "points": 3,
+          "played": 4,
+          "won": 1,
+          "drawn": 0,
+          "lost": 3,
+          "goal_diff": "-9",
+          "goals_for": 15
+        },
+        {
+          "rank": 5,
+          "team": "raptors",
+          "points": 0,
+          "played": 4,
+          "won": 0,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-28",
+          "goals_for": 13
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-11-23 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=692210017&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年クラブチームリーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-club-leagues/"
+        }
+      ],
+      "as_of": "2026-11-23",
+      "checked_at": "2026-11-28"
+    },
+    {
+      "id": "kansai-club-w-2026",
+      "name": "第32回関西クラブチームラクロスリーグ戦 女子",
+      "category": "クラブ",
+      "division": "女子",
+      "region": "関西",
+      "season": "2026",
+      "standings": [
+        {
+          "rank": 1,
+          "team": "nlc-scherzo",
+          "points": 12,
+          "played": 4,
+          "won": 4,
+          "drawn": 0,
+          "lost": 0,
+          "goal_diff": "+58",
+          "goals_for": 68
+        },
+        {
+          "rank": 2,
+          "team": "chez",
+          "points": 6,
+          "played": 4,
+          "won": 2,
+          "drawn": 0,
+          "lost": 2,
+          "goal_diff": "-2",
+          "goals_for": 28
+        },
+        {
+          "rank": 3,
+          "team": "toy",
+          "points": 0,
+          "played": 4,
+          "won": 0,
+          "drawn": 0,
+          "lost": 4,
+          "goal_diff": "-56",
+          "goals_for": 8
+        }
+      ],
+      "sources": [
+        {
+          "label": "日本ラクロス協会 星取表（2026-10-26 更新）",
+          "url": "https://docs.google.com/spreadsheets/d/1k7Yxty0ylKVp7TbmlAMwcHOCVXprQRsHMDPD31MEGnw/export?format=pdf&gid=1665035527&size=A4&fitw=true&portrait=false&sheetnames=false&printtitle=false&pagenumbers=false&gridlines=false&top_margin=0.25&bottom_margin=0.25&left_margin=0.25&right_margin=0.25"
+        },
+        {
+          "label": "日本ラクロス協会 2026年クラブチームリーグ ページ",
+          "url": "https://www.lacrosse.gr.jp/event/2026-club-leagues/"
+        }
+      ],
+      "as_of": "2026-10-26",
+      "checked_at": "2026-11-28"
+    }
+  ],
   "events": [
     {
       "id": "jclc2026-r1-fukuoka",

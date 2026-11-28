@@ -11,6 +11,8 @@
 | | `articles/*.md` | 「今週末の観戦メモ」記事。前付け + 簡易Markdown |
 | | `site.json` | サイト名・説明・公開URL（`base_url`） |
 | | `sources.json` | 公式情報の監視先 |
+| | `ads.json` | 広告・アフィリエイト枠（下記「広告枠」） |
+| | `static/illust/*.svg` | イラスト（自作のSVG。トップ・ガイド・会場ページに埋め込み、CSSで動かす） |
 | | `templates/base.html`, `static/` | 共通レイアウト、CSS、JS |
 | **スクリプト** | `build.py` | サイト生成 |
 | | `scripts/validate.py` | データ・記事・生成ページの検証 |
@@ -69,6 +71,7 @@ python3 scripts/validate.py     # 検証（ビルド後に実行）
 | `leagues` | `id`, `name`, `category`, `division`, `region`, `standings`, `sources`, `checked_at` | `season` |
 
 - チームページの成績は、掲載している試合の `score` から数える。選手個人の情報（氏名・写真・プロフィール）は載せない。
+- `leagues` は日本ラクロス協会の各リーグページ（`sources.json` の `jla-collegiate-leagues-2026` / `jla-club-leagues-2026`）からリンクされた**星取表**を出典にし、最上位の部（関東は1部A・Bブロック）だけを載せる。`as_of` に星取表の更新日を入れる。プレーオフ・入れ替え戦の結果は含めない。
 - `leagues.standings` は `[{rank, team, played, won, lost, drawn, points}]`（項目は `sport.json` の `standings_columns`）。主催者が公表した順位表の数字をそのまま入れ、計算しない。
 
 ### 更新ルール
@@ -101,6 +104,20 @@ summary: 一覧とmeta descriptionに使う1〜2文
 - 観戦できる試合や案内を公式に確認できない週は記事を作らない。
 - 記事本文・写真を転載しない。確認できた事実を自分の言葉でまとめる。
 - 公開: 編集者が内容を確認して `status: published` に変える。
+
+## 広告枠（ads.json）
+
+- 枠: `home-mid`（トップ）、`calendar-bottom`、`event-detail`、`article-bottom`、`team-bottom`、`venue-bottom`。`items` が空の枠は公開ページに出さない。`python3 build.py --ads-preview --out /tmp/ads` で枠の位置を確認できる。
+- 1件 = `{title, text, url, image, advertiser}`。リンクには自動で `rel="sponsored noopener"` と「広告」表示が付く（景品表示法のステルスマーケティング規制・検索エンジンの有料リンク指針に対応）。画像は `static/ads/` に置き、`width`/`height` を指定する。
+- ASPの広告コードを使う場合は `{"html": "..."}`。`<script>`・`on〜` 属性・`javascript:` は検証でエラーになる（画像＋リンク型のコードを使う）。
+- 枠は CSS で高さを確保している（`banner` 110px、`rect` 280px）。広告の読み込みでレイアウトがずれないようにするため。
+- 広告は記事・データの内容と分けて表示し、編集判断（掲載する大会・記事の内容）に影響させない。
+
+## 表示と動き
+
+- ダークモード（端末設定に追従）、ページ遷移アニメーション（View Transitions）、スクロール表示（scroll-driven animations）、ヒーローのイラストのアニメーションは、端末の「視差効果を減らす」設定（prefers-reduced-motion）がオンなら止まる。
+- トップの「次の試合」は大会データの開始時刻（日本時間）から閲覧時にカウントダウンする。大会ページから `.ics`（カレンダー登録）をダウンロードできる。終了時刻は公式にないので入れていない。
+- スマホでは画面下のタブバーで主要ページに移動する。
 
 ## 手動での更新手順
 

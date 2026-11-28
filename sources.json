@@ -32,12 +32,28 @@
       "kind": "event_page",
       "scope": "全国大会",
       "enabled": true
+    },
+    {
+      "id": "jla-collegiate-leagues-2026",
+      "label": "日本ラクロス協会 2026年 学生リーグ（地区別の日程・星取表）",
+      "url": "https://www.lacrosse.gr.jp/event/2026-collegiate-leagues/",
+      "kind": "league_standings",
+      "scope": "地区リーグ",
+      "enabled": true
+    },
+    {
+      "id": "jla-club-leagues-2026",
+      "label": "日本ラクロス協会 2026年 クラブチームリーグ（地区別の日程・星取表）",
+      "url": "https://www.lacrosse.gr.jp/event/2026-club-leagues/",
+      "kind": "league_standings",
+      "scope": "地区リーグ",
+      "enabled": true
     }
   ],
   "regional_candidates": [
     {
-      "_comment": "地区大会は情報源の信頼性を確認してから sources に移す。未確認のものはここに置く。",
-      "label": "例：関東学生ラクロス連盟（URL未確認）",
+      "_comment": "地区リーグの順位は日本ラクロス協会のリーグページからリンクされた星取表（Googleスプレッドシート）を出典にしている。地区独自サイトは協会ページからのリンクが確認できたら追加する。",
+      "label": "地区連盟の独自サイト（協会ページからのリンク未確認）",
       "url": "",
       "status": "未確認"
     }
