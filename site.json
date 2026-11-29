@@ -10,5 +10,12 @@
   "jla_national_top": "https://www.lacrosse.gr.jp/national_top/",
   "jla_top": "https://www.lacrosse.gr.jp/",
   "hero_image": "static/img/hero.jpg",
-  "governing_body": "日本ラクロス協会"
+  "governing_body": "日本ラクロス協会",
+  "org_url": "https://coresports.jp/",
+  "operator": "株式会社オクノテ",
+  "tracking": {
+    "ga4": "",
+    "google_ads": "",
+    "meta_pixel": ""
+  }
 }

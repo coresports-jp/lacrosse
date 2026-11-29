@@ -68,10 +68,11 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     }
     for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "guide"):
         values["nav_" + key] = ' aria-current="page"' if nav == key else ""
-    for k in ("brand", "sport_name", "sport_en", "governing_body"):
+    for k in ("brand", "sport_name", "sport_en", "governing_body", "org_url", "operator"):
         values[k] = e(site[k])
     values["site_title"] = e(site["title"])
     values["asset_v"] = ctx.setdefault("asset_v", asset_version())
+    values["tracking_tags"] = tracking_tags(site)
     out = TEMPLATE
     for k, v in values.items():
         out = out.replace("{{%s}}" % k, v)
@@ -79,6 +80,37 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(out, encoding="utf-8")
     ctx["pages"].append(str(out_path))
+
+
+
+TRACKING_FORMATS = {"ga4": r"G-[A-Z0-9]{4,}", "google_ads": r"AW-\d{6,}", "meta_pixel": r"\d{10,20}"}
+
+
+def tracking_tags(site):
+    """site.json の tracking に ID があるタグだけを <head> に出す（空なら何も出さない）。
+    ga4: Google アナリティクス（G-...）、google_ads: Google 広告（AW-...）、meta_pixel: Meta ピクセル（数字）。
+    プライバシーポリシー（https://coresports.jp/privacy/ の「外部送信」）に載っているサービスだけを入れる。"""
+    import re as _re
+    t = site.get("tracking", {})
+    for k, v in t.items():
+        if k not in TRACKING_FORMATS:
+            raise SystemExit("site.json tracking.%s は未対応です（%s）" % (k, " / ".join(TRACKING_FORMATS)))
+        if v and not _re.fullmatch(TRACKING_FORMATS[k], v):
+            raise SystemExit("site.json tracking.%s の形式が違います: %r" % (k, v))
+    out = []
+    gtag_ids = [x for x in (t.get("ga4"), t.get("google_ads")) if x]
+    if gtag_ids:
+        out.append('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
+                   "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());%s</script>"
+                   % (gtag_ids[0], "".join("gtag('config','%s');" % x for x in gtag_ids)))
+    if t.get("meta_pixel"):
+        out.append("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+                   "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+                   "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+                   "fbq('init','%s');fbq('track','PageView');</script>\n"
+                   '<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=%s&amp;ev=PageView&amp;noscript=1"></noscript>'
+                   % (t["meta_pixel"], t["meta_pixel"]))
+    return "\n".join(out)
 
 
 def brandify(text, site):

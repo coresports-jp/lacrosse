@@ -343,7 +343,10 @@ table.data tr.is-team td{background:#f2ffcc;font-weight:700}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-content:flex-start}
 .site-footer nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
 .site-footer nav a:hover{color:var(--lime)}
-.site-footer .fine{color:#7e8783;margin-top:20px}
+.site-footer .fine{color:#7e8783;margin-top:12px}
+.ft-policy{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:28px;padding-top:20px;border-top:1px solid #262d2b}
+.ft-policy a{color:#b9c1bd;text-decoration:none;font-size:13px;font-weight:700}
+.ft-policy a:hover{color:var(--lime)}
 .ft-wordmark{font-family:var(--display);font-size:clamp(72px,17.5vw,250px);line-height:.8;color:#fff;margin:32px 0 -0.06em!important;white-space:nowrap;letter-spacing:-.005em;max-width:none!important}
 .ft-wordmark i{color:var(--lime);font-style:normal}
 

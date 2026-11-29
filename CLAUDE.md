@@ -39,6 +39,8 @@
 - ドメイン: `coresports.jp`（ムームードメインで取得、DNSはムームーDNS。A・AAAA は GitHub Pages、`www` は `coresports-jp.github.io` への CNAME）。
 - GitHub 組織 `coresports-jp` に競技ごとのリポジトリを置く。組織サイト `coresports-jp/coresports-jp.github.io`（全競技の入口ページ）に独自ドメイン `coresports.jp` を設定しているので、各リポジトリは `coresports.jp/<リポジトリ名>/` で公開される（このリポジトリは `lacrosse` → `coresports.jp/lacrosse/`）。
 - 新しい競技を足すときは、組織にリポジトリ（例 `futsal`）を作れば `coresports.jp/futsal/` になる。入口ページの競技一覧にもリンクを足す。
+- 運営者情報・編集方針・広告掲載ポリシー・プライバシーポリシー・免責事項・お問い合わせは全競技共通で、入口サイト（`coresports-jp.github.io` リポジトリ、`coresports.jp/about/` など）に置く。各競技のフッターは `site.json` の `org_url` からそこへリンクする。運営は `site.json` の `operator`（株式会社オクノテ）。
+- 計測タグ（Google アナリティクス・Google 広告・Meta ピクセル）は `site.json` の `tracking`（`ga4` / `google_ads` / `meta_pixel`）に ID を入れると全ページに出る。空なら出さない。プライバシーポリシーの「外部送信について」に載っていないサービスのタグは入れない。
 - 2026-11-29 に移行。旧URL（`tokyo-yuzen.site/lax-field/`）は転送されない。旧ドメイン tokyo-yuzen.site は個人アカウントのユーザーサイト（別企画）のまま。
 
 ## 置き場所
