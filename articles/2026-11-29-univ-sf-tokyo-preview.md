@@ -1,10 +1,11 @@
 ---
-title: 全日本大学選手権 準決勝・東京会場プレビュー：日本体育大学と酪農学園大学、慶應義塾大学と名古屋大学
+title: 全日本大学選手権 準決勝・東京会場の対戦カード：日本体育大学 vs 酪農学園大学、慶應義塾大学 vs 名古屋大学
 slug: 2026-11-29-univ-sf-tokyo-preview
 date: 2026-11-29
 status: published
 type: preview
 author: ai
+reviewed_at: 2026-11-29
 events: jnclc2026-sf-tokyo
 teams: nittai-u, rakuno-gakuen-u, keio-u, nagoya-u
 summary: 大井ホッケー競技場で行われる全日本大学選手権の準決勝。4校の1回戦の結果と、地区リーグの順位を大会データからまとめました。

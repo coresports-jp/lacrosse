@@ -1,14 +1,39 @@
 {
-  "_comment": "広告・アフィリエイト枠。items が空の枠は公開ページに出さない（python3 build.py --ads-preview で枠の位置を確認できる）。リンクには自動で rel=\"sponsored noopener\" と「広告」表示が付く。html を使う場合は <script> と on〜 属性は不可（検証でエラー）。",
+  "_comment": "広告・アフィリエイト枠。items が空の枠は公開ページに出さない（python3 build.py --ads-preview で枠の位置を確認できる）。リンクには自動で rel=\"sponsored noopener\" と「広告」表示が付く。html を使う場合は <script> と on〜 属性は不可（検証でエラー）。 各 item に kind（affiliate / ad）を必ず入れる。affiliate は「成果報酬型広告」と表示する。",
   "slots": {
-    "home-mid": {"size": "banner", "note": "トップ：最新の結果と観戦メモの間", "items": []},
-    "calendar-bottom": {"size": "banner", "note": "大会日程：一覧の下", "items": []},
-    "event-detail": {"size": "rect", "note": "大会ページ：詳細の下（観戦グッズ・チケット・宿泊など）", "items": []},
-    "article-bottom": {"size": "rect", "note": "観戦メモ：本文の下", "items": []},
-    "team-bottom": {"size": "banner", "note": "チームページ：試合表の下", "items": []},
-    "venue-bottom": {"size": "rect", "note": "会場ページ：大会一覧の下（交通・宿泊など）", "items": []}
+    "home-mid": {
+      "size": "banner",
+      "note": "トップ：最新の結果と観戦メモの間",
+      "items": []
+    },
+    "calendar-bottom": {
+      "size": "banner",
+      "note": "大会日程：一覧の下",
+      "items": []
+    },
+    "event-detail": {
+      "size": "rect",
+      "note": "大会ページ：詳細の下（観戦グッズ・チケット・宿泊など）",
+      "items": []
+    },
+    "article-bottom": {
+      "size": "rect",
+      "note": "観戦メモ：本文の下",
+      "items": []
+    },
+    "team-bottom": {
+      "size": "banner",
+      "note": "チームページ：試合表の下",
+      "items": []
+    },
+    "venue-bottom": {
+      "size": "rect",
+      "note": "会場ページ：大会一覧の下（交通・宿泊など）",
+      "items": []
+    }
   },
   "_item_example": {
+    "kind": "affiliate（成果報酬型）/ ad（純広告）",
     "title": "（商品名・サービス名）",
     "text": "（1文の説明）",
     "url": "https://（アフィリエイトリンク）",

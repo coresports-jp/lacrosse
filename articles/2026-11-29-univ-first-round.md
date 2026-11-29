@@ -5,6 +5,7 @@ date: 2026-11-29
 status: published
 type: recap
 author: ai
+reviewed_at: 2026-11-29
 events: jnclc2026-r1-hiroshima, jnclc2026-r1-fukuoka, jnclc2026-r1-miyagi, jnclc2026-r1-nagoya
 summary: 全日本大学選手権の1回戦は、4つの会場で男女8試合が行われました。会場ごとの結果と、準決勝に進んだ大学をまとめます。
 ---

@@ -1,10 +1,11 @@
 ---
-title: 関東学生リーグ男子1部、AブロックとBブロックの順位を読む
+title: 関東学生リーグ男子1部 順位表まとめ：AブロックとBブロック
 slug: 2026-11-29-kanto-men-div1
 date: 2026-11-29
 status: published
 type: standings
 author: ai
+reviewed_at: 2026-11-29
 leagues: kanto-u-m-2026-a, kanto-u-m-2026-b
 summary: 関東学生リーグ男子1部の星取表から、両ブロックの順位をまとめました。Aブロックは勝ち点12で2校、Bブロックは勝ち点12で3校が並んでいます。
 ---

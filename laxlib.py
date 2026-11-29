@@ -33,9 +33,9 @@ REF_RE = re.compile(r"\{\{(team|league|standings):([a-z0-9-]+)\}\}")            
 # 記事の種類（前付け type）。label は一覧の表示名、en はカバーの英字
 ARTICLE_TYPES = {
     "memo": {"label": "観戦メモ", "en": "MATCH NOTE"},
-    "preview": {"label": "プレビュー", "en": "PREVIEW"},
-    "recap": {"label": "試合レポート", "en": "RECAP"},
-    "standings": {"label": "リーグ戦まとめ", "en": "STANDINGS"},
+    "preview": {"label": "対戦カード", "en": "PREVIEW"},
+    "recap": {"label": "試合結果まとめ", "en": "RESULTS"},
+    "standings": {"label": "順位表まとめ", "en": "STANDINGS"},
     "feature": {"label": "特集", "en": "FEATURE"},
 }
 LIST_FIELDS = ("events", "leagues", "teams")
