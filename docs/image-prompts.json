@@ -1,0 +1,65 @@
+{
+  "_comment": "scripts/gen_images.py が使うプロンプト。style と guardrails はすべての画像に付ける。file は反映先、width は保存時の最大幅。",
+  "model": "gemini-nano-banana-2.1",
+  "style": "Editorial sports photography for a lacrosse magazine. Deep teal green and near-black color palette with a single lime-yellow accent. Soft film grain, shallow depth of field, cinematic side light. Minimal composition with generous empty space on the left side for typography",
+  "guardrails": "No text, no letters, no numbers, no logos, no team names, no brand marks, no jersey numbers. No recognizable faces: people only as hands, silhouettes, or heavily motion-blurred distant figures. Not a real stadium, not a real team",
+  "images": {
+    "hero": {
+      "file": "static/img/hero.jpg",
+      "aspect": "16:9",
+      "size": "2K",
+      "width": 1800,
+      "prompt": "Close-up of a lacrosse stick head catching a white lacrosse ball mid-air, motion blur on the ball, a player's gloved hands only, dusk stadium floodlights as soft bokeh in the background"
+    },
+    "cover-recap": {
+      "file": "static/img/cover-recap.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "After the final whistle: a single lacrosse ball resting on dark artificial turf near a white painted line, night game, dramatic top light, empty field"
+    },
+    "cover-preview": {
+      "file": "static/img/cover-preview.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "An empty lacrosse field before a match, a lacrosse goal net in the foreground, early morning mist, teal-toned"
+    },
+    "cover-standings": {
+      "file": "static/img/cover-standings.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Rows of empty stadium seats at a small sports ground, strong graphic shadows, calm and desaturated teal mood"
+    },
+    "cover-memo": {
+      "file": "static/img/cover-memo.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Spectator's view from the stands of a lacrosse field, players far away and blurred, a thermos and a folded paper schedule on the bench in the foreground"
+    },
+    "cover-feature": {
+      "file": "static/img/cover-feature.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1200,
+      "prompt": "Macro shot of the woven mesh pocket of a lacrosse stick holding a ball, orange rim light, dark background"
+    },
+    "field-teal": {
+      "file": "static/img/field-teal.jpg",
+      "aspect": "16:9",
+      "size": "1K",
+      "width": 1600,
+      "prompt": "Flat overhead top-down texture of empty artificial turf with two crisp straight white field lines, absolutely no people, no players, no equipment, no objects, very dark teal, subtle even texture, suitable as a dark background behind text"
+    }
+  },
+  "article_alt": "ラクロスのフィールドのイメージ（AI生成）",
+  "article_scenes": {
+    "recap": "A lacrosse ball and a stick lying on the turf after a match, floodlights glowing, empty field",
+    "preview": "A lacrosse goal and an empty field under clear sky before kickoff, anticipation",
+    "standings": "Empty bleachers beside a lacrosse field in late afternoon light, long shadows",
+    "memo": "Spectators' bench view of a lacrosse field on a winter weekend, blurred distant players",
+    "feature": "Detail of lacrosse equipment, stick mesh and ball, studio-like dramatic light"
+  }
+}

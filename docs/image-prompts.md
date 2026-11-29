@@ -1,6 +1,22 @@
 # 画像生成AIで写真ビジュアルを作るときのプロンプト
 
-いまのキービジュアルと記事カバーは `scripts/make_visuals.py` で生成した抽象画（スティックとボール、フィールド）です。画像生成AI（Adobe Firefly、ChatGPT の画像生成、Midjourney など）で写真調の画像に差し替える場合は、このページのプロンプトを使い、**同じファイル名・近いサイズ**で `static/img/` に上書きします。ビルドの変更は不要です。
+いまのキービジュアルと記事カバーは `scripts/make_visuals.py` で生成した抽象画（スティックとボール、フィールド）です。写真調の画像に差し替える方法は2つあります。どちらもビルドの変更は不要です。
+
+## A. Gemini API で生成する（scripts/gen_images.py）
+
+Google AI Studio の APIキーで、Gemini の画像モデル（既定 `gemini-nano-banana-2.1`）を呼びます。プロンプトは `docs/image-prompts.json`。**画像生成は有料**（無料枠なし。1枚あたり数円〜十数円。AI Studio で課金の設定が必要）。
+
+1. APIキーを用意する: `~/.config/niche-sports/.env` に `GEMINI_API_KEY=...`（全スポーツ共通。どのリポジトリにも入れない）。環境変数 `GEMINI_API_KEY` でもよい
+2. 試作: `python3 scripts/gen_images.py hero cover-recap`（`.cache/generated/` に保存。サイトは変わらない。`--all` で全部）
+3. 確認して反映: `python3 scripts/gen_images.py --apply hero cover-recap`（`static/img/` に上書き）
+4. 記事ごとのカバー: `python3 scripts/gen_images.py --article <slug>` → 確認 → `--apply --article <slug>`（`static/photos/` に保存し、前付けに `image`・`image_alt`・`image_credit: AI生成イメージ` を追加）
+5. 元の抽象画に戻すときは `python3 scripts/make_visuals.py`
+
+生成画像には見えない電子透かし（SynthID）が入ります。モデル名・料金は変わるので、使う前に AI Studio のドキュメントで確認してください。
+
+## B. ほかの画像生成サービスで作る
+
+Adobe Firefly、ChatGPT の画像生成、Midjourney などで作る場合は、下のプロンプトを使い、**同じファイル名・近いサイズ**で `static/img/` に上書きします。
 
 ## 守ること
 

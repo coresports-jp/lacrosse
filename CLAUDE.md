@@ -20,6 +20,7 @@
 | | `scripts/diff_events.py` | 大会データの変更前後（PR本文用） |
 | | `scripts/factsheet.py` | AI記事の根拠になるファクトシート（`--suggest` で記事の候補） |
 | | `scripts/make_visuals.py` | `static/img/` の画像を生成（Pillow が必要。ビルドには不要） |
+| | `scripts/gen_images.py` | Gemini API で写真調の画像を生成（有料。APIキーは `~/.config/niche-sports/.env`。手順は `docs/image-prompts.md`） |
 | | `scripts/fetch_sources.py` | 監視先の公式ページを取得 |
 | | `scripts/run_official_check.sh` | 公式情報チェックの手動実行 |
 | | `routines/official-check.md` | 定期実行（ルーティン）用プロンプト |
@@ -29,6 +30,12 @@
 | 参考 | `legacy/published-snapshot-2026-11-28.html` | 旧版（ChatGPTで公開した初版）のスナップショット |
 
 ページ構成: `/`（トップ）、`/calendar/`（大会日程・絞り込み）、`/events/<大会ID>/`（大会詳細）、`/teams/`・`/teams/<チームID>/`、`/venues/`・`/venues/<会場ID>/`、`/leagues/<リーグID>/`（順位表。データがあるときだけ）、`/notes/`・`/notes/<slug>/`（記事。URLは旧「観戦メモ」のまま）、`/guide/`（はじめての観戦）。リンクはすべて相対パスで、サブディレクトリに公開しても動く。
+
+## 置き場所
+
+- このリポジトリ: `~/dev/niche-sports/lax-field/`（同期しないローカルフォルダ。正本は GitHub）。Googleドライブなどの同期フォルダには置かない（`.git` が壊れることがあるため）。
+- 他のスポーツも `~/dev/niche-sports/<名前>-field/` に同じ型で作る。APIキーなどの秘密情報は全スポーツ共通の `~/.config/niche-sports/.env` に置き、リポジトリには入れない。
+- 企画書・調査メモなどの資料は Googleドライブ（`マイドライブ/新規事業/ニッチスポーツメディア/`）。
 
 ## ローカル起動
 
