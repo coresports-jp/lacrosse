@@ -1,4 +1,4 @@
-"""LAX FIELD 共通ライブラリ：大会データと記事の読み込み、日本時間の扱い。
+"""共通ライブラリ：大会データと記事の読み込み、日本時間の扱い。
 
 build.py / scripts/validate.py / scripts/diff_events.py から共通で使う。
 標準ライブラリのみ（Python 3.9 以上）。

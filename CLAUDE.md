@@ -1,4 +1,4 @@
-# LAX FIELD — 開発・編集ガイド
+# CoreSports ラクロス — 開発・編集ガイド
 
 日本のラクロス観戦者向けの独立系メディア。大学・クラブの全国大会について「いつ、どこで観られるか」を公式情報から整理して掲載する。Python（標準ライブラリのみ、3.9以上）で静的サイトを生成する。
 
@@ -9,7 +9,7 @@
 | **原本（編集する）** | `events.json` | 大会データ（`series`・`venues`・`teams`・`leagues`・`events`）。サイトの日程・会場・時刻・チケット・配信・結果はすべてここから表示 |
 | | `sport.json` | 競技ごとに変える設定（区分・チームの種別・男女・順位表の項目）。他競技に転用するときに差し替える |
 | | `articles/*.md` | 記事（観戦メモ・プレビュー・試合レポート・リーグ戦まとめ・特集）。前付け + 簡易Markdown |
-| | `site.json` | サイト名・説明・公開URL（`base_url`）・トップの背景画像（`hero_image`） |
+| | `site.json` | ブランド（`brand`）・競技名（`sport_name` / `sport_en`）・サイト名（`title`）・説明・主催団体名（`governing_body`）・公開URL（`base_url`）・トップの背景画像（`hero_image`） |
 | | `sources.json` | 公式情報の監視先 |
 | | `ads.json` | 広告・アフィリエイト枠（下記「広告枠」） |
 | | `static/illust/*.svg` | イラスト（自作のSVG。トップ・ガイド・会場ページに埋め込み、CSSで動かす） |
@@ -30,6 +30,14 @@
 | 参考 | `legacy/published-snapshot-2026-11-28.html` | 旧版（ChatGPTで公開した初版）のスナップショット |
 
 ページ構成: `/`（トップ）、`/calendar/`（大会日程・絞り込み）、`/events/<大会ID>/`（大会詳細）、`/teams/`・`/teams/<チームID>/`、`/venues/`・`/venues/<会場ID>/`、`/leagues/<リーグID>/`（順位表。データがあるときだけ）、`/notes/`・`/notes/<slug>/`（記事。URLは旧「観戦メモ」のまま）、`/guide/`（はじめての観戦）。リンクはすべて相対パスで、サブディレクトリに公開しても動く。
+
+## ブランドとドメイン
+
+- ブランドは **CoreSports**。競技ごとに「CoreSports ラクロス」「CoreSports ○○」のサイトを作る（旧名 LAX FIELD）。
+- サイト名・ロゴ・トップの大きな英字・フッターは `site.json` の `brand` / `sport_name` / `sport_en` / `title` から表示する。ページ本文で名前を出すときは `{{site_title}}`（`build.py` が置き換える）を使い、名前を直接書かない。
+- `.ics` の UID は `@laxfield` のまま変えない（登録済みのカレンダーで予定が重複しないように）。
+- ドメイン（予定）: `coresports.jp` を取得し、競技ごとにサブディレクトリで公開する（例 `coresports.jp/lacrosse/`）。1つのドメインに評価を集め、トップ `coresports.jp/` は全競技の入口にする。取得前に J-PlatPat で「CoreSports／コアスポーツ」の商標（第41類・第35類など）を確認する。同名の会社（株式会社コア・スポーツ・コーポレーション、coresports.co.jp）がある。
+- 切り替え手順（ドメイン取得後）: ① GitHub のユーザーサイト（`kikakutodesign-ctrl.github.io` リポジトリ）の Pages の独自ドメインを `coresports.jp` に変更し、DNS を設定 ② このリポジトリ名を `lacrosse` に変更（公開URLが `coresports.jp/lacrosse/` になる）③ `site.json` の `base_url` を新URLに ④ ローカルのフォルダ名も `~/dev/niche-sports/lacrosse/` に揃える。いまの `tokyo-yuzen.site/lax-field/` は転送されないので、切り替えは早いほどよい。
 
 ## 置き場所
 

@@ -10,17 +10,18 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:type" content="{{og_type}}">
+<meta property="og:site_name" content="{{site_title}}">
 {{canonical}}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap">
-<link rel="stylesheet" href="{{root}}static/style.css">
-<script src="{{root}}static/site.js" defer></script>
+<link rel="stylesheet" href="{{root}}static/style.css?v={{asset_v}}">
+<script src="{{root}}static/site.js?v={{asset_v}}" defer></script>
 </head>
 <body data-page="{{page_kind}}" data-build-date="{{build_date}}">
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site-header">
   <div class="nav">
-    <a class="logo" href="{{root}}">LAX FIELD<i>.</i></a>
+    <a class="logo" href="{{root}}" aria-label="{{site_title}}">{{brand}}<i>.</i><span class="logo-sport">{{sport_name}}</span></a>
     <nav aria-label="メインメニュー">
       <a href="{{root}}calendar/"{{nav_calendar}}>大会日程</a>
       <a href="{{root}}notes/"{{nav_notes}}>記事</a>
@@ -45,11 +46,11 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="ft-grid">
-      <p>ラクロス観戦のための独立系メディアです。日本ラクロス協会などの主催者とは関係ありません。掲載内容は編集部が公式発表を確認したもので、試合時間・チケット・日程変更は主催者の公式案内を優先してください。</p>
+      <p>{{site_title}} は、{{sport_name}}観戦のための独立系メディア「{{brand}}」のサイトです。{{governing_body}}などの主催者とは関係ありません。掲載内容は編集部が公式発表を確認したもので、試合時間・チケット・日程変更は主催者の公式案内を優先してください。</p>
       <nav aria-label="フッターメニュー"><a href="{{root}}calendar/">大会日程</a><a href="{{root}}notes/">記事</a><a href="{{root}}leagues/">順位</a><a href="{{root}}teams/">チーム</a><a href="{{root}}venues/">会場</a><a href="{{root}}guide/">はじめての観戦</a></nav>
     </div>
     <p class="fine">日付・時刻は日本時間です。サイト内の写真は画像生成AIで作ったイメージで、実際の試合・選手・会場ではありません。最終ビルド {{build_date}}</p>
-    <p class="ft-wordmark" aria-hidden="true">LAX FIELD<i>.</i></p>
+    <p class="ft-wordmark" aria-hidden="true">{{brand}}<i>.</i></p>
   </div>
 </footer>
 </body>

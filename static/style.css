@@ -1,4 +1,4 @@
-/* LAX FIELD — editorial sports style
+/* CoreSports — editorial sports style
    参考トーン: 特大の英字ワードマーク・白黒交互のセクション・横に流れる帯（ティッカー）・ピル型ボタン・
    深いティールグリーン・白い角丸カード・濃淡2色の見出し */
 :root{
@@ -34,9 +34,10 @@ h3{font-size:18px}
 .nav{max-width:calc(var(--wrap) + 40px);margin:0 auto;display:flex;align-items:center;gap:16px;min-height:56px;padding:0 10px 0 20px;
   background:rgba(12,15,14,.88);color:#fff;border-radius:16px;backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);
   box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.logo{color:#fff;text-decoration:none;font-family:var(--display);font-size:24px;letter-spacing:.02em;white-space:nowrap}
+.logo{color:#fff;text-decoration:none;font-family:var(--display);font-size:24px;letter-spacing:.01em;white-space:nowrap}
 .logo i{color:var(--lime);font-style:normal}
 .logo:hover{color:#fff}
+.logo-sport{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:900;letter-spacing:.04em;color:var(--lime-ink);background:var(--lime);border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:5px}
 .site-header nav{display:flex;gap:2px;margin:0 auto;overflow-x:auto}
 .site-header nav a{color:#cfd5d2;text-decoration:none;font-size:14px;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap}
 .site-header nav a:hover{color:#fff;background:rgba(255,255,255,.08)}

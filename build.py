@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LAX FIELD 静的サイト生成。
+"""静的サイト生成（サイト名・ブランドは site.json の title / brand / sport_name / sport_en）。
 
 原本: events.json（大会・会場・チーム・リーグ）/ sport.json / articles/*.md / site.json / templates/ / static/
 生成物: dist/ （毎回削除して作り直す。手で編集しない）
@@ -28,6 +28,15 @@ TEMPLATE = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
 e = html.escape
 
 
+def asset_version():
+    """CSS・JSの内容から短い版番号を作る（更新後に古いキャッシュが使われないように URL に付ける）。"""
+    import hashlib
+    h = hashlib.sha1()
+    for name in ("style.css", "site.js"):
+        h.update((ROOT / "static" / name).read_bytes())
+    return h.hexdigest()[:8]
+
+
 # ---------- 共通 ----------
 
 def short_name(series):
@@ -51,7 +60,7 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
         "title": e(title),
         "description": e(description or site["description"]),
         "root": root,
-        "content": content.replace("{{root}}", root),
+        "content": brandify(content, site).replace("{{root}}", root),
         "page_kind": kind,
         "build_date": ctx["today"].isoformat(),
         "canonical": canonical,
@@ -59,6 +68,10 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     }
     for key in ("home", "calendar", "teams", "venues", "leagues", "notes", "guide"):
         values["nav_" + key] = ' aria-current="page"' if nav == key else ""
+    for k in ("brand", "sport_name", "sport_en", "governing_body"):
+        values[k] = e(site[k])
+    values["site_title"] = e(site["title"])
+    values["asset_v"] = ctx.setdefault("asset_v", asset_version())
     out = TEMPLATE
     for k, v in values.items():
         out = out.replace("{{%s}}" % k, v)
@@ -66,6 +79,12 @@ def page(out_path, title, content, ctx, description=None, kind="page", nav=None,
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(out, encoding="utf-8")
     ctx["pages"].append(str(out_path))
+
+
+def brandify(text, site):
+    """本文中の {{site_title}} / {{brand}} を site.json の値に置き換える（他競技に転用するときに文言を直さなくてよいように）。"""
+    return (text.replace("{{site_title}}", e(site["title"])).replace("{{brand}}", e(site["brand"]))
+            .replace("{{sport_en}}", e(site["sport_en"])))
 
 
 def ext_link(url, label, cls=""):
@@ -170,10 +189,10 @@ def ics_text(ev, ctx):
     else:
         dtstart = "DTSTART;VALUE=DATE:%s" % ev["date"].replace("-", "")
     desc = "\\n".join(["%s %s %s" % (g["division"], g.get("start", ""), g["matchup"]) for g in ev.get("games", [])]
-                       + ["公式案内: %s" % ev["sources"][0]["url"], "最新情報は公式案内を確認してください（LAX FIELD）"])
+                       + ["公式案内: %s" % ev["sources"][0]["url"], "最新情報は公式案内を確認してください（%s）" % ctx["site"]["title"]])
     esc = lambda x: x.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LAX FIELD//JA", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
-             "UID:%s@laxfield" % ev["id"], "DTSTAMP:%sT000000Z" % ctx["today"].strftime("%Y%m%d"), dtstart,
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//%s//JA" % ctx["site"]["title"], "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+             "UID:%s@laxfield" % ev["id"],  # 登録済みカレンダーとの重複を防ぐため、ブランド変更後も UID は変えない "DTSTAMP:%sT000000Z" % ctx["today"].strftime("%Y%m%d"), dtstart,
              "SUMMARY:%s" % esc(event_title(ev, ctx["series"])), "LOCATION:%s" % esc(vname(ev, ctx)),
              "DESCRIPTION:%s" % esc(desc).replace("\\\\n", "\\n"), "URL:%s" % ev["sources"][0]["url"]]
     if ev["status"] == "cancelled":
@@ -548,8 +567,8 @@ def build_index(ctx):
     content = """<section class="hero">
   <img class="hero-bg" src="{{root}}%s" alt="" fetchpriority="high">
   <div class="wrap hero-inner">
-    <div class="hero-top">%s<p class="hero-coord">JAPAN ・ LACROSSE ・ SPECTATOR GUIDE</p></div>
-    <p class="wordmark" aria-hidden="true">LAX<span>FIELD</span></p>
+    <div class="hero-top">%s<p class="hero-coord">JAPAN ・ {{sport_en}} ・ SPECTATOR GUIDE</p></div>
+    <p class="wordmark" aria-hidden="true">{{sport_en}}<span>.</span></p>
     <div class="hero-grid">
       <div class="hero-copy">
         <h1>ラクロスを、<br>観に行こう。</h1>
@@ -581,8 +600,8 @@ def build_index(ctx):
     <div class="section-heading"><div>%s<h2>はじめてのラクロス観戦<span>4つのステップ</span></h2></div><a class="pill-link pill-light" href="{{root}}guide/">観戦ガイドを読む</a></div>
     <div class="step-grid">%s</div>
   </div>
-</section>""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), bracket("( JAPAN LACROSSE GUIDE )"), lead_mini, next_card(ctx), ticker(ctx),
-                  bracket("( WHY LAX FIELD )"), stats_row(ctx), bracket("( NEXT MATCHES )"), up_html, feat_html, results_html,
+</section>""" % (e(ctx["site"].get("hero_image", "static/img/hero.jpg")), bracket("( %s ・ %s GUIDE )" % (ctx["site"]["brand"].upper(), ctx["site"]["sport_en"])), lead_mini, next_card(ctx), ticker(ctx),
+                  bracket("( WHY %s )" % ctx["site"]["brand"].upper()), stats_row(ctx), bracket("( NEXT MATCHES )"), up_html, feat_html, results_html,
                   ad_slot("home-mid", ctx), leaders_html, bracket("( FIRST GAME )"), steps_html)
     page("index.html", "%s｜%s" % (ctx["site"]["title"], ctx["site"]["tagline"]), content, ctx, kind="home", nav="home")
 
@@ -767,7 +786,7 @@ def build_teams(ctx):
 <section class="wrap section">
   <dl class="detail narrow">%s</dl>
   %s
-  <p class="fine">成績は LAX FIELD に掲載している試合だけで数えています。結果は公式の試合結果を確認できたものだけを表示します。選手個人の情報は掲載していません。</p>
+  <p class="fine">成績は {{site_title}} に掲載している試合だけで数えています。結果は公式の試合結果を確認できたものだけを表示します。選手個人の情報は掲載していません。</p>
   %s
   %s
 </section>""" % (e(t["kind"]), monogram(t["name"]), e(t["name"]), "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), v) for k, v in info),
@@ -775,7 +794,7 @@ def build_teams(ctx):
   <div class="table-wrap"><table class="data stack">
     <thead><tr><th>日付</th><th>大会</th><th>区分</th><th>相手</th><th>会場</th><th>結果</th></tr></thead>
     <tbody>%s</tbody>
-  </table></div>""" % "".join(rows)) if rows else '<p class="empty">LAX FIELD に掲載している全国大会の試合はまだありません。</p>',
+  </table></div>""" % "".join(rows)) if rows else '<p class="empty">{{site_title}} に掲載している全国大会の試合はまだありません。</p>',
                  standings_block(t, ctx) + rel_html, ad_slot("team-bottom", ctx))
         page("teams/%s/index.html" % t["id"], "%s｜チーム｜%s" % (t["name"], ctx["site"]["title"]), content, ctx,
              description="%s（%s）のラクロスの試合予定と結果。" % (t["name"], t["kind"]), kind="team", nav="teams")
@@ -875,7 +894,7 @@ def build_leagues(ctx):
     content = """<section class="wrap section page-head"><p class="eyebrow">( STANDINGS )</p><h1>リーグ順位</h1>
   <p class="lead">日本ラクロス協会が公開している各地区リーグの星取表から、最上位の部の順位を掲載しています。</p></section>
 <section class="wrap section">%s
-  <p class="fine">順位・勝ち点などの数字は公式の星取表のとおりで、LAX FIELD では計算していません。リーグ戦の後に行われるプレーオフや入れ替え戦の結果は含みません。</p>
+  <p class="fine">順位・勝ち点などの数字は公式の星取表のとおりで、{{site_title}} では計算していません。リーグ戦の後に行われるプレーオフや入れ替え戦の結果は含みません。</p>
 </section>""" % "".join(groups)
     page("leagues/index.html", "リーグ順位｜%s" % ctx["site"]["title"], content, ctx, kind="leagues",
          description="ラクロスの地区学生リーグ・クラブリーグの順位表（日本ラクロス協会の星取表より）。", nav="leagues")
@@ -884,7 +903,7 @@ def build_leagues(ctx):
   <h1>%s</h1><p class="lead">%s ・ %s ・ %s</p></section>
 <section class="wrap section">
   %s
-  <p class="fine">公式の星取表（%s 更新）時点の順位です。出典: %s ・ 確認日 %s。数字は公式発表のとおりで、LAX FIELD では計算していません。プレーオフ・入れ替え戦の結果は含みません。</p>
+  <p class="fine">公式の星取表（%s 更新）時点の順位です。出典: %s ・ 確認日 %s。数字は公式発表のとおりで、{{site_title}} では計算していません。プレーオフ・入れ替え戦の結果は含みません。</p>
   %s
 </section>""" % (e(lg["region"]), e(lg["name"]), e(lg["category"]), e(lg["division"]), e(lg.get("season", "")), standings_table(lg, ctx), e(lg.get("as_of", "")),
                  " ".join(ext_link(s["url"], s["label"]) for s in lg["sources"]), e(lg["checked_at"]),
@@ -911,7 +930,7 @@ def build_notes(ctx):
     content = """<section class="wrap section page-head">
   <p class="eyebrow">( STORIES )</p>
   <h1>記事</h1>
-  <p class="lead">観戦メモ、プレビュー、試合レポート、リーグ戦のまとめ。どの記事も、LAX FIELD が公式発表から確認した大会データ（日程・対戦・スコア・順位表）をもとに書いています。</p>
+  <p class="lead">観戦メモ、プレビュー、試合レポート、リーグ戦のまとめ。どの記事も、{{site_title}} が公式発表から確認した大会データ（日程・対戦・スコア・順位表）をもとに書いています。</p>
 </section>
 <section class="wrap section">
   <div class="tabs type-tabs" role="group" aria-label="記事の種類">%s</div>
@@ -929,10 +948,10 @@ def build_notes(ctx):
             ev["id"], e(event_title(ev, ctx["series"])), e(L.fmt_date(ev["date"], with_year=False))) for ev in evs)
         evlist += "".join('<li><a href="{{root}}leagues/%s/">%s</a></li>' % (lg["id"], e(lg["name"])) for lg in lgs)
         draft = '<p class="status-note postponed">下書きプレビュー（公開版には含まれません）</p>' if a["status"] == "draft" else ""
-        author = "LAX FIELD編集部" if a.get("author") != "ai" else "AI下書き・LAX FIELD編集部確認"
+        author = "{{site_title}} 編集部" if a.get("author") != "ai" else "AI下書き・{{site_title}} 編集部確認"
         disclosure = ""
         if a.get("author") == "ai":
-            disclosure = '<aside class="ai-disclosure"><b>この記事のつくり方</b><p>LAX FIELD の大会データ（公式発表から編集部が確認した日程・対戦・スコア・順位表）をもとにAIが下書きし、編集部が確認して公開しました。本文の数字とスコアは大会データと自動で照合しています。試合内容の描写や選手個人の情報は含みません。</p></aside>'
+            disclosure = '<aside class="ai-disclosure"><b>この記事のつくり方</b><p>{{site_title}} の大会データ（公式発表から編集部が確認した日程・対戦・スコア・順位表）をもとにAIが下書きし、編集部が確認して公開しました。本文の数字とスコアは大会データと自動で照合しています。試合内容の描写や選手個人の情報は含みません。</p></aside>'
         rel = related_articles(ctx, events=a["events"], teams=a.get("teams", []), leagues=a.get("leagues", []), exclude=a)
         rel_html = ('<section class="related"><h2>関連する記事</h2><div class="post-grid">%s</div></section>' % "".join(article_card(x, ctx) for x in rel)) if rel else ""
         content = """<div class="read-progress" aria-hidden="true"></div>
