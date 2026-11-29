@@ -36,12 +36,14 @@
 - ブランドは **CoreSports**。競技ごとに「CoreSports ラクロス」「CoreSports ○○」のサイトを作る（旧名 LAX FIELD）。
 - サイト名・ロゴ・トップの大きな英字・フッターは `site.json` の `brand` / `sport_name` / `sport_en` / `title` から表示する。ページ本文で名前を出すときは `{{site_title}}`（`build.py` が置き換える）を使い、名前を直接書かない。
 - `.ics` の UID は `@laxfield` のまま変えない（登録済みのカレンダーで予定が重複しないように）。
-- ドメイン（予定）: `coresports.jp` を取得し、競技ごとにサブディレクトリで公開する（例 `coresports.jp/lacrosse/`）。1つのドメインに評価を集め、トップ `coresports.jp/` は全競技の入口にする。取得前に J-PlatPat で「CoreSports／コアスポーツ」の商標（第41類・第35類など）を確認する。同名の会社（株式会社コア・スポーツ・コーポレーション、coresports.co.jp）がある。
-- 切り替え手順（ドメイン取得後）: ① GitHub のユーザーサイト（`kikakutodesign-ctrl.github.io` リポジトリ）の Pages の独自ドメインを `coresports.jp` に変更し、DNS を設定 ② このリポジトリ名を `lacrosse` に変更（公開URLが `coresports.jp/lacrosse/` になる）③ `site.json` の `base_url` を新URLに ④ ローカルのフォルダ名も `~/dev/niche-sports/lacrosse/` に揃える。いまの `tokyo-yuzen.site/lax-field/` は転送されないので、切り替えは早いほどよい。
+- ドメイン: `coresports.jp`（ムームードメインで取得、DNSはムームーDNS。A・AAAA は GitHub Pages、`www` は `coresports-jp.github.io` への CNAME）。
+- GitHub 組織 `coresports-jp` に競技ごとのリポジトリを置く。組織サイト `coresports-jp/coresports-jp.github.io`（全競技の入口ページ）に独自ドメイン `coresports.jp` を設定しているので、各リポジトリは `coresports.jp/<リポジトリ名>/` で公開される（このリポジトリは `lacrosse` → `coresports.jp/lacrosse/`）。
+- 新しい競技を足すときは、組織にリポジトリ（例 `futsal`）を作れば `coresports.jp/futsal/` になる。入口ページの競技一覧にもリンクを足す。
+- 2026-11-29 に移行。旧URL（`tokyo-yuzen.site/lax-field/`）は転送されない。旧ドメイン tokyo-yuzen.site は個人アカウントのユーザーサイト（別企画）のまま。
 
 ## 置き場所
 
-- このリポジトリ: `~/dev/niche-sports/lax-field/`（同期しないローカルフォルダ。正本は GitHub）。Googleドライブなどの同期フォルダには置かない（`.git` が壊れることがあるため）。
+- このリポジトリ: `~/dev/niche-sports/lacrosse/`（同期しないローカルフォルダ。正本は GitHub）。Googleドライブなどの同期フォルダには置かない（`.git` が壊れることがあるため）。
 - 他のスポーツも `~/dev/niche-sports/<名前>-field/` に同じ型で作る。APIキーなどの秘密情報は全スポーツ共通の `~/.config/niche-sports/.env` に置き、リポジトリには入れない。
 - 企画書・調査メモなどの資料は Googleドライブ（`マイドライブ/新規事業/ニッチスポーツメディア/`）。
 
@@ -172,7 +174,7 @@ Claude に同じ作業をさせる場合: `./scripts/run_official_check.sh`（`r
 基本フロー: 公式情報の確認 → 差分の下書きPR → 編集者の確認・マージ → ビルド・公開。
 
 前提:
-1. ~~このフォルダを GitHub リポジトリにする~~ — 済み（kikakutodesign-ctrl/lax-field）。
+1. ~~このフォルダを GitHub リポジトリにする~~ — 済み（coresports-jp/lacrosse）。
 2. 未実施: GitHub で `main` にブランチ保護を設定: PR必須・承認1件以上・ステータスチェック `validate` 必須・直接 push 禁止。ルーティンが使うアカウント／アプリに管理者権限を与えない。
 3. 未実施: Claude Code の GitHub 連携（claude.ai/code でリポジトリを接続）。
 
@@ -182,10 +184,10 @@ Claude に同じ作業をさせる場合: `./scripts/run_official_check.sh`（`r
 - プロンプト: `routines/official-check.md` の全文（木曜は観戦メモの下書きも作る）
 - 権限: ブランチ作成・push（`bot/*`）・draft PR 作成のみ。**main への push、PRの承認、マージ、自動マージは許可しない**
 
-## 公開 — GitHub Pages で公開中
+## 公開 — GitHub Pages で公開中（coresports.jp）
 
-- リポジトリ: https://github.com/kikakutodesign-ctrl/lax-field （Public）
-- 公開URL: https://tokyo-yuzen.site/lax-field/ （アカウントのユーザーサイトに設定された独自ドメイン tokyo-yuzen.site の配下。`kikakutodesign-ctrl.github.io/lax-field/` はここへ転送される）
+- リポジトリ: https://github.com/coresports-jp/lacrosse （Public）
+- 公開URL: https://coresports.jp/lacrosse/ （組織サイトの独自ドメイン coresports.jp の配下。`coresports-jp.github.io/lacrosse/` はここへ転送される）
 - `.github/workflows/validate.yml`: PR ごとにデータ検証・既存ID削除チェック・ビルド・内部リンク検証を実行し、差分をジョブサマリーに出す。
 - `.github/workflows/deploy-pages.yml`: `main` へのマージで GitHub Pages に公開。日付表示のため毎日 0:05 JST にも再ビルド。
   - Settings > Pages > Source は「GitHub Actions」。`site.json` の `base_url` は公開URL（canonical に使用）。公開先やドメインを変えたら `base_url` も直す。

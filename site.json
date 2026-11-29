@@ -5,7 +5,7 @@
   "title": "CoreSports ラクロス",
   "tagline": "大学・クラブの観戦ガイド",
   "description": "大学・クラブのラクロス大会を日程と開催地で探せる、独立系の観戦ガイド。",
-  "base_url": "https://tokyo-yuzen.site/lax-field/",
+  "base_url": "https://coresports.jp/lacrosse/",
   "timezone": "Asia/Tokyo",
   "jla_national_top": "https://www.lacrosse.gr.jp/national_top/",
   "jla_top": "https://www.lacrosse.gr.jp/",
