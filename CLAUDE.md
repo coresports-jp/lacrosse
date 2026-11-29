@@ -143,7 +143,7 @@ summary: 一覧とmeta descriptionに使う1〜2文
 
 - 根拠は `python3 scripts/factsheet.py --event <ID> --league <ID>` の出力だけ。手順とルールは `routines/article-writer.md`。
 - `scripts/validate.py` が本文の数字とスコアを大会データと照合する（事実検証）。「a-b」の形のスコアが対象の試合にない、10以上の数字が対象の大会・試合・順位表にない、のどちらかでエラー。計算した数字（点差・合計など）も弾かれる。
-- 公開の条件（実装で担保）: `status: published` の AI 記事は `reviewed_at`（編集者の承認日）が必須。`scripts/validate.py` は deploy-pages の公開前に走り、事実検証・承認日・アフィリエイトリンクのエラーがあると公開されない。ただし `main` にブランチ保護がないため、承認の記録は人の運用に依存する（ブランチ保護の設定は運営者の確認事項）。
+- 公開の条件（実装で担保）: `status: published` の AI 記事は `reviewed_at`（編集者の承認日）が必須。`scripts/validate.py` は PR の validate と deploy-pages の公開前に走り、事実検証・承認日・アフィリエイトリンクのエラーがあるとマージも公開もできない。`main` はブランチ保護で PR 必須なので、AI の原稿は運営者が PR をマージしない限り公開されない。
 - 照合の範囲: スコア（a-b）と2桁以上の数字。1桁の数字や表現は照合しないので編集者が確認する。公開ページの説明（入口サイトの編集方針・記事一覧の注記・記事内の説明）もこの範囲に合わせている。
 - 表題は「試合結果まとめ」「対戦カード」「順位表まとめ」など、取材記事と誤認されないものにする。
 - 記事ページには「AI×編集部」のラベルと、作り方の説明（大会データからAIが下書きし編集部が承認、承認日）が自動で付く。
@@ -183,7 +183,7 @@ Claude に同じ作業をさせる場合: `./scripts/run_official_check.sh`（`r
 
 前提:
 1. ~~このフォルダを GitHub リポジトリにする~~ — 済み（coresports-jp/lacrosse）。
-2. 未実施: GitHub で `main` にブランチ保護を設定: PR必須・承認1件以上・ステータスチェック `validate` 必須・直接 push 禁止。ルーティンが使うアカウント／アプリに管理者権限を与えない。
+2. ~~GitHub で `main` にブランチ保護を設定~~ — 済み（2026-11-29）: PR必須・ステータスチェック `validate` 必須・管理者も直接 push 不可・force push と削除は禁止。承認の人数は 0（運営者がひとりで、自分のPRは承認できないため。ルーティンのPRは運営者のマージが承認になる）。入口サイト（`coresports-jp.github.io`）も同じ設定。ルーティンが使うアカウント／アプリに管理者権限を与えない。
 3. 未実施: Claude Code の GitHub 連携（claude.ai/code でリポジトリを接続）。
 
 登録（claude.ai/code の Routines、または Claude Code で `/schedule`）:
