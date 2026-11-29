@@ -40,7 +40,8 @@
 - GitHub 組織 `coresports-jp` に競技ごとのリポジトリを置く。組織サイト `coresports-jp/coresports-jp.github.io`（全競技の入口ページ）に独自ドメイン `coresports.jp` を設定しているので、各リポジトリは `coresports.jp/<リポジトリ名>/` で公開される（このリポジトリは `lacrosse` → `coresports.jp/lacrosse/`）。
 - 新しい競技を足すときは、組織にリポジトリ（例 `futsal`）を作れば `coresports.jp/futsal/` になる。入口ページの競技一覧にもリンクを足す。
 - 運営者情報・編集方針・広告掲載ポリシー・プライバシーポリシー・免責事項・お問い合わせは全競技共通で、入口サイト（`coresports-jp.github.io` リポジトリ、`coresports.jp/about/` など）に置く。各競技のフッターは `site.json` の `org_url` からそこへリンクする。運営は `site.json` の `operator`（株式会社オクノテ）。
-- 計測タグ（Google アナリティクス・Google 広告・Meta ピクセル）は `site.json` の `tracking`（`ga4` / `google_ads` / `meta_pixel`）に ID を入れると全ページに出る。空なら出さない。プライバシーポリシーの「外部送信について」に載っていないサービスのタグは入れない。
+- 計測タグ（Google アナリティクス・Google 広告・Meta ピクセル）は `site.json` の `tracking`（`ga4` / `google_ads` / `meta_pixel`）に ID を入れると全ページに出る。空なら出さない。**現在はどれも未導入**で、プライバシーポリシーにも稼働中として載せていない。導入の手順: ① 入口サイトのプライバシーポリシーの外部送信の表にそのサービスを追記して公開 ② `site.json` の `tracking_disclosed` にキー（例 `ga4`）を追加 ③ ID を入れる。`tracking_disclosed` にないタグはビルドがエラーで止める。
+- AI生成画像には画像の近くに「AI生成イメージ」を表示する（トップ背景・帯の背景・記事カバー・カード）。`site.json` の `image_credit` を空にすると表示しない（写真を自前の素材に差し替えたときだけ）。
 - 2026-11-29 に移行。旧URL（`tokyo-yuzen.site/lax-field/`）は転送されない。旧ドメイン tokyo-yuzen.site は個人アカウントのユーザーサイト（別企画）のまま。
 
 ## 置き場所
@@ -114,14 +115,15 @@ title: 全日本大学選手権1回戦の結果まとめ
 slug: 2026-11-29-univ-first-round   # URL /notes/<slug>/ になる。公開後は変えない
 date: 2026-11-29                    # 公開日
 status: draft                       # draft（非公開）/ published
-type: recap                         # memo（観戦メモ）/ preview / recap（試合レポート）/ standings（リーグ戦まとめ）/ feature（特集）
+type: recap                         # memo（観戦メモ）/ preview（対戦カード）/ recap（試合結果まとめ）/ standings（順位表まとめ）/ feature（特集）
 author: ai                          # editorial（編集部が執筆）/ ai（AIが下書き。事実検証が走る）
+reviewed_at: 2026-11-29             # author: ai を公開するときに編集者が入れる承認日（ないと公開の処理で止まる）
 events: jnclc2026-r1-hiroshima, jnclc2026-r1-fukuoka   # 根拠の大会ID
 leagues: kanto-u-m-2026-a           # 根拠のリーグID（events か leagues のどちらかは必須）
 teams: keio-u, waseda-u             # 主役のチームID（関連記事に使う。任意）
 image: static/photos/xxx.jpg        # 任意。なければ種類ごとのカバー（static/img/cover-<type>.jpg）
 image_alt: 画像の説明
-image_credit: AI生成イメージ        # 画像生成AIの画像には必ず入れる
+image_credit: AI生成イメージ        # image を使うときは必須（画像の近くに表示）。static/img の画像には site.json の image_credit を表示
 summary: 一覧とmeta descriptionに使う1〜2文
 ---
 本文。## 見出し、- 箇条書き、**強調**、[リンク](https://...) が使える。
@@ -141,14 +143,18 @@ summary: 一覧とmeta descriptionに使う1〜2文
 
 - 根拠は `python3 scripts/factsheet.py --event <ID> --league <ID>` の出力だけ。手順とルールは `routines/article-writer.md`。
 - `scripts/validate.py` が本文の数字とスコアを大会データと照合する（事実検証）。「a-b」の形のスコアが対象の試合にない、10以上の数字が対象の大会・試合・順位表にない、のどちらかでエラー。計算した数字（点差・合計など）も弾かれる。
-- 記事ページには「AI×編集部」のラベルと、作り方の説明（大会データからAIが下書きし編集部が確認）が自動で付く。
+- 公開の条件（実装で担保）: `status: published` の AI 記事は `reviewed_at`（編集者の承認日）が必須。`scripts/validate.py` は PR の validate と deploy-pages の公開前に走り、事実検証・承認日・アフィリエイトリンクのエラーがあるとマージも公開もできない。`main` はブランチ保護で PR 必須なので、AI の原稿は運営者が PR をマージしない限り公開されない。
+- 照合の範囲: スコア（a-b）と2桁以上の数字。1桁の数字や表現は照合しないので編集者が確認する。公開ページの説明（入口サイトの編集方針・記事一覧の注記・記事内の説明）もこの範囲に合わせている。
+- 表題は「試合結果まとめ」「対戦カード」「順位表まとめ」など、取材記事と誤認されないものにする。
+- 記事ページには「AI×編集部」のラベルと、作り方の説明（大会データからAIが下書きし編集部が承認、承認日）が自動で付く。
 - 書かないもの: 選手・監督の名前、試合内容の描写、観客数・天候、勝敗予想。編集者は公開前にこれらが混ざっていないかを確認する。
 
 ## 広告枠（ads.json）
 
 - 枠: `home-mid`（トップ）、`calendar-bottom`、`event-detail`、`article-bottom`、`team-bottom`、`venue-bottom`。`items` が空の枠は公開ページに出さない。`python3 build.py --ads-preview --out /tmp/ads` で枠の位置を確認できる。
-- 1件 = `{title, text, url, image, advertiser}`。リンクには自動で `rel="sponsored noopener"` と「広告」表示が付く（景品表示法のステルスマーケティング規制・検索エンジンの有料リンク指針に対応）。画像は `static/ads/` に置き、`width`/`height` を指定する。
-- ASPの広告コードを使う場合は `{"html": "..."}`。`<script>`・`on〜` 属性・`javascript:` は検証でエラーになる（画像＋リンク型のコードを使う）。
+- 1件 = `{kind, title, text, url, image, advertiser}`。`kind` は `affiliate`（成果報酬型。「成果報酬型広告」と表示）か `ad`（純広告）で必須。リンクには自動で `rel="sponsored noopener"` と「広告」表示が付く（景品表示法のステルスマーケティング規制・検索エンジンの有料リンク指針に対応）。画像は `static/ads/` に置き、`width`/`height` を指定する。
+- ASPの広告コードを使う場合は `{"kind": "affiliate", "html": "..."}`。`<script>`・`on〜` 属性・`javascript:` はエラー、リンクに `rel="sponsored"` がないとエラー（画像＋リンク型のコードを使う）。
+- 記事本文にアフィリエイト（ASP・Amazon等）のリンクを置くと検証でエラー。広告主の依頼・対価による記事（PR記事）を表示する仕組みはまだない。導入するときは、記事一覧のカードと記事冒頭に「PR」、記事内に広告主名を出す実装と検証を先に作る（入口サイトの広告掲載ポリシーに明記済み）。
 - 枠は CSS で高さを確保している（`banner` 110px、`rect` 280px）。広告の読み込みでレイアウトがずれないようにするため。
 - 広告は記事・データの内容と分けて表示し、編集判断（掲載する大会・記事の内容）に影響させない。
 
@@ -177,7 +183,7 @@ Claude に同じ作業をさせる場合: `./scripts/run_official_check.sh`（`r
 
 前提:
 1. ~~このフォルダを GitHub リポジトリにする~~ — 済み（coresports-jp/lacrosse）。
-2. 未実施: GitHub で `main` にブランチ保護を設定: PR必須・承認1件以上・ステータスチェック `validate` 必須・直接 push 禁止。ルーティンが使うアカウント／アプリに管理者権限を与えない。
+2. ~~GitHub で `main` にブランチ保護を設定~~ — 済み（2026-11-29）: PR必須・ステータスチェック `validate` 必須・管理者も直接 push 不可・force push と削除は禁止。承認の人数は 0（運営者がひとりで、自分のPRは承認できないため。ルーティンのPRは運営者のマージが承認になる）。入口サイト（`coresports-jp.github.io`）も同じ設定。ルーティンが使うアカウント／アプリに管理者権限を与えない。
 3. 未実施: Claude Code の GitHub 連携（claude.ai/code でリポジトリを接続）。
 
 登録（claude.ai/code の Routines、または Claude Code で `/schedule`）:

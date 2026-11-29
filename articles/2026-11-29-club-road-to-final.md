@@ -1,10 +1,11 @@
 ---
-title: 全日本クラブ選手権、決勝に先着したGRIZZLIESとNeO：東京会場までの結果
+title: 全日本クラブ選手権 試合結果まとめ：決勝に進んだGRIZZLIESとNeO（東京会場まで）
 slug: 2026-11-29-club-road-to-final
 date: 2026-11-29
 status: published
 type: recap
 author: ai
+reviewed_at: 2026-11-29
 events: jclc2026-r1-fukuoka, jclc2026-r1-kyoto, jclc2026-sf-tokyo, jclc2026-final
 teams: grizzlies, neo
 summary: 全日本クラブ選手権は東京会場の準決勝を終え、男子はGRIZZLIES、女子はNeOが決勝に進みました。1回戦からの結果と、決勝までの流れを大会データで振り返ります。

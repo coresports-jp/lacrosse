@@ -216,6 +216,11 @@ def validate_events(data, base=None):
 DATE_IN_TEXT = re.compile(r"\d{1,2}月\d{1,2}日|\d{1,2}/\d{1,2}|\d{1,2}:\d{2}")
 
 
+# 成果報酬（アフィリエイト）リンクのドメイン。記事本文には置かず、広告枠（ads.json）で表示する
+AFFILIATE_HOSTS = re.compile(r"https?://(?:[\w-]+\.)*(?:a8\.net|moshimo\.com|valuecommerce\.com|valuecommerce\.ne\.jp|accesstrade\.net|"
+                             r"afi-b\.com|felmat\.net|rentracks\.jp|linksynergy\.com|afl\.rakuten\.co\.jp|amzn\.to)\b|[?&]tag=[\w-]+-22\b", re.I)
+
+
 def check_ai_facts(where, a, data):
     """AIが書いた記事（author: ai）の事実検証。本文の数字とスコアが大会データ・順位表にあるかを確かめる。
 
@@ -267,6 +272,16 @@ def validate_articles(articles, events_by_id, data=None):
             err("%s: author は editorial / ai: %r" % (where, a.get("author")))
         if a.get("image") and not (L.ROOT / a["image"]).exists():
             err("%s: 画像 %s がありません" % (where, a["image"]))
+        if a.get("image") and not a.get("image_credit"):
+            err("%s: image を使う記事は image_credit が必要です（画像生成AIなら「AI生成イメージ」）" % where)
+        if a.get("author") == "ai" and a.get("status") == "published":
+            # 人の承認なしにAIの原稿が公開されないよう、承認日の記録を必須にする
+            if not a.get("reviewed_at"):
+                err("%s: AI記事を公開するには、編集者が承認した日を reviewed_at に記録してください" % where)
+            else:
+                check_date(where + ".reviewed_at", a["reviewed_at"])
+        if AFFILIATE_HOSTS.search(a["_body"]):
+            err("%s: 本文に成果報酬（アフィリエイト）リンクがあります。広告は ads.json の広告枠で表示してください（記事内に置く表示の仕組みはありません）" % where)
         for eid in a.get("events", []):
             if eid not in events_by_id:
                 err("%s: 前付け events に存在しない大会ID %s" % (where, eid))
@@ -370,9 +385,14 @@ def validate_ads(path):
             err("ads.json[%s]: size は banner / rect" % name)
         for j, it in enumerate(slot.get("items", [])):
             where = "ads.json[%s].items[%d]" % (name, j)
+            if it.get("kind") not in ("ad", "affiliate"):
+                err("%s: kind は ad（純広告）か affiliate（成果報酬型）を指定してください（読者への表示に使う）" % where)
             if it.get("html"):
                 if re.search(r"<script|\son\w+\s*=|javascript:", it["html"], re.I):
                     err("%s: html に script・on〜属性・javascript: は使えません" % where)
+                for a_tag in re.findall(r"<a\s[^>]*>", it["html"], re.I):
+                    if not re.search(r"rel=[\"'][^\"']*sponsored", a_tag, re.I):
+                        err("%s: html のリンクに rel=\"sponsored\" を付けてください（広告リンクであることを検索エンジンに伝える）" % where)
                 continue
             if not it.get("title"):
                 err("%s: title がありません" % where)
